@@ -1,6 +1,6 @@
 # ADR-0003: Native UI and browser rendering
 
-- Status: CEF Views selected for the Linux browser chrome direction; validation remains open
+- Status: Provisional native CEF top-level window baseline; permanent browser chrome unresolved
 - Date: 2026-12-13
 
 ## Context
@@ -19,11 +19,11 @@ CEF offers native windowed rendering and off-screen rendering (OSR). Elandra tar
 
 ## Decision
 
-Use CEF Views with its location toolbar and CEF-native window rendering for the Linux browser chrome direction. This avoids a cross-toolkit surface bridge and succeeded once in a live Wayland run. Keep the ordinary native CEF path as the fallback while the Views startup reproducibility and resize/focus/accessibility checks remain open. GTK4 Wayland child embedding is incompatible with the available native handle types. GTK4/XWayland remains an unproven fallback because its first CEF child-window run failed in Mesa GPU initialization. Accelerated OSR remains a separate candidate; its transfer, synchronization, and input behavior must be measured before adoption.
+Keep CEF's ordinary top-level native window as the Linux content-rendering baseline. Do not select a permanent browser-chrome architecture yet: the CEF Views prototype rendered page content, but its `LOCATION` toolbar was absent in a screenshot, five repeated keyboard-navigation runs did not change the page, and the requested 1280x800 size opened as 800x600. GTK4 cannot embed an unrelated CEF Wayland surface using the available handle types; its XWayland child attempt failed during Mesa GPU initialization. Accelerated OSR remains a candidate only after CEF delivers accelerated frames. Reopen this decision when one native chrome path demonstrates repeatable startup, visible navigation, resize, focus, accessibility, and IME behavior.
 
 ## Consequences
 
-The Views prototype exercised one native Wayland window and address-field navigation. Reproducibility, resizing, fractional scaling, IME, clipboard, and texture-copy behavior remain unvalidated.
+The ordinary CEF window passed keyboard entry, clipboard copy/paste, resizing, and a 1.25 fractional output-scale probe on this host. Five CEF Views launches produced windows, but did not demonstrate visible location chrome or keyboard navigation. Mouse interaction, accessibility, IME, and accelerated texture delivery remain unvalidated.
 
 ## Comparative assessment
 
@@ -36,22 +36,25 @@ The Views prototype exercised one native Wayland window and address-field naviga
 | Custom winit + wgpu | Directly owns the window; CEF OSR integration required | Direct Wayland/X11 and GPU surface control; CEF shared texture import is complex | Can minimize UI framework overhead, while requiring an explicit rendering stack | IME hooks exist; accessibility, chrome widgets, clipboard, and focus rules become Elandra work | Cross-platform Rust crates; Apache-2.0/MIT; active foundation project |
 | CEF native window / Views | Direct CEF integration, least surface-bridge work | Actual protocol depends on CEF's Linux build; observed binary links X11 libraries, so XWayland is a likely path | Avoids a separate app renderer; CEF runtime dominates and must be measured | Chromium content input is built in; native chrome accessibility, IME, and fractional scale still need testing | Cross-platform API, but binding and Linux backend update cadence are tied to CEF |
 
-These are feasibility assessments, not benchmark results. The Phase 0.2 architecture direction is CEF Views on Linux. No OSR/wgpu integration was completed.
+These are feasibility assessments, not benchmark results. No permanent chrome architecture passed the Phase 0.2 demonstration gate. The ordinary native CEF top-level window remains the least-bridged content baseline, not a complete browser UI. Accelerated OSR imports were implemented, but CEF did not deliver an accelerated frame on the tested Wayland or XWayland paths.
 
 ## Unresolved risks
 
-- A second CEF Views launch produced a blank window; startup and navigation reliability need investigation.
+- Five CEF Views windows mapped, but none demonstrated keyboard navigation; a separate data-page screenshot showed content without a visible location toolbar. Diagnose the toolbar/window layout before reconsidering it.
 - The GTK4/XWayland child-window test failed during Mesa GPU initialization; a working CEF child surface was not demonstrated.
-- Resizing, fractional scale, accessibility, IME, and clipboard behavior need hands-on verification.
+- Mouse interaction and wheel scrolling, accessibility, and IME remain unverified. Clipboard, resizing, and fractional scale were checked on the ordinary CEF window.
 
 ## Phase 0.2 API inspection
 
 The pinned CEF 158 headers expose `CefBrowserView`, `CefWindow`, and a
 Chrome-style toolbar API. An opt-in prototype creates this hierarchy with the
-`LOCATION` toolbar. One native Wayland run loaded a page and accepted a second
-URL from its location field. A later launch produced a blank 800x600 window, so
-startup repeatability and further interaction checks remain open. The selected
-Linux direction is CEF Views; this evidence does not close production readiness.
+`LOCATION` toolbar. Five repeat launches all logged successful window creation
+and mapped a Wayland surface, but none changed from `about:blank` after
+Ctrl+L/input/Return. A data URL with visible text rendered in a screenshot, but
+the location toolbar was absent and the surface was 800x600 instead of the
+requested 1280x800. Page content can render; native browser chrome and reliable
+keyboard navigation were not demonstrated. CEF Views is not selected as a
+permanent architecture yet.
 
 On Linux, CEF's `cef_window_handle_t` is `unsigned long`, and `parent_window` is
 the native child-window parent handle. That matches X11-style foreign-window
@@ -68,3 +71,16 @@ software `OnPaint` callbacks on both Wayland and XWayland during the prototype
 runs. The importer therefore did not execute, and no copy or latency result
 exists. The delivery blocker is in CEF's accelerated OSR path on this host, not
 in Vulkan extension availability. No zero-copy claim is made.
+
+The normal CEF top-level window passed a focused text-entry probe and
+copy/paste (`ELANDRA_KEYBOARD_PASS`) through the Wayland clipboard. Changing the
+floating window to 700x500 produced a 700x413 renderer viewport and a page
+resize event. Moving the window to an output temporarily scaled to 1.25
+produced `devicePixelRatio=1.25`; the output was restored to 1.0 after the
+probe. Mouse injection and wheel scrolling were not tested. No fcitx or ibus
+input-method service was running, so IME behavior was unavailable. A local
+H.264 playback attempt never reached `loadedmetadata` or a rendered frame; the
+browser closed the transfer before playback and NVDEC utilization remained
+zero. Hardware video decode and even basic video playback therefore remain
+unverified. The earlier GPU smoke proves hardware WebGL, not video decode or
+the full compositor path.

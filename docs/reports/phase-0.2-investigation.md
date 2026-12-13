@@ -184,12 +184,14 @@ could not open `/usr/lib/gbm/dri_gbm.so` due to permission denied, followed by
 `XGetWindowAttributes` failure. No rendered CEF child was observed. This is a
 failed XWayland integration run, not evidence that GTK4/CEF X11 embedding works.
 
-**Architecture direction:** use CEF Views for browser chrome and CEF-native
-window rendering on Linux. It avoids cross-toolkit surface sharing and has one
-successful live Wayland/location-field navigation run. Keep GTK4/XWayland as a
-fallback experiment only; its child rendering path failed in the current Mesa
-setup. The second blank CEF Views launch makes reproducibility a Phase 0 blocker,
-so this direction is selected but not yet closed as a production-ready choice.
+**Architecture assessment:** keep the ordinary top-level CEF window as the
+Linux content-rendering baseline, but do not select a permanent browser-chrome
+architecture yet. Five repeated CEF Views windows mapped, but none demonstrated
+location-field navigation. A separate screenshot showed page text but no
+location toolbar; the window was 800x600 rather than the requested 1280x800.
+GTK4/Wayland cannot parent the foreign CEF surface, GTK4/XWayland did not render
+the child, and accelerated OSR did not receive accelerated frames. No tested
+approach currently meets the native chrome gate.
 
 On Linux, `cef_window_info_t.parent_window` is an `unsigned long` native handle
 for child-window creation; it is not a Wayland `wl_surface` handle. GTK4 cannot
@@ -224,24 +226,81 @@ Wayland is incompatible with Vulkan; prior Phase 0.1 evidence showed ANGLE
 OpenGL ES hardware WebGL/WebGL2. This does not prove that all compositing paths
 or hardware video decoding work.
 
+## Input, scaling, and media checks
+
+The standard native CEF window passed a deterministic local HTML probe:
+
+- Keyboard focus and text input updated the page title.
+- Ctrl+C copied `ELANDRA_KEYBOARD_PASS` to the Wayland clipboard; Ctrl+V put it
+  back into the focused input.
+- Resizing a floating window to 700x500 caused a page resize event; niri
+  reported a 700x500 window and the page reported a 700x413 viewport.
+- On HDMI-A-1 temporarily set to 1.25 scale, the page reported
+  `devicePixelRatio=1.25`. The output was restored to 1.0.
+
+Mouse click and wheel scrolling were not verified. This session had no
+unprivileged pointer injection tool; `/dev/uinput` is root-owned. No fcitx or
+ibus input-method service was running, so IME was unavailable. The checked-in
+[`phase-0.2-interaction-probe.html`](../../tests/workloads/phase-0.2-interaction-probe.html)
+provides page-side keyboard, resize, scroll, and click indicators.
+
+An H.264 playback attempt using a generated 1280x720 file did not reach
+`loadedmetadata`, `playing`, or a video frame. Chromium requested the file from
+a local server, but closed the transfer before the test page became ready.
+NVDEC utilization was 0% during the failed attempt. This does not identify
+whether the failure came from the media pipeline or the local transfer; neither
+basic video playback nor hardware video decoding is verified. The earlier
+NVIDIA WebGL result is independent and does not prove video decode. The CEF log
+continues to warn that its Ozone Wayland GPU factory is incompatible with
+Vulkan; a GPU process and hardware WebGL were observed, but compositor
+acceleration and frame synchronization were not separately measured.
+
+## Stripped runtime size experiment
+
+An isolated copy of the CEF 158.0.7 runtime was tested with
+`strip --strip-debug` applied only to its copied `libcef.so`. The pinned Cargo
+cache and source files were unchanged. Original and stripped bundles each
+included the same Elandra release executable, runtime tree, and CEF license.
+
+| Bundle | Installed bytes | Compressed `tar.bz2` bytes |
+| --- | ---: | ---: |
+| Original | 1,620,163,969 | 342,268,525 |
+| Stripped | 609,605,289 | 174,663,081 |
+
+The copied `libcef.so` fell from 1,493,488,856 to 482,930,176 bytes (67.64%).
+The complete package fell 62.37% installed and 48.97% compressed. Both variants
+opened `about:blank` and closed cleanly in one smoke run. Window mapping took
+0.667s original and 0.608s stripped in these single samples; they are not a
+performance comparison. This experiment did not test renderer crashes, GPU,
+network, security, or long-running behavior. Removing DWARF reduces source-level
+crash diagnostics; a release policy would need matching symbols retained
+separately. Raw results and reproduction instructions are in
+[`phase-0.2-stripped-runtime.json`](../../benchmarks/phase-0.2-stripped-runtime.json)
+and [`prototypes/stripped-runtime`](../../prototypes/stripped-runtime/README.md).
+
 ## Remaining work and verdict
 
 - Investigate why `OnRenderProcessTerminated` was not observed and test whether
   the crashed URL can be reloaded automatically; new-page recovery is confirmed.
-- Reproduce the CEF Views success, diagnose the later blank window, and validate
-  focus, resize, accessibility, and HiDPI behavior for the selected direction.
+- Diagnose why the CEF Views toolbar and requested window size do not appear;
+  no permanent chrome architecture currently passes the demonstration gate.
 - Determine why CEF delivers software `OnPaint` frames on Wayland and XWayland;
   once accelerated frames arrive, measure the importer copy, synchronization,
   latency, retained texture, resize, and input behavior.
-- Complete input, IME, clipboard, fractional scale, resize, video/decode,
-  compositor, and XWayland checks.
-- Expand benchmark repetition/workloads and run the stripped-runtime size test.
+- Complete mouse, wheel scroll, IME, accessibility, video/decode, compositor,
+  frame synchronization, and XWayland checks. Keyboard, clipboard, resize, and
+  fractional scale passed on the ordinary CEF path.
+- Expand benchmark repetition/workloads; the isolated stripped-runtime size
+  experiment is complete, but needs full reliability/security validation before
+  distribution use.
 - Run the complete formatting, Clippy, test, and release-build gates before
   each verified milestone commit.
 
 **Phase 0 verdict: incomplete.** Renderer host identities, separate processes,
 site isolation for the controlled cross-site iframe, and effective renderer
 sandboxing are now demonstrated. The Network Service's unsandboxed Linux mode
-is understood as upstream behavior. Crash notification, repeatable CEF Views startup, GTK4 child rendering, OSR
-accelerated-frame delivery, broader functional validation, multi-workload
-comparative benchmarks, and distribution size validation remain open.
+is understood as upstream behavior. Stripped runtime size is measured, and
+keyboard/clipboard/resize/fractional scale checks passed. Crash notification, a
+viable permanent chrome architecture, mouse/IME/media/compositor validation,
+OSR accelerated-frame delivery, multi-workload comparative benchmarks, and
+stripped-runtime reliability remain open.

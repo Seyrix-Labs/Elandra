@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>interaction:loaded</title>
+<style>
+  body { font: 18px sans-serif; margin: 2rem; }
+  #scroll { height: 500px; overflow: auto; border: 1px solid; }
+  #scroll-content { height: 2400px; padding: 1rem; background: linear-gradient(white, #9cf); }
+</style>
+<h1>Elandra interaction probe</h1>
+<label for="keyboard">Keyboard and clipboard:</label>
+<input id="keyboard" autofocus value="clipboard-seed">
+<button id="button">Focus and click probe</button>
+<p id="status">loaded</p>
+<div id="scroll"><div id="scroll-content">Scroll this panel</div></div>
+<script>
+  const field = document.querySelector("#keyboard");
+  const status = document.querySelector("#status");
+  const report = (event) => {
+    document.title = `${event}:w=${innerWidth}:h=${innerHeight}:dpr=${devicePixelRatio}`;
+    status.textContent = document.title;
+  };
+  field.addEventListener("focus", () => report("focus"));
+  field.addEventListener("input", () => report(`input-${field.value}`));
+  field.addEventListener("keydown", (event) => report(`key-${event.key}`));
+  document.querySelector("#button").addEventListener("click", () => report("click"));
+  document.querySelector("#scroll").addEventListener("scroll", (event) => {
+    document.title = `scroll-${event.currentTarget.scrollTop}`;
+    status.textContent = document.title;
+  });
+  addEventListener("resize", () => report("resize"));
+</script>

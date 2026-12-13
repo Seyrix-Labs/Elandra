@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-13",
+  "cef_version": "158.0.7",
+  "chromium_version": "158.0.8127.108",
+  "method": "Copied the pinned Linux runtime bundle, ran strip --strip-debug on the copied libcef.so, retained all other runtime files and the CEF license, and created deterministic tar.bz2 bundles.",
+  "original": {
+    "libcef_bytes": 1493488856,
+    "installed_bundle_bytes": 1620163969,
+    "compressed_bundle_bytes": 342268525,
+    "window_mapping_seconds_single_smoke": 0.667,
+    "opened_about_blank": true,
+    "graceful_exit_code": 0
+  },
+  "stripped": {
+    "libcef_bytes": 482930176,
+    "installed_bundle_bytes": 609605289,
+    "compressed_bundle_bytes": 174663081,
+    "window_mapping_seconds_single_smoke": 0.608,
+    "opened_about_blank": true,
+    "graceful_exit_code": 0
+  },
+  "delta": {
+    "libcef_bytes_saved": 1010558680,
+    "installed_bundle_bytes_saved": 1010558680,
+    "compressed_bundle_bytes_saved": 167605444,
+    "libcef_percent_saved": 67.64,
+    "installed_bundle_percent_saved": 62.37,
+    "compressed_bundle_percent_saved": 48.97
+  },
+  "limitations": [
+    "Startup timing is one smoke run per variant and is not a performance comparison.",
+    "The stripped variant was checked only for opening about:blank and graceful shutdown; renderer, GPU, network, crash, and longer-session behavior were not exercised.",
+    "DWARF debug sections were removed. Crash triage may have less source-level detail unless matching symbols are retained separately.",
+    "The source CEF distribution, Cargo cache, and repository build outputs were not modified."
+  ]
+}
