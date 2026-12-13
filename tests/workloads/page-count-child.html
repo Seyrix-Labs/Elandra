@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Deterministic child page</title>
+<style>
+  body { font: 14px sans-serif; margin: 8px; }
+  .cell { display: inline-block; width: 20px; height: 12px; margin: 1px; background: #5a8; }
+</style>
+<p id="page"></p>
+<div id="content"></div>
+<script>
+  const page = new URLSearchParams(location.search).get("page") || "child";
+  document.querySelector("#page").textContent = `Isolated child page ${page}`;
+  const content = document.querySelector("#content");
+  for (let index = 0; index < 400; index++) {
+    const cell = document.createElement("span");
+    cell.className = "cell";
+    cell.title = `page=${page};cell=${index}`;
+    content.append(cell);
+  }
+</script>

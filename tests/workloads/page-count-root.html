@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>page-count:starting</title>
+<style>
+  body { font: 16px sans-serif; }
+  iframe { display: block; width: 100%; height: 48px; border: 1px solid #888; }
+</style>
+<h1>Deterministic page-count workload</h1>
+<p id="status">Starting</p>
+<main id="pages"></main>
+<script>
+  const total = Number(new URLSearchParams(location.search).get("pages") || 1);
+  let loaded = 1;
+  const status = document.querySelector("#status");
+  function report() {
+    document.title = `phase02-pages-${total}-loaded=${loaded}/${total}`;
+    status.textContent = document.title;
+  }
+  report();
+  for (let index = 1; index < total; index++) {
+    const frame = document.createElement("iframe");
+    frame.src = `http://127.0.0.${index + 1}:${location.port}/page-count-child.html?page=${index + 1}`;
+    frame.onload = () => { loaded++; report(); };
+    document.querySelector("#pages").append(frame);
+  }
+</script>

@@ -23,3 +23,12 @@ ambiguous; compositor-thread and render-node evidence is included. The five-run
 blank-page comparison is in `phase-0.2-elandra-blank.json` and
 `phase-0.2-chrome-blank.json`, with methodology and patch-version limits in the
 Phase 0.2 investigation report.
+
+For matched one, five, and ten document workloads, run
+`../scripts/page-count-benchmark.py --runs 5 --settle-seconds 1.5`. It serves a
+top-level page and cross-origin loopback frames, waits for every page to load,
+then records mapped-window/page-ready timing and raw process-role memory. Each
+run gets a fresh Elandra or Chrome profile; profiles are removed after clean
+shutdown. The saved dataset is `phase-0.2-page-count.json`. This still does not
+measure first paint, CPU idle, JavaScript, frame latency, GPU VRAM, or memory
+reclamation.

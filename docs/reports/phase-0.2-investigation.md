@@ -132,6 +132,43 @@ VRAM was not sampled. No memory optimization was made from this data.
 Raw five-run datasets: [Elandra](../../benchmarks/phase-0.2-elandra-blank.json)
 and [Google Chrome](../../benchmarks/phase-0.2-chrome-blank.json).
 
+## One, five, and ten page workloads
+
+The page-count harness ran five fresh-profile repetitions per browser and page
+count. Each workload loaded one top-level local document and zero, four, or nine
+cross-origin loopback iframe documents. Every iframe built 400 DOM elements.
+The harness waited for the top-level title to report all documents loaded, then
+sampled process-family `/proc` memory 1.5 seconds later. All 30 runs exited with
+code 0 and left no profile-matching processes.
+
+| Documents | Browser | Window mapped median / p90 | Page ready median / p90 | Process PSS median / p90 |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | Elandra | 0.666 / 0.725 s | 0.676 / 0.734 s | 496,036 / 496,713 KiB |
+| 1 | Chrome | 0.728 / 0.730 s | 0.738 / 0.740 s | 361,621 / 365,117 KiB |
+| 5 | Elandra | 0.668 / 0.669 s | 0.678 / 0.679 s | 538,917 / 541,689 KiB |
+| 5 | Chrome | 0.734 / 0.793 s | 0.744 / 0.803 s | 420,607 / 423,111 KiB |
+| 10 | Elandra | 0.671 / 0.731 s | 0.681 / 0.740 s | 589,815 / 591,877 KiB |
+| 10 | Chrome | 0.790 / 0.793 s | 0.799 / 0.803 s | 513,380 / 523,722 KiB |
+
+The median Elandra-minus-Chrome PSS gap was 131.3 MiB at one document,
+115.5 MiB at five, and 74.6 MiB at ten. At ten documents, renderer candidate
+PSS was 226,179 KiB for Elandra versus 227,344 KiB for Chrome; Elandra's browser
+and GPU groups remained higher at 132,269 versus 96,844 KiB and 145,301 versus
+117,191 KiB. Elandra's inherited zygote children remain a role-hint bucket, so
+this is attribution rather than a causal allocation diagnosis. The counts,
+PSS, private dirty, shared, anonymous, argv, namespace, and security fields for
+every process are retained in the raw data.
+
+Both browsers used fresh profiles, Wayland/niri, NVIDIA GeForce RTX 5070 Ti,
+driver 620.85.02, and the same local page workload. Elandra uses CEF 158.0.7 /
+Chromium 158.0.8127.108; Chrome is 158.0.8127.36. Chrome's production browser
+UI and Elandra's minimal CEF window differ. P90 uses nearest rank; with five
+runs it is the maximum observed sample. Page-ready and window mapping are not
+first paint. This benchmark does not measure CPU idle, JavaScript speed, scroll
+or frame latency, GPU VRAM, or memory reclamation. Raw records are in
+[`phase-0.2-page-count.json`](../../benchmarks/phase-0.2-page-count.json), and
+the reproduction command is in [`benchmarks/README.md`](../../benchmarks/README.md).
+
 ## Process-family memory snapshot
 
 The traced cross-site run used one Elandra window, two local page contexts, a
@@ -164,15 +201,15 @@ prior blank-page comparison.
 
 ## Rendering architecture findings
 
-An opt-in `ELANDRA_CEF_VIEWS=1` path now creates a `CefBrowserView`, a top-level
-`CefWindow`, and CEF's `LOCATION` toolbar. In the first live Wayland run, the
-window showed a local HTML page; Ctrl+L focused the location field, and entering
-a second `data:` URL changed the displayed page title. A later launch created a
-blank 800x600 surface with no title and did not respond to the same keyboard
-entry. The prototype therefore demonstrated the integrated path once, but
-repeatability, startup failure reporting, window close, focus, accessibility,
-resize, and HiDPI still need validation. The implementation is available behind
-the environment switch; the normal startup path is unchanged.
+An opt-in `ELANDRA_CEF_VIEWS=1` path creates a `CefBrowserView` and a top-level
+`CefWindow`. With the default runtime style, five windows mapped but none
+demonstrated Ctrl+L navigation; a screenshot of a data page showed page text,
+no visible location toolbar, and an 800x600 window instead of 1280x800. CEF 158
+documents that its Chrome toolbar requires `RuntimeStyle::CHROME`, so the
+prototype now requests that style. The browser and renderer context were
+created, but no top-level Wayland window mapped within 25 seconds. CEF Views is
+not selected for permanent browser chrome. The normal startup path remains the
+ordinary native CEF window.
 
 The GTK4 host prototype is in [`prototypes/gtk4-cef-host`](../../prototypes/gtk4-cef-host/README.md).
 On this Wayland session it reported a `wl_surface` pointer. The pinned CEF Linux
@@ -293,9 +330,10 @@ and [`prototypes/stripped-runtime`](../../prototypes/stripped-runtime/README.md)
 - Complete mouse, wheel scroll, IME, accessibility, video/decode, compositor,
   frame synchronization, and XWayland checks. Keyboard, clipboard, resize, and
   fractional scale passed on the ordinary CEF path.
-- Expand benchmark repetition/workloads; the isolated stripped-runtime size
-  experiment is complete, but needs full reliability/security validation before
-  distribution use.
+- Extend benchmarks to warm startup, idle CPU, first paint, JavaScript,
+  scrolling/frame latency, GPU memory, and memory reclamation. The one/five/ten
+  page workload and isolated stripped-runtime size experiment are complete; the
+  stripped runtime still needs full reliability/security validation before use.
 - Run the complete formatting, Clippy, test, and release-build gates before
   each verified milestone commit.
 
@@ -305,5 +343,5 @@ sandboxing are now demonstrated. The Network Service's unsandboxed Linux mode
 is understood as upstream behavior. Stripped runtime size is measured, and
 keyboard/clipboard/resize/fractional scale checks passed. Crash notification, a
 viable permanent chrome architecture, mouse/IME/media/compositor validation,
-OSR accelerated-frame delivery, multi-workload comparative benchmarks, and
+OSR accelerated-frame delivery, broader performance metrics, and
 stripped-runtime reliability remain open.
