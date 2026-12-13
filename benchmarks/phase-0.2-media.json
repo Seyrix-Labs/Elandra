@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-13",
+  "cef_version": "158.0.7",
+  "chromium_version": "158.0.8127.108",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "driver": "620.85.02",
+  "protocol": "Wayland",
+  "compositor": "niri",
+  "video_playback": {
+    "result": "passed",
+    "codec": "VP8",
+    "container": "WebM",
+    "dimensions": "1920x1080",
+    "framerate_fps": 30,
+    "clip_duration_seconds": 12,
+    "encoded_bytes": 1889686,
+    "playback_evidence": "The page emitted requestVideoFrameCallback updates through frame 489 at currentTime 8.3 seconds, videoWidth 1920, videoHeight 1080, readyState 4; the Elandra process exited 0 after closing the window.",
+    "generation_command": "ffmpeg -f lavfi -i testsrc2=size=1920x1080:rate=30 -t 12 -c:v libvpx -deadline realtime -cpu-used 8 -b:v 1200k clip.webm"
+  },
+  "chrome_gpu_feature_status": {
+    "video_decode": "Hardware accelerated",
+    "compositing": "Hardware accelerated",
+    "direct_rendering_display_compositor": "Disabled",
+    "vulkan": "Disabled",
+    "video_encode": "Software only; hardware acceleration disabled",
+    "webgl": "Hardware accelerated"
+  },
+  "active_decoder_observation": {
+    "command": "nvidia-smi dmon -s u -d 1 -c 10",
+    "samples": 10,
+    "decoder_utilization_percent": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "interpretation": "The GPU feature page advertises hardware video decode support, but this playback did not show NVIDIA decoder-engine utilization. The active decoder path is not confirmed; the GPU-wide sample does not identify a per-process decoder."
+  },
+  "limitations": [
+    "The video was muted and contained synthetic frames; audio playback was not tested.",
+    "A preceding H.264 file attempt did not reach loadedmetadata; its local transfer closed before playback and does not establish codec unavailability.",
+    "NVDEC engine utilization is sampled GPU-wide and may miss brief or very low utilization; zero samples do not prove software decoding.",
+    "GPU feature status is Chromium's advertised capability and does not prove that the measured file used hardware decoding."
+  ]
+}

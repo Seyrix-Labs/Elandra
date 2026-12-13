@@ -32,3 +32,24 @@ run gets a fresh Elandra or Chrome profile; profiles are removed after clean
 shutdown. The saved dataset is `phase-0.2-page-count.json`. This still does not
 measure first paint, CPU idle, JavaScript, frame latency, GPU VRAM, or memory
 reclamation.
+
+For a local VP8 playback check, copy
+`../tests/workloads/phase-0.2-video-probe.html` beside a generated clip outside
+the repository:
+
+```sh
+mkdir -p /tmp/elandra-video
+cp ../tests/workloads/phase-0.2-video-probe.html /tmp/elandra-video/
+ffmpeg -f lavfi -i testsrc2=size=1920x1080:rate=30 -t 12 \
+  -c:v libvpx -deadline realtime -cpu-used 8 -b:v 1200k \
+  -y /tmp/elandra-video/clip.webm
+python3 -m http.server 8770 --bind 127.0.0.1 --directory /tmp/elandra-video
+```
+
+In another terminal, open
+`http://127.0.0.1:8770/phase-0.2-video-probe.html?src=clip.webm` with Elandra.
+The page title reports video-frame callbacks and dimensions. Check
+`chrome://gpu` for Chromium's advertised Video Decode status and sample
+`nvidia-smi dmon -s u -d 1` during playback; capability status alone does not
+prove that a given clip used hardware decode. The Phase 0.2 observations are in
+`phase-0.2-media.json`.

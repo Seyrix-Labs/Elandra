@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>video:starting</title>
+<video id="video" autoplay muted loop playsinline></video>
+<script>
+  const video = document.querySelector("#video");
+  const source = new URLSearchParams(location.search).get("src") || "clip.webm";
+  let frameCount = 0;
+  function reportFrame() {
+    frameCount++;
+    document.title = `video:frame=${frameCount}:time=${video.currentTime.toFixed(1)}:size=${video.videoWidth}x${video.videoHeight}:ready=${video.readyState}`;
+    video.requestVideoFrameCallback(reportFrame);
+  }
+  for (const event of ["loadedmetadata", "playing", "error"]) {
+    video.addEventListener(event, () => {
+      document.title = `video:event=${event}:code=${video.error?.code || 0}:size=${video.videoWidth}x${video.videoHeight}:ready=${video.readyState}`;
+      if (event === "playing") video.requestVideoFrameCallback(reportFrame);
+    });
+  }
+  video.src = source;
+  video.play().catch((error) => { document.title = `video:play-error=${error.name}`; });
+</script>

@@ -284,16 +284,28 @@ ibus input-method service was running, so IME was unavailable. The checked-in
 [`phase-0.2-interaction-probe.html`](../../tests/workloads/phase-0.2-interaction-probe.html)
 provides page-side keyboard, resize, scroll, and click indicators.
 
-An H.264 playback attempt using a generated 1280x720 file did not reach
-`loadedmetadata`, `playing`, or a video frame. Chromium requested the file from
-a local server, but closed the transfer before the test page became ready.
-NVDEC utilization was 0% during the failed attempt. This does not identify
-whether the failure came from the media pipeline or the local transfer; neither
-basic video playback nor hardware video decoding is verified. The earlier
-NVIDIA WebGL result is independent and does not prove video decode. The CEF log
-continues to warn that its Ozone Wayland GPU factory is incompatible with
-Vulkan; a GPU process and hardware WebGL were observed, but compositor
-acceleration and frame synchronization were not separately measured.
+Muted VP8/WebM playback passed with a generated 1920x1080, 30fps clip. The page
+reported frame callbacks through frame 489 at 8.3 seconds with `readyState=4`.
+Separately, `chrome://gpu` reported both “Video Decode: Hardware accelerated”
+and “Compositing: Hardware accelerated”; it also reported Direct Rendering
+Display Compositor disabled and Vulkan disabled. During the 1080p playback,
+ten one-second NVIDIA decoder-engine samples were all 0%. The browser advertises
+hardware decode support, but this run did not confirm that the active VP8 stream
+used NVDEC. Zero GPU-wide utilization does not prove software decode. A separate
+H.264 attempt did not reach playback; the local transfer closed before the page
+became ready, so it does not establish codec unavailability. The earlier
+hardware WebGL result is independent. Frame synchronization and the actual
+active video decoder remain unverified. Raw measurements are in
+[`phase-0.2-media.json`](../../benchmarks/phase-0.2-media.json); the deterministic
+page and reproduction steps are in [`phase-0.2-video-probe.html`](../../tests/workloads/phase-0.2-video-probe.html)
+and [`benchmarks/README.md`](../../benchmarks/README.md).
+
+An ordinary native-window launch with `WAYLAND_DISPLAY` unset and `DISPLAY=:0`
+did not map an XWayland window. The CEF process logged that Mesa could not open
+`/usr/lib/gbm/dri_gbm.so` because permission was denied, then exited 0. This
+matches the GTK4/XWayland and accelerated-OSR failures on this host. XWayland
+fallback is therefore unavailable in the current Mesa setup; no permission or
+sandbox restriction was relaxed to force it.
 
 ## Stripped runtime size experiment
 
@@ -327,8 +339,10 @@ and [`prototypes/stripped-runtime`](../../prototypes/stripped-runtime/README.md)
 - Determine why CEF delivers software `OnPaint` frames on Wayland and XWayland;
   once accelerated frames arrive, measure the importer copy, synchronization,
   latency, retained texture, resize, and input behavior.
-- Complete mouse, wheel scroll, IME, accessibility, video/decode, compositor,
-  frame synchronization, and XWayland checks. Keyboard, clipboard, resize, and
+- Complete mouse, wheel scroll, IME, accessibility, active hardware decoder,
+  frame synchronization, and XWayland checks after resolving the Mesa GBM
+  permission failure. VP8 playback and the GPU page's
+  accelerated video/compositing status passed. Keyboard, clipboard, resize, and
   fractional scale passed on the ordinary CEF path.
 - Extend benchmarks to warm startup, idle CPU, first paint, JavaScript,
   scrolling/frame latency, GPU memory, and memory reclamation. The one/five/ten
@@ -342,6 +356,7 @@ site isolation for the controlled cross-site iframe, and effective renderer
 sandboxing are now demonstrated. The Network Service's unsandboxed Linux mode
 is understood as upstream behavior. Stripped runtime size is measured, and
 keyboard/clipboard/resize/fractional scale checks passed. Crash notification, a
-viable permanent chrome architecture, mouse/IME/media/compositor validation,
-OSR accelerated-frame delivery, broader performance metrics, and
-stripped-runtime reliability remain open.
+viable permanent chrome architecture, mouse/IME/accessibility and active
+hardware-decoder validation, frame synchronization, XWayland fallback, OSR
+accelerated-frame delivery, broader performance metrics, and stripped-runtime
+reliability remain open.
