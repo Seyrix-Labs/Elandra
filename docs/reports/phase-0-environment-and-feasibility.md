@@ -88,15 +88,15 @@ On this host, `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targ
 
 ADR-0003 compares Iced, Slint, egui, GTK4, custom winit/wgpu, and CEF native rendering. No UI framework has been permanently selected. GTK4 is the leading candidate for native browser chrome because it brings mature Linux accessibility and input support, subject to verifying its surface model with CEF. Accelerated CEF OSR into wgpu is the leading rendering experiment for native Wayland, subject to demonstrating DMA-BUF/external-memory import and synchronization without CPU readback or repeated uploads. The implemented prototype uses CEF's native windowed path only; it is not an OSR or zero-copy test.
 
-The machine provides both Wayland EGL and X11 GLX paths. This confirms host driver capability only. Native Wayland window creation is verified, but GPU compositing, WebGL/canvas/video, fractional scaling, input beyond tested keyboard navigation, and accelerated OSR interop have not been observed. No zero-copy claim is made.
+The host provides NVIDIA Wayland EGL and X11 GLX paths. Native Wayland window creation and hardware WebGL/WebGL2 through ANGLE OpenGL ES are now verified by the live GPU probe below. Full GPU compositing, hardware video decode, fractional scaling, input beyond tested keyboard navigation, and accelerated OSR interop remain unverified. No zero-copy claim is made.
 
 ## Remaining acceptance work
 
-- Identify CEF browser, renderer, and GPU process roles; verify renderer sandboxing and site-isolation behavior.
-- Test XWayland fallback and GPU compositing; validate WebGL, canvas, video, hardware decode, clipboard, keyboard focus, IME, fractional scale, resize, and rendering synchronization.
+- Identify CEF renderer process roles; verify renderer sandboxing and site-isolation behavior. GPU process evidence is now available from thread signatures, NVIDIA accounting, and render-node access.
+- Test XWayland fallback, GPU compositing, video playback/hardware decode, clipboard, keyboard focus, IME, fractional scale, resize, and rendering synchronization. Canvas2D and WebGL/WebGL2 are verified on native Wayland.
 - Prototype native window embedding and accelerated OSR, and inspect whether texture transfer uses CPU readback or repeated uploads.
 - Exercise mouse interaction, scrolling, invalid URLs, DNS/network failure, invalid TLS, rapid navigation, renderer crash, repeated resizing, and memory cleanup.
-- Measure cold/warm start, visible window/first paint, CPU, GPU memory, scrolling/frame latency, JS, page-count scaling, and shutdown. Compare with at least one available browser under equivalent conditions; current PSS pilot is not a comparative benchmark.
+- Measure warm start, first rendered page, idle CPU, scrolling/frame latency, JS, page-count scaling, GPU memory over time, and memory reclamation. A limited fresh-profile window/PSS comparison now exists; expand it to matched feature workloads.
 - Run the reliability test matrix, orphan-process checks, and leak observations; repeat graphics/security checks after CEF updates.
 - Cross-compile or build on Windows and macOS to validate the future-platform callback types and packaging path.
 
@@ -118,7 +118,7 @@ This section records a fresh blank-page run on the same host using the release b
 ### GPU and OSR evidence
 
 - Host-level `glxinfo -B` and `eglinfo -B` report NVIDIA GeForce RTX 5070 Ti / driver 620.85.02 for GLX, EGL GBM, EGL Wayland, and EGL X11, with OpenGL 4.6 and OpenGL ES 3.2. This proves host driver capability only.
-- A live Elandra process was visible in `nvidia-smi` with 28 MiB of GPU memory, but its argv was zygote-shaped and no distinct CEF GPU process was identified. CEF emitted `--ozone-platform=wayland is not compatible with Vulkan`. The earlier XWayland experiment reported GBM access denied. Current evidence does not show whether Elandra used GPU raster/compositing or a software path, nor why the GPU sandbox could not access the expected path. WebGL/WebGL2, canvas compositing, video decode, and scrolling/frame synchronization remain unverified.
+- An initial Elandra process was visible in `nvidia-smi` with 28 MiB of GPU memory, but its argv was zygote-shaped and its role was not clear from that snapshot. A later controlled WebGL probe identified the sandboxed GPU process and confirms hardware WebGL; see the Phase 0.1 GPU evidence below. CEF emitted `--ozone-platform=wayland is not compatible with Vulkan`. The earlier XWayland experiment reported GBM access denied; the XWayland-specific cause is unresolved.
 - The pinned CEF headers expose Linux accelerated OSR `OnAcceleratedPaint` with up to four native pixmap planes, file descriptors (usually DMA-BUF), pixel format and modifier. The CEF header says the frame handles may change and are valid only during the callback; the client must reopen them during the callback and copy their contents to a client-owned texture before the callback returns. This rules out assuming a persistent imported handle or demonstrated zero-copy. No OSR callback/import experiment has been built yet.
 - Only direct CEF native window creation is demonstrated. GTK4 embedding, GTK chrome, and winit/wgpu interop have not been prototyped. The current native window is a viable Phase 0 display path, but not a browser-chrome integration result. Do not settle a permanent UI architecture yet. Next compare GTK4 chrome with the native CEF surface where the platform permits, and accelerated OSR with explicit per-frame GPU import/copy and synchronization measurements.
 
@@ -137,7 +137,15 @@ The first 30-cycle launch/close, five-run competitor, and TLS certificate checks
 
 `scripts/tls-smoke.py` ran against fresh temporary profiles and recorded `benchmarks/phase-0.1-tls.json`. CEF/Chromium showed `Privacy error - Chromium` for `expired.badssl.com` (`net_error -201`, certificate date invalid), `self-signed.badssl.com` (`-202`, authority invalid), and `wrong.host.badssl.com` (`-200`, common-name/hostname mismatch). The valid `https://example.com/` control loaded `Example Domain - Chromium` with no TLS error. All four windows closed normally and profile-process checks passed. No certificate bypass flags were present. This verifies rejection for these cases on this host, not the full TLS policy surface.
 
-**Phase 0.1 verdict: blocked.** Security isolation and TLS rejection, browser hardware acceleration, viable integrated chrome, input verification, comparative benchmark coverage, per-role memory attribution, and reliability cleanup are still mandatory open gates. Continue executable work against these gates; do not enter Phase 1. Reproduce the current process snapshot with:
+### GPU hardware rendering probe
+
+`tests/workloads/gpu-probe.html` and `scripts/gpu-smoke.py` exercise a 2D canvas readback plus WebGL and WebGL2 clear/readback and capture the unmasked renderer string. The run recorded in `benchmarks/phase-0.1-gpu.json` passed all three rendering checks. WebGL and WebGL2 both reported `ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 5070 Ti/PCIe/SSE2, OpenGL ES 3.2)`. `nvidia-smi` attributed 31 MiB to the live Elandra GPU process in the recorded run.
+
+Chromium's argv still displayed the inherited zygote title, but independent role evidence identified the GPU process: it had `VizCompositorThread` and `GpuWatchdog` threads, NVIDIA GL/EGL driver mappings, open `/dev/dri/renderD128` descriptors, and matching NVIDIA process accounting. That process had `NoNewPrivs: 1`, `Seccomp: 2`, and one seccomp filter; no `--disable-gpu-sandbox` switch was present. Its PSS in the captured sample was 133,622 KiB (130.5 MiB), private memory 93,152 KiB, and shared memory 178,200 KiB. This demonstrates the sandboxed CEF GPU process can access the NVIDIA render node on the native Wayland path.
+
+The Wayland Vulkan warning and successful ANGLE OpenGL ES path show Vulkan is not required for hardware WebGL here. The probe does not prove every GPU compositing path or hardware video decode, and it does not resolve why the earlier XWayland GBM access failed. Scrolling/frame synchronization, video playback/decode, and compositor-level GPU diagnostics remain outstanding.
+
+**Phase 0.1 verdict: blocked.** Renderer sandboxing and site isolation, viable integrated chrome, input verification, broader comparative benchmark coverage, full renderer/utility memory attribution, and reliability checks beyond launch/close remain open. TLS rejection for the three tested invalid certificate types and hardware WebGL/WebGL2 are demonstrated. Continue executable work against remaining Phase 0 gates; do not enter Phase 1. Reproduce the current process snapshot with:
 
 ```sh
 XDG_CONFIG_HOME="$(mktemp -d)/config" scripts/run-elandra.sh about:blank

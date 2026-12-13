@@ -1,0 +1,461 @@
+{
+  "cef_version": "158.0.7",
+  "chromium_version": "158.0.8127.108",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "driver": "620.85.02",
+  "protocol": "Wayland",
+  "workload": "tests/workloads/gpu-probe.html",
+  "window_title": "2d=PASS | webgl=PASS:ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 5070 Ti/PCIe/SSE2, OpenGL ES 3.2) | webgl2=PASS:ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 5070 Ti/PCIe/SSE2, OpenGL ES 3.2) - Chromium",
+  "canvas_2d_pass": true,
+  "webgl_pass": true,
+  "webgl_renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 5070 Ti/PCIe/SSE2, OpenGL ES 3.2)",
+  "webgl2_pass": true,
+  "webgl2_renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 5070 Ti/PCIe/SSE2, OpenGL ES 3.2)",
+  "process_tree_pss_kib": 486745,
+  "nvidia_process_accounting": [
+    {
+      "pid": 154632,
+      "process": "/home/quake/Projects/Elandra/target/release/elandra",
+      "memory": "31 MiB"
+    }
+  ],
+  "gpu_thread_signature_processes": [
+    {
+      "pid": 154632,
+      "ppid": 154599,
+      "executable": "elandra",
+      "argv_type_hints": [
+        "--type=zygote"
+      ],
+      "security_switches": [],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "nspid": "154632",
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "pss_kib": 133622,
+      "private_kib": 93152,
+      "shared_kib": 178200,
+      "role_signatures": [
+        "GPU process (VizCompositor + GpuWatchdog threads)"
+      ],
+      "thread_names": [
+        "Chrome_ChildIOT",
+        "GpuWatchdog",
+        "HangWatcher",
+        "PerfettoTrace",
+        "ThreadPoolAudio",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolServi",
+        "VizCompositorTh",
+        "elandra"
+      ],
+      "graphics_libraries": [
+        "/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64/libvulkan.so.1",
+        "/usr/lib/libEGL.so.1.1.0",
+        "/usr/lib/libEGL_mesa.so.0.0.0",
+        "/usr/lib/libEGL_nvidia.so.620.85.02",
+        "/usr/lib/libGLX_nvidia.so.620.85.02",
+        "/usr/lib/libnvidia-glcore.so.620.85.02",
+        "/usr/lib/libvulkan_lvp.so"
+      ],
+      "drm_device_fds": [
+        "/dev/dri/renderD128"
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "pid": 154591,
+      "ppid": 154588,
+      "executable": "elandra",
+      "argv_type_hints": [],
+      "security_switches": [],
+      "role_hint": "browser-or-launcher",
+      "nspid": "154591",
+      "no_new_privs": "1",
+      "seccomp": "0",
+      "seccomp_filters": "0",
+      "pss_kib": 130282,
+      "private_kib": 101456,
+      "shared_kib": 134984,
+      "role_signatures": [],
+      "thread_names": [
+        "CacheThread_Blo",
+        "Chrome_IOThread",
+        "CompositorTileW",
+        "CrShutdownDetec",
+        "D-Bus thread",
+        "HangWatcher",
+        "MemoryInfra",
+        "PerfettoTrace",
+        "ThreadPoolAudio",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolServi",
+        "ThreadPoolSingl",
+        "VideoCaptureThr",
+        "[pango] fontcon",
+        "dconf worker",
+        "elandra",
+        "gdbus",
+        "gmain",
+        "inotify_reader",
+        "pool-0",
+        "pool-spawner",
+        "sandbox_ipc_thr"
+      ],
+      "graphics_libraries": [],
+      "drm_device_fds": [
+        "/dev/dri/renderD128"
+      ]
+    },
+    {
+      "pid": 154599,
+      "ppid": 154591,
+      "executable": "elandra",
+      "argv_type_hints": [
+        "--type=zygote"
+      ],
+      "security_switches": [],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "nspid": "154599",
+      "no_new_privs": "1",
+      "seccomp": "0",
+      "seccomp_filters": "0",
+      "pss_kib": 14875,
+      "private_kib": 668,
+      "shared_kib": 71816,
+      "role_signatures": [],
+      "thread_names": [
+        "elandra"
+      ],
+      "graphics_libraries": [],
+      "drm_device_fds": []
+    },
+    {
+      "pid": 154600,
+      "ppid": 154591,
+      "executable": "elandra",
+      "argv_type_hints": [
+        "--type=zygote"
+      ],
+      "security_switches": [],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "nspid": "154600\t1",
+      "no_new_privs": "1",
+      "seccomp": "0",
+      "seccomp_filters": "0",
+      "pss_kib": 11841,
+      "private_kib": 172,
+      "shared_kib": 72376,
+      "role_signatures": [],
+      "thread_names": [
+        "elandra"
+      ],
+      "graphics_libraries": [],
+      "drm_device_fds": []
+    },
+    {
+      "pid": 154602,
+      "ppid": 154600,
+      "executable": "elandra",
+      "argv_type_hints": [
+        "--type=zygote"
+      ],
+      "security_switches": [],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "nspid": "154602\t3",
+      "no_new_privs": "1",
+      "seccomp": "0",
+      "seccomp_filters": "0",
+      "pss_kib": 2894,
+      "private_kib": 248,
+      "shared_kib": 19364,
+      "role_signatures": [],
+      "thread_names": [
+        "elandra"
+      ],
+      "graphics_libraries": [],
+      "drm_device_fds": []
+    },
+    {
+      "pid": 154632,
+      "ppid": 154599,
+      "executable": "elandra",
+      "argv_type_hints": [
+        "--type=zygote"
+      ],
+      "security_switches": [],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "nspid": "154632",
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "pss_kib": 133622,
+      "private_kib": 93152,
+      "shared_kib": 178200,
+      "role_signatures": [
+        "GPU process (VizCompositor + GpuWatchdog threads)"
+      ],
+      "thread_names": [
+        "Chrome_ChildIOT",
+        "GpuWatchdog",
+        "HangWatcher",
+        "PerfettoTrace",
+        "ThreadPoolAudio",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolServi",
+        "VizCompositorTh",
+        "elandra"
+      ],
+      "graphics_libraries": [
+        "/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64/libvulkan.so.1",
+        "/usr/lib/libEGL.so.1.1.0",
+        "/usr/lib/libEGL_mesa.so.0.0.0",
+        "/usr/lib/libEGL_nvidia.so.620.85.02",
+        "/usr/lib/libGLX_nvidia.so.620.85.02",
+        "/usr/lib/libnvidia-glcore.so.620.85.02",
+        "/usr/lib/libvulkan_lvp.so"
+      ],
+      "drm_device_fds": [
+        "/dev/dri/renderD128"
+      ]
+    },
+    {
+      "pid": 154634,
+      "ppid": 154591,
+      "executable": "elandra",
+      "argv_type_hints": [
+        "--type=utility",
+        "--utility-sub-type=network.mojom.NetworkService"
+      ],
+      "security_switches": [],
+      "role_hint": "network-service",
+      "nspid": "154634",
+      "no_new_privs": "1",
+      "seccomp": "0",
+      "seccomp_filters": "0",
+      "pss_kib": 36612,
+      "private_kib": 20004,
+      "shared_kib": 85156,
+      "role_signatures": [],
+      "thread_names": [
+        "Chrome_ChildIOT",
+        "HangWatcher",
+        "PerfettoTrace",
+        "ThreadPoolAudio",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolServi",
+        "elandra",
+        "inotify_reader"
+      ],
+      "graphics_libraries": [],
+      "drm_device_fds": []
+    },
+    {
+      "pid": 154648,
+      "ppid": 154602,
+      "executable": "elandra",
+      "argv_type_hints": [
+        "--type=zygote"
+      ],
+      "security_switches": [],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "nspid": "154648\t4\t1",
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "pss_kib": 6593,
+      "private_kib": 1156,
+      "shared_kib": 42860,
+      "role_signatures": [],
+      "thread_names": [
+        "Chrome_ChildIOT",
+        "HangWatcher",
+        "PerfettoTrace",
+        "ThreadPoolAudio",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolServi",
+        "elandra"
+      ],
+      "graphics_libraries": [],
+      "drm_device_fds": []
+    },
+    {
+      "pid": 154665,
+      "ppid": 154602,
+      "executable": "elandra",
+      "argv_type_hints": [
+        "--type=zygote"
+      ],
+      "security_switches": [],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "nspid": "154665\t14\t1",
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "pss_kib": 54769,
+      "private_kib": 30796,
+      "shared_kib": 107048,
+      "role_signatures": [],
+      "thread_names": [
+        "Chrome_ChildIOT",
+        "Compositor",
+        "HangWatcher",
+        "PerfettoTrace",
+        "ThreadPoolAudio",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolServi",
+        "ThreadPoolSingl",
+        "elandra"
+      ],
+      "graphics_libraries": [],
+      "drm_device_fds": []
+    },
+    {
+      "pid": 154673,
+      "ppid": 154602,
+      "executable": "elandra",
+      "argv_type_hints": [
+        "--type=zygote"
+      ],
+      "security_switches": [],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "nspid": "154673\t22\t1",
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "pss_kib": 16158,
+      "private_kib": 5420,
+      "shared_kib": 70576,
+      "role_signatures": [],
+      "thread_names": [
+        "Chrome_ChildIOT",
+        "Compositor",
+        "HangWatcher",
+        "PerfettoTrace",
+        "ThreadPoolAudio",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolServi",
+        "ThreadPoolSingl",
+        "elandra"
+      ],
+      "graphics_libraries": [],
+      "drm_device_fds": []
+    },
+    {
+      "pid": 154677,
+      "ppid": 154602,
+      "executable": "elandra",
+      "argv_type_hints": [
+        "--type=zygote"
+      ],
+      "security_switches": [],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "nspid": "154677\t26\t1",
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "pss_kib": 35466,
+      "private_kib": 10644,
+      "shared_kib": 108764,
+      "role_signatures": [],
+      "thread_names": [
+        "Chrome_ChildIOT",
+        "Compositor",
+        "HangWatcher",
+        "PerfettoTrace",
+        "ThreadPoolAudio",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolServi",
+        "ThreadPoolSingl",
+        "elandra"
+      ],
+      "graphics_libraries": [],
+      "drm_device_fds": []
+    },
+    {
+      "pid": 154704,
+      "ppid": 154602,
+      "executable": "elandra",
+      "argv_type_hints": [
+        "--type=zygote"
+      ],
+      "security_switches": [],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "nspid": "154704\t51\t1",
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "pss_kib": 22639,
+      "private_kib": 8556,
+      "shared_kib": 81740,
+      "role_signatures": [],
+      "thread_names": [
+        "Chrome_ChildIOT",
+        "Compositor",
+        "HangWatcher",
+        "PerfettoTrace",
+        "ServiceWorker t",
+        "ThreadPoolAudio",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolServi",
+        "ThreadPoolSingl",
+        "elandra"
+      ],
+      "graphics_libraries": [],
+      "drm_device_fds": []
+    },
+    {
+      "pid": 154716,
+      "ppid": 154632,
+      "executable": "elandra",
+      "argv_type_hints": [
+        "--type=zygote"
+      ],
+      "security_switches": [],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "nspid": "154716",
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "pss_kib": 20994,
+      "private_kib": 2736,
+      "shared_kib": 45304,
+      "role_signatures": [],
+      "thread_names": [
+        "elandra"
+      ],
+      "graphics_libraries": [
+        "/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64/libvulkan.so.1",
+        "/usr/lib/libEGL.so.1.1.0",
+        "/usr/lib/libEGL_mesa.so.0.0.0",
+        "/usr/lib/libEGL_nvidia.so.620.85.02",
+        "/usr/lib/libGLX_nvidia.so.620.85.02",
+        "/usr/lib/libnvidia-glcore.so.620.85.02",
+        "/usr/lib/libvulkan_lvp.so"
+      ],
+      "drm_device_fds": [
+        "/dev/dri/renderD128"
+      ]
+    }
+  ],
+  "wayland_vulkan_warning": true,
+  "gpu_sandbox_disabled_switch_present": false,
+  "limitations": [
+    "WebGL renderer and NVIDIA process accounting demonstrate hardware WebGL; they do not prove every compositor path is accelerated",
+    "video playback and hardware video decode are not measured",
+    "no distinct --type=gpu-process argv survived; the role is identified by VizCompositor/GpuWatchdog threads, DRM fds, and NVIDIA accounting",
+    "Wayland Ozone reports Vulkan incompatibility while ANGLE uses NVIDIA OpenGL ES 3.2 successfully"
+  ],
+  "passed": true
+}
