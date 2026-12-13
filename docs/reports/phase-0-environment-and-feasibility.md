@@ -131,7 +131,7 @@ This section records a fresh blank-page run on the same host using the release b
 
 ### Reliability and acceptance status
 
-No 30-cycle launch/shutdown test, automated graceful close, invalid TLS suite, controlled site-isolation suite, multipage instance harness, competitor comparison, first-window/first-paint instrumentation, JS/scroll/frame benchmark, GPU-memory baseline, reclamation test, or complete input matrix was run. After the Phase 0.1 changes, `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` (6 unit tests passed), and `cargo build --workspace --release` all passed. Python syntax compilation passed for the benchmark and process inspection scripts. Firefox 161.0.1 and Google Chrome 158.0.8127.36 are installed, but an equivalent-profile comparative measurement has not yet been performed.
+The first 30-cycle launch/close and five-run competitor checks were added after this initial live investigation. Still not run: invalid TLS suite, controlled site-isolation suite, multipage instance harness, crash recovery, first-rendered-page timing, JS/scroll/frame benchmark, GPU-memory baseline, reclamation test, or complete input matrix. After the Phase 0.1 changes, `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` (6 unit tests passed), and `cargo build --workspace --release` all passed. Python syntax compilation passed for the benchmark and process inspection scripts. Firefox 161.0.1 and Google Chrome 158.0.8127.36 are installed.
 
 **Phase 0.1 verdict: blocked.** Security isolation and TLS rejection, browser hardware acceleration, viable integrated chrome, input verification, comparative benchmark coverage, per-role memory attribution, and reliability cleanup are still mandatory open gates. Continue executable work against these gates; do not enter Phase 1. Reproduce the current process snapshot with:
 
@@ -141,3 +141,23 @@ XDG_CONFIG_HOME="$(mktemp -d)/config" scripts/run-elandra.sh about:blank
 python3 scripts/inspect-process-tree.py <browser-pid> --output /tmp/elandra-process.json
 nvidia-smi
 ```
+
+### Automated lifecycle and comparative startup/PSS sample
+
+An automated harness was added at `scripts/lifecycle-smoke.py`. It locates each browser's mapped top-level niri window by PID, closes that exact window through niri, waits for graceful process exit, samples process-family PSS after a fixed interval, and checks for remaining processes using the per-run profile. Results are in `benchmarks/phase-0.1-lifecycle.json` and `benchmarks/phase-0.1-chrome-lifecycle.json`.
+
+Both runs used the same Arch/niri Wayland session (niri 26.04, build `8ed0da4`), Linux 7.3.6-arch1-2, NVIDIA RTX 5070 Ti / driver 620.85.02, `about:blank`, one browser at a time, a fresh temporary profile per run, a 1-second settle before PSS, native window mapping as the startup endpoint, and graceful niri close. Elandra used CEF 158.0.7 / Chromium 158.0.8127.108 (30 runs); the competitor was Google Chrome 158.0.8127.36 (5 runs), with `--no-first-run`, `--no-default-browser-check`, and explicit Wayland Ozone. OS page cache was not flushed, so these are fresh-profile launches rather than fully cold system starts. Chrome includes production browser chrome and its identifiable GPU/renderer children; Elandra is a minimal CEF window with no browser chrome, and Elandra GPU acceleration was not established. Treat the result as an explicitly limited comparative baseline, not an equivalent-feature performance ranking.
+
+| Metric | Elandra | Google Chrome |
+| --- | ---: | ---: |
+| Runs | 30 | 5 |
+| Process start to niri window median | 0.599 s | 0.661 s |
+| P90 process start to niri window | 0.603 s | 0.663 s |
+| Process-family PSS median, 1 second after window map | 489,857 KiB (478.4 MiB) | 360,539 KiB (352.1 MiB) |
+| P90 process-family PSS | 492,693 KiB (481.1 MiB) | 362,552 KiB (354.1 MiB) |
+| Close request to browser process exit median | 0.072 s | 0.072 s |
+| Runs with profile processes remaining after close | 0/30 | 0/5 |
+
+Elandra's role-hint median PSS was 127.1 MiB in the browser/launcher process, 35.8 MiB in the identified Network Service, and 315.4 MiB across ten ambiguous zygote-shaped/forked-child processes. Those ten are not a verified renderer/GPU split. Chrome showed medians of 108.8 MiB in a GPU process, 92.2 MiB across six renderer-hinted processes, 25.1 MiB in Network Service, and 20.6 MiB in three zygote-shaped children. The raw JSON contains per-run role counts and PSS/private/shared totals.
+
+These runs verify 30/30 Elandra and 5/5 Chrome niri launch/close cycles, with no profile-related orphan detected. They do not exercise crash recovery or prove all descendants are gone when a process loses its profile argument. PSS is a single sample after one second, so the measurements are not warm idle steady-state memory. The 250 MiB exploratory target remains unmet by Elandra in this workload.

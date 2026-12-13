@@ -1,0 +1,929 @@
+{
+  "host_kernel": "7.3.6-arch1-2",
+  "session_type": "wayland",
+  "wayland_display": true,
+  "compositor": "niri",
+  "command": [
+    "scripts/run-elandra.sh",
+    "about:blank"
+  ],
+  "profile_policy": "one new temporary XDG_CONFIG_HOME per run",
+  "settle_seconds_before_pss": 1.0,
+  "records": [
+    {
+      "run": 1,
+      "seconds_to_niri_window": 0.65898,
+      "seconds_from_window_close_to_exit": 0.072478,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 489976,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 129734,
+          "private_kib": 101460,
+          "shared_kib": 132896
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 323622,
+          "private_kib": 161672,
+          "shared_kib": 785700
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36620,
+          "private_kib": 20116,
+          "shared_kib": 84572
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 2,
+      "seconds_to_niri_window": 0.602966,
+      "seconds_from_window_close_to_exit": 0.071841,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 490631,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 129828,
+          "private_kib": 101532,
+          "shared_kib": 133232
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 324120,
+          "private_kib": 162184,
+          "shared_kib": 785824
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36683,
+          "private_kib": 20148,
+          "shared_kib": 84852
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 3,
+      "seconds_to_niri_window": 0.597844,
+      "seconds_from_window_close_to_exit": 0.071998,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 492810,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130265,
+          "private_kib": 101980,
+          "shared_kib": 133092
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 325870,
+          "private_kib": 163904,
+          "shared_kib": 784596
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36675,
+          "private_kib": 20156,
+          "shared_kib": 84704
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 4,
+      "seconds_to_niri_window": 0.599162,
+      "seconds_from_window_close_to_exit": 0.07253,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 492693,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130250,
+          "private_kib": 102036,
+          "shared_kib": 132544
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 325605,
+          "private_kib": 163984,
+          "shared_kib": 781104
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36838,
+          "private_kib": 20276,
+          "shared_kib": 84588
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 5,
+      "seconds_to_niri_window": 0.596376,
+      "seconds_from_window_close_to_exit": 0.072022,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 493077,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130208,
+          "private_kib": 101952,
+          "shared_kib": 133024
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 326202,
+          "private_kib": 164228,
+          "shared_kib": 785360
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36667,
+          "private_kib": 20156,
+          "shared_kib": 84604
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 6,
+      "seconds_to_niri_window": 0.598743,
+      "seconds_from_window_close_to_exit": 0.071796,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 489647,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130089,
+          "private_kib": 101828,
+          "shared_kib": 132740
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 322870,
+          "private_kib": 161096,
+          "shared_kib": 783440
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36688,
+          "private_kib": 20116,
+          "shared_kib": 84820
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 7,
+      "seconds_to_niri_window": 0.598223,
+      "seconds_from_window_close_to_exit": 0.072212,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 491051,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130306,
+          "private_kib": 102016,
+          "shared_kib": 132980
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 324108,
+          "private_kib": 162116,
+          "shared_kib": 786060
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36637,
+          "private_kib": 20112,
+          "shared_kib": 84840
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 8,
+      "seconds_to_niri_window": 0.593815,
+      "seconds_from_window_close_to_exit": 0.072603,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 486509,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 129678,
+          "private_kib": 101444,
+          "shared_kib": 132840
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 320086,
+          "private_kib": 158208,
+          "shared_kib": 785788
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36745,
+          "private_kib": 20232,
+          "shared_kib": 84776
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 9,
+      "seconds_to_niri_window": 0.60017,
+      "seconds_from_window_close_to_exit": 0.071857,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 489196,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130048,
+          "private_kib": 101752,
+          "shared_kib": 133052
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 322514,
+          "private_kib": 160612,
+          "shared_kib": 785812
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36634,
+          "private_kib": 20124,
+          "shared_kib": 84584
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 10,
+      "seconds_to_niri_window": 0.599304,
+      "seconds_from_window_close_to_exit": 0.071928,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 491257,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 129937,
+          "private_kib": 101656,
+          "shared_kib": 132988
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 324651,
+          "private_kib": 162736,
+          "shared_kib": 785092
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36669,
+          "private_kib": 20128,
+          "shared_kib": 84816
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 11,
+      "seconds_to_niri_window": 0.599277,
+      "seconds_from_window_close_to_exit": 0.071953,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 488390,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130023,
+          "private_kib": 101784,
+          "shared_kib": 132860
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 321707,
+          "private_kib": 159804,
+          "shared_kib": 786004
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36660,
+          "private_kib": 20164,
+          "shared_kib": 84728
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 12,
+      "seconds_to_niri_window": 0.600722,
+      "seconds_from_window_close_to_exit": 0.072019,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 488176,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130687,
+          "private_kib": 102368,
+          "shared_kib": 133036
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 320744,
+          "private_kib": 158364,
+          "shared_kib": 783664
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36745,
+          "private_kib": 20192,
+          "shared_kib": 84800
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 13,
+      "seconds_to_niri_window": 0.598254,
+      "seconds_from_window_close_to_exit": 0.072265,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 489535,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130359,
+          "private_kib": 102104,
+          "shared_kib": 132988
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 322486,
+          "private_kib": 160188,
+          "shared_kib": 782832
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36690,
+          "private_kib": 20124,
+          "shared_kib": 84876
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 14,
+      "seconds_to_niri_window": 0.597233,
+      "seconds_from_window_close_to_exit": 0.071947,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 492472,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130432,
+          "private_kib": 102124,
+          "shared_kib": 133092
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 325391,
+          "private_kib": 162916,
+          "shared_kib": 785556
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36649,
+          "private_kib": 20132,
+          "shared_kib": 84600
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 15,
+      "seconds_to_niri_window": 0.598636,
+      "seconds_from_window_close_to_exit": 0.072516,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 489938,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130322,
+          "private_kib": 102032,
+          "shared_kib": 133148
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 323009,
+          "private_kib": 160488,
+          "shared_kib": 786060
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36607,
+          "private_kib": 20112,
+          "shared_kib": 84544
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 16,
+      "seconds_to_niri_window": 0.600922,
+      "seconds_from_window_close_to_exit": 0.072465,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 492504,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 129896,
+          "private_kib": 101696,
+          "shared_kib": 132916
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 325980,
+          "private_kib": 163524,
+          "shared_kib": 786108
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36628,
+          "private_kib": 20124,
+          "shared_kib": 84684
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 17,
+      "seconds_to_niri_window": 0.599135,
+      "seconds_from_window_close_to_exit": 0.072541,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 491443,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130338,
+          "private_kib": 102032,
+          "shared_kib": 132848
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 324398,
+          "private_kib": 162144,
+          "shared_kib": 781076
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36707,
+          "private_kib": 20112,
+          "shared_kib": 84704
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 18,
+      "seconds_to_niri_window": 0.602253,
+      "seconds_from_window_close_to_exit": 0.072043,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 493179,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130256,
+          "private_kib": 102120,
+          "shared_kib": 132816
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 326237,
+          "private_kib": 163844,
+          "shared_kib": 785780
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36686,
+          "private_kib": 20164,
+          "shared_kib": 84868
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 19,
+      "seconds_to_niri_window": 0.600751,
+      "seconds_from_window_close_to_exit": 0.071989,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 487012,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130047,
+          "private_kib": 101780,
+          "shared_kib": 132840
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 320271,
+          "private_kib": 157848,
+          "shared_kib": 784136
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36694,
+          "private_kib": 20160,
+          "shared_kib": 84764
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 20,
+      "seconds_to_niri_window": 0.597456,
+      "seconds_from_window_close_to_exit": 0.072035,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 490801,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 129649,
+          "private_kib": 101348,
+          "shared_kib": 132880
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 324400,
+          "private_kib": 162100,
+          "shared_kib": 783376
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36752,
+          "private_kib": 20188,
+          "shared_kib": 84708
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 21,
+      "seconds_to_niri_window": 0.596547,
+      "seconds_from_window_close_to_exit": 0.122623,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 488428,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130192,
+          "private_kib": 101952,
+          "shared_kib": 132956
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 321557,
+          "private_kib": 159092,
+          "shared_kib": 785752
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36679,
+          "private_kib": 20148,
+          "shared_kib": 84836
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 22,
+      "seconds_to_niri_window": 0.600075,
+      "seconds_from_window_close_to_exit": 0.071847,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 486721,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130149,
+          "private_kib": 101948,
+          "shared_kib": 132732
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 319891,
+          "private_kib": 157556,
+          "shared_kib": 784148
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36681,
+          "private_kib": 20148,
+          "shared_kib": 84596
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 23,
+      "seconds_to_niri_window": 0.603381,
+      "seconds_from_window_close_to_exit": 0.071708,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 489178,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130278,
+          "private_kib": 102004,
+          "shared_kib": 132732
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 322094,
+          "private_kib": 159764,
+          "shared_kib": 781704
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36806,
+          "private_kib": 20224,
+          "shared_kib": 84720
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 24,
+      "seconds_to_niri_window": 0.598028,
+      "seconds_from_window_close_to_exit": 0.071915,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 489176,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130339,
+          "private_kib": 101992,
+          "shared_kib": 132940
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 322168,
+          "private_kib": 159752,
+          "shared_kib": 784304
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36669,
+          "private_kib": 20136,
+          "shared_kib": 84544
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 25,
+      "seconds_to_niri_window": 0.603423,
+      "seconds_from_window_close_to_exit": 0.072819,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 491910,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130180,
+          "private_kib": 101784,
+          "shared_kib": 133464
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 324926,
+          "private_kib": 162424,
+          "shared_kib": 786032
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36804,
+          "private_kib": 20244,
+          "shared_kib": 84780
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 26,
+      "seconds_to_niri_window": 0.605336,
+      "seconds_from_window_close_to_exit": 0.072228,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 489514,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130167,
+          "private_kib": 101868,
+          "shared_kib": 132924
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 322665,
+          "private_kib": 160164,
+          "shared_kib": 785240
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36682,
+          "private_kib": 20152,
+          "shared_kib": 84752
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 27,
+      "seconds_to_niri_window": 0.59885,
+      "seconds_from_window_close_to_exit": 0.072399,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 490601,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130020,
+          "private_kib": 101744,
+          "shared_kib": 132984
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 323898,
+          "private_kib": 161456,
+          "shared_kib": 783664
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36683,
+          "private_kib": 20132,
+          "shared_kib": 84676
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 28,
+      "seconds_to_niri_window": 0.596729,
+      "seconds_from_window_close_to_exit": 0.071867,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 489775,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130430,
+          "private_kib": 102116,
+          "shared_kib": 133140
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 322612,
+          "private_kib": 160216,
+          "shared_kib": 784148
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36733,
+          "private_kib": 20180,
+          "shared_kib": 84744
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 29,
+      "seconds_to_niri_window": 0.600223,
+      "seconds_from_window_close_to_exit": 0.072243,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 489237,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130005,
+          "private_kib": 101656,
+          "shared_kib": 133280
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 322512,
+          "private_kib": 160032,
+          "shared_kib": 785840
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36720,
+          "private_kib": 20200,
+          "shared_kib": 84696
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 30,
+      "seconds_to_niri_window": 0.600307,
+      "seconds_from_window_close_to_exit": 0.072175,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 12,
+      "process_tree_pss_kib": 489476,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 1,
+          "pss_kib": 130194,
+          "private_kib": 101848,
+          "shared_kib": 133240
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 10,
+          "pss_kib": 322587,
+          "private_kib": 160148,
+          "shared_kib": 783736
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 36695,
+          "private_kib": 20144,
+          "shared_kib": 84544
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    }
+  ],
+  "summary": {
+    "run_count": 30,
+    "window_startup_median_seconds": 0.5992195,
+    "window_startup_p90_seconds": 0.603381,
+    "process_tree_pss_median_kib": 489856.5,
+    "process_tree_pss_p90_kib": 492693,
+    "orphan_runs": 0
+  },
+  "limitations": [
+    "niri window mapping is first visible native window, not first rendered page",
+    "fresh temporary profile per run; warm-start behavior is not measured",
+    "PSS is sampled once after the configured settle interval",
+    "role totals use command-line hints and retain an ambiguous zygote/forked-child bucket",
+    "GPU memory, JavaScript, video decode, scrolling, and frame latency are not measured"
+  ]
+}
