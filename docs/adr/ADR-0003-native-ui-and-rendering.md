@@ -56,14 +56,15 @@ Linux direction is CEF Views; this evidence does not close production readiness.
 On Linux, CEF's `cef_window_handle_t` is `unsigned long`, and `parent_window` is
 the native child-window parent handle. That matches X11-style foreign-window
 parenting; it is not a Wayland `wl_surface` handle. GTK4/Wayland cannot
-reparent an unrelated CEF client's surface into its own widget tree. The local GTK4 Wayland probe confirmed the surface is a `wl_surface`
-pointer. The GTK4/X11 host obtained an XID and launched Elandra with it as
+reparent an unrelated CEF client's surface into its own widget tree. The local GTK4 Wayland probe confirmed the surface is a `wl_surface` pointer. The GTK4/X11 host obtained an XID and launched Elandra with it as
 `parent_window`, but CEF's GPU process exited repeatedly with code 139 after
 Mesa failed to open the GBM device; no child rendering was observed.
 
 The pinned Rust binding's optional `accelerated_osr` feature provides a Linux
-DMA-BUF/Vulkan import helper for `OnAcceleratedPaint`. The CEF frame is
-transient and the helper copies into a client-owned texture while synchronizing
-GPU completion. This is a viable experiment path that may require a GPU-to-GPU
-copy; it does not imply CPU readback or zero-copy. No import or latency result
-exists yet.
+DMA-BUF/Vulkan import helper for `OnAcceleratedPaint`; it copies the transient
+frame into a client-owned texture and waits for GPU completion. The local
+NVIDIA adapter exposes the required DMA-BUF extensions, but CEF produced only
+software `OnPaint` callbacks on both Wayland and XWayland during the prototype
+runs. The importer therefore did not execute, and no copy or latency result
+exists. The delivery blocker is in CEF's accelerated OSR path on this host, not
+in Vulkan extension availability. No zero-copy claim is made.

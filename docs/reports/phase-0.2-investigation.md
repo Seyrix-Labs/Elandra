@@ -198,12 +198,26 @@ GTK4 does not provide GTK3's `GtkSocket`/`GtkPlug` embedding path. The GTK4/X11
 child-window experiment is documented above; it did not render content and
 would not demonstrate native Wayland embedding even if successful.
 
-The pinned binding exposes Linux accelerated `OnAcceleratedPaint` planes and
-an optional `accelerated_osr` Vulkan/wgpu DMA-BUF importer. The CEF frame is
-transient; importing it requires a GPU copy into a client-owned texture and
-waiting for GPU completion. That is a GPU-to-GPU copy, not a CPU readback. No
-OSR import, texture ownership, synchronization, latency, resize, or input
-experiment has been run. No zero-copy claim is made.
+An opt-in accelerated OSR path now builds against the pinned CEF DMA-BUF importer.
+It requests a Vulkan `wgpu` device with `VULKAN_EXTERNAL_MEMORY_DMA_BUF`; the
+adapter was the NVIDIA GeForce RTX 5070 Ti, and `/dev/dri/renderD128` maps to the
+same vendor/device IDs in sysfs. The NVIDIA and llvmpipe Vulkan devices report
+`VK_KHR_external_memory_fd`, `VK_EXT_external_memory_dma_buf`, and
+`VK_EXT_image_drm_format_modifier` support; results and the probe are in
+[`phase-0.2-osr-vulkan-capabilities.json`](../../benchmarks/phase-0.2-osr-vulkan-capabilities.json)
+and [`prototypes/accelerated-osr`](../../prototypes/accelerated-osr/README.md).
+
+Runtime tests used an animated local data page, the deterministic WebGL workload,
+and an XWayland attempt. All invoked CEF's software `OnPaint` callback at
+1280x800; none invoked `OnAcceleratedPaint`, so the importer did not run and no
+GPU-to-GPU copy, retained texture, synchronization time, or frame latency was
+measured. CEF therefore fell back to a CPU bitmap callback in these runs. The
+Wayland run logged that Ozone Wayland is incompatible with Vulkan. The XWayland
+run also logged Mesa permission denial opening `/usr/lib/gbm/dri_gbm.so`. The
+current blocker is accelerated CEF OSR frame delivery, despite Vulkan DMA-BUF
+extension support on the NVIDIA device. No zero-copy claim is made; the
+implemented importer explicitly copies into an application-owned texture and
+waits for GPU completion when a frame reaches it.
 
 The tested native CEF window opened under Wayland. CEF logged that Ozone
 Wayland is incompatible with Vulkan; prior Phase 0.1 evidence showed ANGLE
@@ -212,12 +226,13 @@ or hardware video decoding work.
 
 ## Remaining work and verdict
 
-- Investigate why `OnRenderProcessTerminated` was not observed and verify a
-  confirmed renderer crash/reload recovery.
+- Investigate why `OnRenderProcessTerminated` was not observed and test whether
+  the crashed URL can be reloaded automatically; new-page recovery is confirmed.
 - Reproduce the CEF Views success, diagnose the later blank window, and validate
   focus, resize, accessibility, and HiDPI behavior for the selected direction.
-- Build the accelerated OSR importer prototype and measure transfer/copy,
-  readback, synchronization, latency, resize, and input behavior.
+- Determine why CEF delivers software `OnPaint` frames on Wayland and XWayland;
+  once accelerated frames arrive, measure the importer copy, synchronization,
+  latency, retained texture, resize, and input behavior.
 - Complete input, IME, clipboard, fractional scale, resize, video/decode,
   compositor, and XWayland checks.
 - Expand benchmark repetition/workloads and run the stripped-runtime size test.
@@ -227,6 +242,6 @@ or hardware video decoding work.
 **Phase 0 verdict: incomplete.** Renderer host identities, separate processes,
 site isolation for the controlled cross-site iframe, and effective renderer
 sandboxing are now demonstrated. The Network Service's unsandboxed Linux mode
-is understood as upstream behavior. Crash notification, repeatable CEF Views startup, GTK4 child rendering, broader
-functional validation, comparative benchmarks, and distribution size validation
-remain open.
+is understood as upstream behavior. Crash notification, repeatable CEF Views startup, GTK4 child rendering, OSR
+accelerated-frame delivery, broader functional validation, multi-workload
+comparative benchmarks, and distribution size validation remain open.

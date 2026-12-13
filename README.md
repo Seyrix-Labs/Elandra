@@ -37,3 +37,13 @@ The experimental CEF Views window can be enabled for a single run with
 `ELANDRA_CEF_VIEWS=1 scripts/run-elandra.sh https://example.org`. The GTK4
 surface and XWayland child-window probe is documented in
 [`prototypes/gtk4-cef-host`](prototypes/gtk4-cef-host/README.md).
+
+The accelerated OSR diagnostic path is optional and requires its build feature:
+
+```sh
+cargo build -p elandra-app --release --features elandra-engine/accelerated-osr
+ELANDRA_ACCELERATED_OSR=1 scripts/run-elandra.sh file:///absolute/path/to/page.html
+```
+
+The current probe reports a software paint fallback on this Wayland/XWayland
+setup; see [`prototypes/accelerated-osr`](prototypes/accelerated-osr/README.md).

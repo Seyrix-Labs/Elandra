@@ -1,0 +1,55 @@
+{
+  "libvulkan": "libvulkan.so.1",
+  "devices": [
+    {
+      "name": "NVIDIA GeForce RTX 5070 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2c05",
+      "device_type": 2,
+      "dma_buf_extensions": {
+        "VK_EXT_external_memory_dma_buf": true,
+        "VK_EXT_image_drm_format_modifier": true,
+        "VK_KHR_external_memory_fd": true
+      }
+    },
+    {
+      "name": "llvmpipe (LLVM 23.1.5, 256 bits)",
+      "vendor_id": "0x10005",
+      "device_id": "0x0000",
+      "device_type": 4,
+      "dma_buf_extensions": {
+        "VK_EXT_external_memory_dma_buf": true,
+        "VK_EXT_image_drm_format_modifier": true,
+        "VK_KHR_external_memory_fd": true
+      }
+    }
+  ],
+  "driver": "620.85.02",
+  "renderer_node": {
+    "path": "/dev/dri/renderD128",
+    "sysfs_vendor": "0x10de",
+    "sysfs_device": "0x2c05"
+  },
+  "runtime_wgpu_adapter": {
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "vendor_id": "0x10de",
+    "device_type": "DiscreteGpu"
+  },
+  "cef_osr_runs": [
+    {
+      "backend": "Wayland",
+      "workload": "file:///home/quake/Projects/Elandra/tests/workloads/osr-accelerated.html",
+      "result": "ELANDRA_OSR software_paint width=1280 height=800; no OnAcceleratedPaint callback"
+    },
+    {
+      "backend": "Wayland",
+      "workload": "animated local data URL with opacity changes",
+      "result": "ELANDRA_OSR software_paint width=1280 height=800; no OnAcceleratedPaint callback"
+    },
+    {
+      "backend": "X11 via XWayland",
+      "workload": "file:///home/quake/Projects/Elandra/tests/workloads/gpu-probe.html",
+      "result": "ELANDRA_OSR software_paint width=1280 height=800; no OnAcceleratedPaint callback; Mesa denied access to /usr/lib/gbm/dri_gbm.so"
+    }
+  ]
+}

@@ -10,6 +10,22 @@ use std::{
 static TRACE_ACTIVE: AtomicBool = AtomicBool::new(false);
 static TRACE_PATH: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
 
+#[cfg(feature = "accelerated-osr")]
+struct OsrGpuContext {
+    _instance: wgpu::Instance,
+    device: wgpu::Device,
+    queue: wgpu::Queue,
+}
+
+#[cfg(feature = "accelerated-osr")]
+static OSR_GPU: std::sync::OnceLock<OsrGpuContext> = std::sync::OnceLock::new();
+#[cfg(feature = "accelerated-osr")]
+static OSR_LAST_TEXTURE: std::sync::Mutex<Option<wgpu::Texture>> = std::sync::Mutex::new(None);
+#[cfg(feature = "accelerated-osr")]
+static OSR_IMPORT_REPORTED: AtomicBool = AtomicBool::new(false);
+#[cfg(feature = "accelerated-osr")]
+static OSR_SOFTWARE_PAINT_REPORTED: AtomicBool = AtomicBool::new(false);
+
 fn parse_user_url(arguments: impl IntoIterator<Item = String>) -> Result<Option<String>, String> {
     let arguments: Vec<_> = arguments.into_iter().collect();
     if arguments.iter().any(|argument| argument.starts_with('-')) {
@@ -88,6 +104,94 @@ wrap_client! {
 
         fn request_handler(&self) -> Option<RequestHandler> {
             Some(ElandraRequestHandler::new())
+        }
+
+        fn render_handler(&self) -> Option<RenderHandler> {
+            #[cfg(feature = "accelerated-osr")]
+            if accelerated_osr_enabled() {
+                return Some(ElandraOsrRenderHandler::new());
+            }
+            None
+        }
+    }
+}
+
+#[cfg(feature = "accelerated-osr")]
+wrap_render_handler! {
+    struct ElandraOsrRenderHandler {}
+
+    impl RenderHandler {
+        fn view_rect(&self, _browser: Option<&mut Browser>, rect: Option<&mut Rect>) {
+            if let Some(rect) = rect {
+                *rect = Rect { x: 0, y: 0, width: 1280, height: 800 };
+            }
+        }
+
+        fn on_paint(
+            &self,
+            _browser: Option<&mut Browser>,
+            type_: PaintElementType,
+            _dirty_rects: Option<&[Rect]>,
+            _buffer: *const u8,
+            width: i32,
+            height: i32,
+        ) {
+            if type_ == PaintElementType::VIEW
+                && !OSR_SOFTWARE_PAINT_REPORTED.swap(true, Ordering::AcqRel)
+            {
+                eprintln!("ELANDRA_OSR event=software_paint width={width} height={height}");
+            }
+        }
+
+        fn on_accelerated_paint(
+            &self,
+            _browser: Option<&mut Browser>,
+            type_: PaintElementType,
+            _dirty_rects: Option<&[Rect]>,
+            info: Option<&AcceleratedPaintInfo>,
+        ) {
+            if type_ != PaintElementType::VIEW
+                || OSR_IMPORT_REPORTED.load(Ordering::Acquire)
+            {
+                return;
+            }
+            let Some(info) = info else { return };
+            let Some(gpu) = OSR_GPU.get() else { return };
+            let size = &info.extra.coded_size;
+            let started = std::time::Instant::now();
+            let handle = osr_texture_import::SharedTextureHandle::new(info);
+            // SAFETY: CEF invokes this callback while the current DMA-BUF frame is
+            // valid. The wgpu Vulkan device was selected from the discrete NVIDIA
+            // adapter used by CEF. The importer copies into an owned texture and
+            // waits for GPU completion before returning, so no borrowed CEF frame
+            // resource is retained after this callback.
+            match unsafe { handle.import_texture(&gpu.device, &gpu.queue) } {
+                Ok(texture) => {
+                    let elapsed_us = started.elapsed().as_micros();
+                    if let Ok(mut last) = OSR_LAST_TEXTURE.lock() {
+                        *last = Some(texture);
+                    }
+                    if !OSR_IMPORT_REPORTED.swap(true, Ordering::AcqRel) {
+                        eprintln!(
+                            "ELANDRA_OSR event=dmabuf_imported width={} height={} planes={} copy_wait_us={}",
+                            size.width,
+                            size.height,
+                            info.plane_count,
+                            elapsed_us,
+                        );
+                    }
+                }
+                Err(error) => {
+                    if !OSR_IMPORT_REPORTED.swap(true, Ordering::AcqRel) {
+                        eprintln!(
+                            "ELANDRA_OSR event=dmabuf_import_failed width={} height={} planes={} error={error}",
+                            size.width,
+                            size.height,
+                            info.plane_count,
+                        );
+                    }
+                }
+            }
         }
     }
 }
@@ -356,6 +460,13 @@ wrap_browser_process_handler! {
                 create_cef_views_window(&self.initial_url);
                 return;
             }
+            if accelerated_osr_enabled() {
+                #[cfg(feature = "accelerated-osr")]
+                create_accelerated_osr_browser(&self.initial_url);
+                #[cfg(not(feature = "accelerated-osr"))]
+                eprintln!("elandra: accelerated OSR needs the accelerated-osr build feature");
+                return;
+            }
             let url = CefString::from(self.initial_url.as_str());
             let mut window_info = WindowInfo::default();
             if let Some(parent) = std::env::var("ELANDRA_CEF_PARENT_WINDOW")
@@ -393,6 +504,10 @@ fn cef_views_enabled() -> bool {
     std::env::var_os("ELANDRA_CEF_VIEWS").is_some()
 }
 
+fn accelerated_osr_enabled() -> bool {
+    std::env::var_os("ELANDRA_ACCELERATED_OSR").is_some()
+}
+
 fn create_cef_views_window(initial_url: &str) {
     let url = CefString::from(initial_url);
     let settings = BrowserSettings::default();
@@ -425,6 +540,96 @@ fn create_cef_views_window(initial_url: &str) {
     }));
     window.show();
     eprintln!("elandra: CEF Views prototype enabled (location toolbar)");
+}
+
+#[cfg(feature = "accelerated-osr")]
+fn create_accelerated_osr_browser(initial_url: &str) {
+    let url = CefString::from(initial_url);
+    let settings = BrowserSettings::default();
+    let window_info = WindowInfo {
+        windowless_rendering_enabled: true.into(),
+        ..Default::default()
+    };
+    let mut client = ElandraClient::new(BrowserState::new());
+    let created = browser_host_create_browser(
+        Some(&window_info),
+        Some(&mut client),
+        Some(&url),
+        Some(&settings),
+        None,
+        None,
+    );
+    if created == 0 {
+        eprintln!("elandra: CEF rejected accelerated OSR browser creation");
+        quit_message_loop();
+    } else {
+        eprintln!("elandra: accelerated OSR diagnostic browser started (1280x800)");
+    }
+}
+
+#[cfg(feature = "accelerated-osr")]
+fn initialize_osr_gpu() -> Result<(), String> {
+    let instance = wgpu::Instance::new(wgpu::InstanceDescriptor {
+        backends: wgpu::Backends::VULKAN,
+        ..wgpu::InstanceDescriptor::new_without_display_handle()
+    });
+    let adapter = block_on(instance.request_adapter(&wgpu::RequestAdapterOptions {
+        power_preference: wgpu::PowerPreference::HighPerformance,
+        force_fallback_adapter: false,
+        compatible_surface: None,
+        apply_limit_buckets: false,
+    }))
+    .map_err(|error| format!("no Vulkan adapter available for OSR: {error}"))?;
+    let adapter_info = adapter.get_info();
+    let required_features = wgpu::Features::VULKAN_EXTERNAL_MEMORY_DMA_BUF;
+    if !adapter.features().contains(required_features) {
+        return Err(format!(
+            "Vulkan adapter {} lacks VULKAN_EXTERNAL_MEMORY_DMA_BUF",
+            adapter_info.name
+        ));
+    }
+    eprintln!(
+        "ELANDRA_OSR adapter name={:?} vendor_id={:#06x} device_type={:?}",
+        adapter_info.name, adapter_info.vendor, adapter_info.device_type
+    );
+    let descriptor = wgpu::DeviceDescriptor {
+        label: Some("Elandra accelerated OSR importer"),
+        required_features,
+        ..Default::default()
+    };
+    let (device, queue) = block_on(adapter.request_device(&descriptor))
+        .map_err(|error| format!("could not create OSR Vulkan device: {error}"))?;
+    OSR_GPU
+        .set(OsrGpuContext {
+            _instance: instance,
+            device,
+            queue,
+        })
+        .map_err(|_| "OSR Vulkan device was initialized more than once".to_owned())
+}
+
+#[cfg(feature = "accelerated-osr")]
+fn block_on<F: std::future::Future>(future: F) -> F::Output {
+    struct ThreadWake(std::thread::Thread);
+    impl std::task::Wake for ThreadWake {
+        fn wake(self: std::sync::Arc<Self>) {
+            self.0.unpark();
+        }
+
+        fn wake_by_ref(self: &std::sync::Arc<Self>) {
+            self.0.unpark();
+        }
+    }
+
+    let waker = std::task::Waker::from(std::sync::Arc::new(ThreadWake(std::thread::current())));
+    let mut context = std::task::Context::from_waker(&waker);
+    let mut future = std::pin::pin!(future);
+    loop {
+        match future.as_mut().poll(&mut context) {
+            std::task::Poll::Ready(value) => return value,
+            std::task::Poll::Pending => std::thread::park(),
+        }
+    }
 }
 
 fn start_tracing_if_requested() {
@@ -477,6 +682,16 @@ pub fn run() -> Result<(), String> {
         return Ok(());
     }
 
+    if accelerated_osr_enabled() {
+        #[cfg(feature = "accelerated-osr")]
+        initialize_osr_gpu()?;
+        #[cfg(not(feature = "accelerated-osr"))]
+        return Err(
+            "accelerated OSR requires building with --features elandra-engine/accelerated-osr"
+                .to_owned(),
+        );
+    }
+
     let profile_dir = elandra_platform::profile_dir()
         .map_err(|error| format!("cannot prepare private browser profile: {error}"))?;
     let cache_dir = elandra_platform::cache_dir()
@@ -497,6 +712,7 @@ pub fn run() -> Result<(), String> {
         .unwrap_or_default();
     let settings = Settings {
         no_sandbox: false as _,
+        windowless_rendering_enabled: accelerated_osr_enabled().into(),
         cache_path,
         root_cache_path,
         resources_dir_path,

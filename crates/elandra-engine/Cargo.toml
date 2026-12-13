@@ -5,7 +5,11 @@ edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
 
+[features]
+accelerated-osr = ["cef/accelerated_osr", "dep:wgpu"]
+
 [dependencies]
 cef.workspace = true
 elandra-core = { path = "../elandra-core" }
 elandra-platform = { path = "../elandra-platform" }
+wgpu = { version = "=30.0.0", features = ["vulkan"], optional = true }
