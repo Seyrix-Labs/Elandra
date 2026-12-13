@@ -32,3 +32,8 @@ scripts/run-elandra.sh https://example.org
 ## Security status
 
 The prototype does not disable CEF's sandbox or TLS certificate verification. That is configuration intent, not proof that the sandbox actually initialized or that renderer restrictions are active. Do not treat this prototype as security-validated until the checks in the Phase 0 report pass.
+
+The experimental CEF Views window can be enabled for a single run with
+`ELANDRA_CEF_VIEWS=1 scripts/run-elandra.sh https://example.org`. The GTK4
+surface and XWayland child-window probe is documented in
+[`prototypes/gtk4-cef-host`](prototypes/gtk4-cef-host/README.md).

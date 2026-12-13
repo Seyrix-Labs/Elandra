@@ -1,6 +1,6 @@
 # ADR-0003: Native UI and browser rendering
 
-- Status: Proposed; no permanent framework selected
+- Status: CEF Views selected for the Linux browser chrome direction; validation remains open
 - Date: 2026-12-13
 
 ## Context
@@ -19,11 +19,11 @@ CEF offers native windowed rendering and off-screen rendering (OSR). Elandra tar
 
 ## Decision
 
-Use CEF's minimal native windowed path for the initial runtime prototype. Do not accept this as the final UI framework decision. Evaluate GTK4, Iced, Slint, egui, and winit with measured integration, accessibility, input, and memory results. Accelerated OSR is a candidate and must be proven to avoid CPU readback and repeated uploads before adoption.
+Use CEF Views with its location toolbar and CEF-native window rendering for the Linux browser chrome direction. This avoids a cross-toolkit surface bridge and succeeded once in a live Wayland run. Keep the ordinary native CEF path as the fallback while the Views startup reproducibility and resize/focus/accessibility checks remain open. GTK4 Wayland child embedding is incompatible with the available native handle types. GTK4/XWayland remains an unproven fallback because its first CEF child-window run failed in Mesa GPU initialization. Accelerated OSR remains a separate candidate; its transfer, synchronization, and input behavior must be measured before adoption.
 
 ## Consequences
 
-The first prototype can isolate CEF lifecycle quickly. Wayland, fractional scaling, IME, clipboard, and texture-copy behavior remain unvalidated until exercised.
+The Views prototype exercised one native Wayland window and address-field navigation. Reproducibility, resizing, fractional scaling, IME, clipboard, and texture-copy behavior remain unvalidated.
 
 ## Comparative assessment
 
@@ -36,30 +36,30 @@ The first prototype can isolate CEF lifecycle quickly. Wayland, fractional scali
 | Custom winit + wgpu | Directly owns the window; CEF OSR integration required | Direct Wayland/X11 and GPU surface control; CEF shared texture import is complex | Can minimize UI framework overhead, while requiring an explicit rendering stack | IME hooks exist; accessibility, chrome widgets, clipboard, and focus rules become Elandra work | Cross-platform Rust crates; Apache-2.0/MIT; active foundation project |
 | CEF native window / Views | Direct CEF integration, least surface-bridge work | Actual protocol depends on CEF's Linux build; observed binary links X11 libraries, so XWayland is a likely path | Avoids a separate app renderer; CEF runtime dominates and must be measured | Chromium content input is built in; native chrome accessibility, IME, and fractional scale still need testing | Cross-platform API, but binding and Linux backend update cadence are tied to CEF |
 
-These are feasibility assessments, not benchmark results. GTK4 is the leading candidate for browser chrome if its surface model can coexist with CEF. An OSR/wgpu prototype is the leading candidate for native Wayland, contingent on measured DMA-BUF/external-memory import without CPU readback. No permanent choice is made in this phase.
+These are feasibility assessments, not benchmark results. The Phase 0.2 architecture direction is CEF Views on Linux. No OSR/wgpu integration was completed.
 
 ## Unresolved risks
 
-- Native CEF windowed path may be X11-only, causing XWayland under a Wayland session.
-- Texture interop can fail across APIs/drivers or fall back to CPU copies.
-- UI framework accessibility and IME support need hands-on verification.
+- A second CEF Views launch produced a blank window; startup and navigation reliability need investigation.
+- The GTK4/XWayland child-window test failed during Mesa GPU initialization; a working CEF child surface was not demonstrated.
+- Resizing, fractional scale, accessibility, IME, and clipboard behavior need hands-on verification.
 
 ## Phase 0.2 API inspection
 
 The pinned CEF 158 headers expose `CefBrowserView`, `CefWindow`, and a
-Chrome-style toolbar API that can host browser controls and web content in one
-CEF Views hierarchy. This is the leading native-chrome prototype because it
-avoids embedding a foreign Wayland surface. It has not yet been implemented or
-validated for the address field, focus, keyboard, accessibility, resize, or
-HiDPI behavior, so no permanent decision is made. The existing native CEF
-windowed path opened under the Wayland session, but it provides no integrated
-browser chrome.
+Chrome-style toolbar API. An opt-in prototype creates this hierarchy with the
+`LOCATION` toolbar. One native Wayland run loaded a page and accepted a second
+URL from its location field. A later launch produced a blank 800x600 window, so
+startup repeatability and further interaction checks remain open. The selected
+Linux direction is CEF Views; this evidence does not close production readiness.
 
 On Linux, CEF's `cef_window_handle_t` is `unsigned long`, and `parent_window` is
 the native child-window parent handle. That matches X11-style foreign-window
-parenting; it is not a Wayland `wl_surface` handle. GTK4/Wayland cannot reparent
-an unrelated CEF client's surface into its own widget tree. An XWayland GTK4
-experiment remains possible, but it would be a separate compatibility path.
+parenting; it is not a Wayland `wl_surface` handle. GTK4/Wayland cannot
+reparent an unrelated CEF client's surface into its own widget tree. The local GTK4 Wayland probe confirmed the surface is a `wl_surface`
+pointer. The GTK4/X11 host obtained an XID and launched Elandra with it as
+`parent_window`, but CEF's GPU process exited repeatedly with code 139 after
+Mesa failed to open the GBM device; no child rendering was observed.
 
 The pinned Rust binding's optional `accelerated_osr` feature provides a Linux
 DMA-BUF/Vulkan import helper for `OnAcceleratedPaint`. The CEF frame is

@@ -117,19 +117,39 @@ prior blank-page comparison.
 
 ## Rendering architecture findings
 
-The pinned CEF 158 headers expose `CefBrowserView`, `CefWindow`, and a
-Chrome-style toolbar API, making a single CEF Views window the leading native
-chrome prototype. It could host an address field and browser content without a
-foreign surface bridge. No integrated Views window has been built; focus,
-accessibility, resize, HiDPI, keyboard, and address submission remain untested.
-No permanent architecture is selected yet.
+An opt-in `ELANDRA_CEF_VIEWS=1` path now creates a `CefBrowserView`, a top-level
+`CefWindow`, and CEF's `LOCATION` toolbar. In the first live Wayland run, the
+window showed a local HTML page; Ctrl+L focused the location field, and entering
+a second `data:` URL changed the displayed page title. A later launch created a
+blank 800x600 surface with no title and did not respond to the same keyboard
+entry. The prototype therefore demonstrated the integrated path once, but
+repeatability, startup failure reporting, window close, focus, accessibility,
+resize, and HiDPI still need validation. The implementation is available behind
+the environment switch; the normal startup path is unchanged.
+
+The GTK4 host prototype is in [`prototypes/gtk4-cef-host`](../../prototypes/gtk4-cef-host/README.md).
+On this Wayland session it reported a `wl_surface` pointer. The pinned CEF Linux
+`cef_window_handle_t` is `unsigned long`, and CEF's child-window API expects a
+native window ID; the GTK Wayland pointer cannot be used as that parent handle.
+The GTK4/X11 mode obtained XID `0xe00004` and launched Elandra with that parent,
+but the CEF GPU process repeatedly exited with code 139. Mesa reported that it
+could not open `/usr/lib/gbm/dri_gbm.so` due to permission denied, followed by
+`XGetWindowAttributes` failure. No rendered CEF child was observed. This is a
+failed XWayland integration run, not evidence that GTK4/CEF X11 embedding works.
+
+**Architecture direction:** use CEF Views for browser chrome and CEF-native
+window rendering on Linux. It avoids cross-toolkit surface sharing and has one
+successful live Wayland/location-field navigation run. Keep GTK4/XWayland as a
+fallback experiment only; its child rendering path failed in the current Mesa
+setup. The second blank CEF Views launch makes reproducibility a Phase 0 blocker,
+so this direction is selected but not yet closed as a production-ready choice.
 
 On Linux, `cef_window_info_t.parent_window` is an `unsigned long` native handle
 for child-window creation; it is not a Wayland `wl_surface` handle. GTK4 cannot
 reparent an unrelated CEF Wayland client's surface into its widget tree, and
-GTK4 does not provide GTK3's `GtkSocket`/`GtkPlug` embedding path. A GTK4+CEF
-prototype has not been built. An XWayland-only experiment may still be
-possible, but would not demonstrate native Wayland embedding.
+GTK4 does not provide GTK3's `GtkSocket`/`GtkPlug` embedding path. The GTK4/X11
+child-window experiment is documented above; it did not render content and
+would not demonstrate native Wayland embedding even if successful.
 
 The pinned binding exposes Linux accelerated `OnAcceleratedPaint` planes and
 an optional `accelerated_osr` Vulkan/wgpu DMA-BUF importer. The CEF frame is
@@ -147,8 +167,8 @@ or hardware video decoding work.
 
 - Investigate why `OnRenderProcessTerminated` was not observed and verify a
   confirmed renderer crash/reload recovery.
-- Build a CEF Views chrome prototype and GTK4 integration prototype, then select
-  a permanent architecture based on live behavior.
+- Reproduce the CEF Views success, diagnose the later blank window, and validate
+  focus, resize, accessibility, and HiDPI behavior for the selected direction.
 - Build the accelerated OSR importer prototype and measure transfer/copy,
   readback, synchronization, latency, resize, and input behavior.
 - Complete input, IME, clipboard, fractional scale, resize, video/decode,
