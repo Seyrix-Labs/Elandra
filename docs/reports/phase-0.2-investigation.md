@@ -87,6 +87,14 @@ page.” This verifies recovery by a new navigation. No
 notification remains unexplained and automatic reload of the crashed URL was
 not tested.
 
+A second direct `chrome://crash` launch logged
+`ELANDRA_DIAG event=request_handler_attached` before Chromium's intentional
+null dereference, then left the browser window alive. After a five-second
+observation, no renderer-termination callback appeared; closing the window
+returned exit code 0. This confirms the request handler was installed, but does
+not explain why CEF omitted the callback. Diagnostic mode now logs handler
+attachment to separate registration from callback delivery.
+
 ## Comparative blank-page measurement
 
 Five fresh-profile runs per browser used `about:blank` under niri/Wayland. The

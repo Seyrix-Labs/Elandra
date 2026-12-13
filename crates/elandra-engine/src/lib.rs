@@ -103,6 +103,9 @@ wrap_client! {
         }
 
         fn request_handler(&self) -> Option<RequestHandler> {
+            if diagnostics_enabled() {
+                eprintln!("ELANDRA_DIAG event=request_handler_attached");
+            }
             Some(ElandraRequestHandler::new())
         }
 
