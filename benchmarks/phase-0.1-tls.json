@@ -1,0 +1,67 @@
+{
+  "cef_version": "158.0.7",
+  "chromium_version": "158.0.8127.108",
+  "profile_policy": "one fresh temporary XDG_CONFIG_HOME per URL",
+  "certificate_bypass_flags": [],
+  "cases": [
+    {
+      "case": "expired",
+      "url": "https://expired.badssl.com/",
+      "expected_title": "Privacy error - Chromium",
+      "observed_title": "Privacy error - Chromium",
+      "expected_invalid_certificate": true,
+      "tls_net_errors": [
+        -201,
+        -201
+      ],
+      "exit_code": 0,
+      "profile_processes_remaining": false,
+      "passed": true
+    },
+    {
+      "case": "self-signed",
+      "url": "https://self-signed.badssl.com/",
+      "expected_title": "Privacy error - Chromium",
+      "observed_title": "Privacy error - Chromium",
+      "expected_invalid_certificate": true,
+      "tls_net_errors": [
+        -101,
+        -202
+      ],
+      "exit_code": 0,
+      "profile_processes_remaining": false,
+      "passed": true
+    },
+    {
+      "case": "hostname-mismatch",
+      "url": "https://wrong.host.badssl.com/",
+      "expected_title": "Privacy error - Chromium",
+      "observed_title": "Privacy error - Chromium",
+      "expected_invalid_certificate": true,
+      "tls_net_errors": [
+        -200,
+        -200
+      ],
+      "exit_code": 0,
+      "profile_processes_remaining": false,
+      "passed": true
+    },
+    {
+      "case": "valid",
+      "url": "https://example.com/",
+      "expected_title": "Example Domain - Chromium",
+      "observed_title": "Example Domain - Chromium",
+      "expected_invalid_certificate": false,
+      "tls_net_errors": [],
+      "exit_code": 0,
+      "profile_processes_remaining": false,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "limitations": [
+    "uses the visible Chromium title and CEF net error logs, not an internal certificate callback",
+    "depends on live badssl.com and example.com DNS/network/certificates",
+    "a passing TLS interstitial proves rejection, not the full certificate policy surface"
+  ]
+}

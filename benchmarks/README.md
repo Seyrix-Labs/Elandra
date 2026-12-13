@@ -11,3 +11,5 @@ For automated niri lifecycle samples, run `../scripts/lifecycle-smoke.py`. It st
 ```
 
 Window mapping is a visible native window milestone, not first rendered content. The runner does not measure warm startup, JS, video decode, GPU memory, or frame latency. The JSON stores every raw run and labels process roles from `/proc` command-line hints; Chromium's zygote title behavior can leave renderer/GPU children ambiguous. Do not compare browsers without noting UI, process, GPU, and feature differences. Record browser versions, profile state, page workload, protocol, driver, run count, median, and percentile values alongside each dataset.
+
+For live invalid-certificate checks, `../scripts/tls-smoke.py` tests expired, self-signed, and hostname-mismatched certificates plus a valid HTTPS control. It records visible Chromium titles and CEF TLS net errors in `../benchmarks/phase-0.1-tls.json`; it does not bypass certificate validation.
