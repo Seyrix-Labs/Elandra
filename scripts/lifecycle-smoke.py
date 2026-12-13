@@ -50,15 +50,22 @@ def pss_snapshot(pid: int) -> dict:
     groups: dict[str, dict[str, int]] = {}
     for process in data["processes"]:
         role = process["role_hint"]
-        group = groups.setdefault(role, {"processes": 0, "pss_kib": 0, "private_kib": 0, "shared_kib": 0})
+        group = groups.setdefault(role, {
+            "processes": 0,
+            "pss_kib": 0,
+            "private_kib": 0,
+            "private_dirty_kib": 0,
+            "shared_kib": 0,
+            "anonymous_kib": 0,
+        })
         group["processes"] += 1
-        group["pss_kib"] += process.get("pss_kib") or 0
-        group["private_kib"] += process.get("private_kib") or 0
-        group["shared_kib"] += process.get("shared_kib") or 0
+        for field in ("pss_kib", "private_kib", "private_dirty_kib", "shared_kib", "anonymous_kib"):
+            group[field] += process.get(field) or 0
     return {
         "process_count": len(data["processes"]),
         "process_tree_pss_kib": sum(group["pss_kib"] for group in groups.values()),
         "by_role_hint": groups,
+        "processes": data["processes"],
     }
 
 

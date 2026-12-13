@@ -15,3 +15,11 @@ Window mapping is a visible native window milestone, not first rendered content.
 For live invalid-certificate checks, `../scripts/tls-smoke.py` tests expired, self-signed, and hostname-mismatched certificates plus a valid HTTPS control. It records visible Chromium titles and CEF TLS net errors in `../benchmarks/phase-0.1-tls.json`; it does not bypass certificate validation.
 
 For a hardware rendering probe, `../scripts/gpu-smoke.py` opens `../tests/workloads/gpu-probe.html`, captures Canvas2D/WebGL/WebGL2 results, Chromium thread/namespace/seccomp evidence, mapped graphics libraries, render-node descriptors, and per-process NVIDIA memory accounting. It writes `../benchmarks/phase-0.1-gpu.json`. It does not test video decoding, full compositor acceleration, or frame latency.
+
+Phase 0.2 lifecycle snapshots now include each process's argv, thread names,
+namespace/security state, PSS, private dirty, anonymous, and shared-memory
+figures. Role labels that depend on inherited zygote argv remain explicitly
+ambiguous; compositor-thread and render-node evidence is included. The five-run
+blank-page comparison is in `phase-0.2-elandra-blank.json` and
+`phase-0.2-chrome-blank.json`, with methodology and patch-version limits in the
+Phase 0.2 investigation report.

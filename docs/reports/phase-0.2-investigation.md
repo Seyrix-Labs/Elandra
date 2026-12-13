@@ -87,6 +87,51 @@ page.” This verifies recovery by a new navigation. No
 notification remains unexplained and automatic reload of the crashed URL was
 not tested.
 
+## Comparative blank-page measurement
+
+Five fresh-profile runs per browser used `about:blank` under niri/Wayland. The
+process inspector sampled `/proc` one second after the first top-level window
+mapped; startup time is therefore window mapping, not first paint. The host was
+an NVIDIA GeForce RTX 5070 Ti with driver 620.85.02. Elandra used CEF 158.0.7 /
+Chromium 158.0.8127.108; Google Chrome was 158.0.8127.36. Both share the same
+Chromium major/minor/build, but the patch levels differ. Chrome's production
+browser UI and Elandra's minimal CEF window are also feature differences.
+
+| Browser | Window mapping median / p90 | Process-family PSS median / p90 | Orphan runs |
+| --- | ---: | ---: | ---: |
+| Elandra | 0.670 / 0.673 s | 493,767 / 495,162 KiB | 0/5 |
+| Google Chrome | 0.730 / 0.733 s | 371,944 / 394,851 KiB | 0/5 |
+
+The median gap is 121,823 KiB (119.0 MiB) in this workload, close to the earlier
+reported approximately 126 MiB difference. The second Chrome run had 17
+processes and 394,851 KiB PSS; the other four measured 366,016–372,882 KiB.
+Both browser families closed cleanly with no profile-matching processes left.
+
+Median process-role attribution is below. Renderer roles in Elandra are labeled
+candidates because its inherited zygote argv is stale; the inspector uses
+`Compositor`/`ThreadPoolSingl` thread evidence, while GPU and Network Service
+have separate thread/FD or command-line evidence. Full per-process argv, thread
+names, namespace/security fields, PSS, private dirty, anonymous, and shared
+measurements are retained in the raw JSON files.
+
+| Role group | Elandra count; PSS / private dirty / anonymous / shared KiB | Chrome count; PSS / private dirty / anonymous / shared KiB |
+| --- | --- | --- |
+| Browser | 1; 129,804 / 49,644 / 47,592 / 132,744 | 1; 82,128 / 53,352 / 51,280 / 188,572 |
+| GPU | 1; 143,995 / 95,552 / 120,356 / 177,676 | 1; 115,825 / 75,468 / 100,436 / 202,568 |
+| Network Service | 1; 36,788 / 17,364 / 17,140 / 84,676 | 1; 26,445 / 18,744 / 18,320 / 98,696 |
+| Renderer / renderer candidate | 4; 126,551 / 44,356 / 101,648 / 357,356 | 6; 97,462 / 61,552 / 173,968 / 588,992 |
+| Other helpers and utilities | 5; 56,945 / 4,808 / 99,172 / 249,692 | 7; 48,082 / 5,084 / 115,116 / 287,492 |
+
+PSS was higher for Elandra in the browser (+47,676 KiB), GPU (+28,170 KiB),
+Network Service (+10,343 KiB), and renderer candidate group (+29,089 KiB).
+This attributes where the gap sits but does not establish a single causal
+allocation. Renderer role labels are not exact for every Elandra process,
+shared-memory totals overlap, Chrome patch/UI features differ, and dedicated GPU
+VRAM was not sampled. No memory optimization was made from this data.
+
+Raw five-run datasets: [Elandra](../../benchmarks/phase-0.2-elandra-blank.json)
+and [Google Chrome](../../benchmarks/phase-0.2-chrome-blank.json).
+
 ## Process-family memory snapshot
 
 The traced cross-site run used one Elandra window, two local page contexts, a

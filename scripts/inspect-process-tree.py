@@ -85,6 +85,15 @@ def read_process(pid: int) -> dict | None:
         elif "--type=gpu-process" in args:
             role = "gpu"
             role_evidence.append("command_line_type")
+        elif {
+            "GpuWatchdog",
+            "VizCompositorTh",
+        }.issubset(thread_names) and render_node_fds:
+            role = "gpu (thread and render-node evidence)"
+            role_evidence = ["GpuWatchdog", "VizCompositorTh", "render_node_fd"]
+        elif {"Compositor", "ThreadPoolSingl"}.issubset(thread_names):
+            role = "renderer-candidate (thread evidence)"
+            role_evidence = ["Compositor", "ThreadPoolSingl", "argv_may_be_stale"]
         elif "--type=zygote" in args or "zygote" in comm.lower():
             role = "zygote-or-forked-child (argv title may be stale)"
             role_evidence.append("ambiguous_zygote_command_line_or_comm")
@@ -98,14 +107,13 @@ def read_process(pid: int) -> dict | None:
             role = "utility"
             role_evidence.append("utility_command_line")
         elif "--type=" not in args:
-            role = "browser-or-launcher"
-            role_evidence.append("no_child_type_switch")
-        if role == "zygote-or-forked-child (argv title may be stale)" and {
-            "GpuWatchdog",
-            "VizCompositorTh",
-        }.issubset(thread_names) and render_node_fds:
-            role = "gpu (thread and render-node evidence)"
-            role_evidence = ["GpuWatchdog", "VizCompositorTh", "render_node_fd"]
+            executable_name = pathlib.Path(exe).name.lower()
+            if executable_name in {"chrome", "chromium", "elandra"}:
+                role = "browser-or-launcher"
+                role_evidence.append("browser_executable_without_child_type_switch")
+            else:
+                role = "external-helper"
+                role_evidence.append("non_browser_executable_without_child_type_switch")
         return {
             "pid": pid,
             "ppid": ppid,
