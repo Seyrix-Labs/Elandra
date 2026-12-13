@@ -1,0 +1,11 @@
+[package]
+name = "elandra-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+cef.workspace = true
+elandra-core = { path = "../elandra-core" }
+elandra-platform = { path = "../elandra-platform" }
