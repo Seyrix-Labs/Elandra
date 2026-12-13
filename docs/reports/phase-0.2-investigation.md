@@ -78,12 +78,14 @@ References: [Chromium sandbox matrix](https://chromium.googlesource.com/chromium
 
 ## Renderer crash and recovery
 
-Loading `chrome://crash` emitted Chromium's intentional renderer-crash log and
-left the browser window alive. No `ELANDRA_DIAG event=renderer_terminated`
-callback was observed, and a keyboard reload did not produce a confirmed
-recovered page. This pass therefore does not verify renderer crash notification
-or recovery. Investigate the missing CEF `OnRenderProcessTerminated` callback
-before accepting lifecycle handling.
+With a fresh profile at `/tmp/elandra-phase02-crash-profile`, loading
+`chrome://crash` emitted Chromium's intentional renderer-crash log. The browser
+window stayed alive; using its location field to navigate to a local `data:`
+page produced a new renderer context and changed the title to “Crash recovery
+page.” This verifies recovery by a new navigation. No
+`ELANDRA_DIAG event=renderer_terminated` callback was observed, so CEF crash
+notification remains unexplained and automatic reload of the crashed URL was
+not tested.
 
 ## Process-family memory snapshot
 
@@ -180,6 +182,6 @@ or hardware video decoding work.
 **Phase 0 verdict: incomplete.** Renderer host identities, separate processes,
 site isolation for the controlled cross-site iframe, and effective renderer
 sandboxing are now demonstrated. The Network Service's unsandboxed Linux mode
-is understood as upstream behavior. Crash recovery, viable permanent
-UI/rendering architecture, broader functional validation, comparative
-benchmarks, and distribution size validation remain open.
+is understood as upstream behavior. Crash notification, repeatable CEF Views startup, GTK4 child rendering, broader
+functional validation, comparative benchmarks, and distribution size validation
+remain open.

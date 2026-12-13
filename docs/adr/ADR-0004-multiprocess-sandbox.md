@@ -24,7 +24,7 @@ Sandbox availability varies by kernel, container, distribution, and packaging. S
 
 ## Threat model and unresolved risks
 
-The browser process and utility services handle renderer requests; the Network Service is unsandboxed on this Linux configuration. A Network Service compromise therefore has broader same-user access than a compromised renderer. Renderer and GPU processes have active seccomp filters and Chromium namespace restrictions in the observed run. Renderer crash notification and recovery remain unverified. Crash reporting and safe profile directory policies are not yet implemented.
+The browser process and utility services handle renderer requests; the Network Service is unsandboxed on this Linux configuration. A Network Service compromise therefore has broader same-user access than a compromised renderer. Renderer and GPU processes have active seccomp filters and Chromium namespace restrictions in the observed run. A `chrome://crash` renderer failure left the browser window alive and a subsequent local navigation created a working renderer context. The registered `OnRenderProcessTerminated` callback was not observed, so crash notification and automatic retry remain unverified. Crash reporting and safe profile directory policies are not yet implemented.
 
 ## Phase 0.2 evidence
 
