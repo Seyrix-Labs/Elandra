@@ -46,3 +46,17 @@
 - Keep build, run, security, packaging, and benchmark steps reproducible.
 - Use Conventional Commits: `feat:`, `fix:`, `docs:`, `perf:`, `test:`, `build:`, `refactor:`, `chore:`.
 - Make commits at independently reviewed milestones; do not commit a failing or unverified milestone.
+
+## Continuous Git synchronization
+
+- Every meaningful code, configuration, documentation, test, or architectural change must be committed and automatically pushed to the official Elandra GitHub repository.
+- Do not wait until an entire development phase is complete before pushing.
+- Create small, logical, independently verifiable commits and use Conventional Commits.
+- Run relevant formatting, linting, compilation, and tests before committing.
+- Push immediately after each verified commit.
+- Use dedicated development branches for experimental or incomplete implementations. Keep `main` stable and buildable.
+- Never commit secrets, credentials, browser profiles, generated binaries, CEF distributions, or machine-specific configurations.
+- Never force-push or rewrite published history without explicit approval.
+- If a push fails, investigate the cause, preserve local changes, and retry when safe.
+- Routine commits and pushes to the official Elandra repository are authorized; do not ask for approval.
+- Before ending or pausing a development session, ensure all safe, meaningful changes are committed and pushed.

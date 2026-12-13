@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Elandra Phase 0 rendering workload</title>
+<style>
+  body { margin: 0; font: 16px sans-serif; color: #f5f5f5; background: #172033; }
+  header { position: sticky; top: 0; padding: 1rem; background: #263858; }
+  main { padding: 1rem; min-height: 400vh; }
+  canvas { width: 640px; height: 360px; max-width: 100%; background: #fff; }
+</style>
+<header id="status">loading</header>
+<main>
+  <h1>Deterministic local rendering workload</h1>
+  <p>Use mouse, wheel, Tab, clipboard, IME, and resize checks with this page.</p>
+  <canvas id="canvas" width="1280" height="720"></canvas>
+  <canvas id="webgl" width="64" height="64" aria-label="WebGL test surface"></canvas>
+  <div contenteditable="true" aria-label="IME and clipboard test">Editable input: type here</div>
+  <div id="scroll-target"></div>
+</main>
+<script>
+  const canvas = document.querySelector('#canvas');
+  const ctx = canvas.getContext('2d');
+  for (let y = 0; y < canvas.height; y += 24) {
+    ctx.fillStyle = `hsl(${(y * 0.5) % 360} 70% 45%)`;
+    ctx.fillRect(0, y, canvas.width, 24);
+  }
+  ctx.fillStyle = '#fff'; ctx.font = '64px sans-serif'; ctx.fillText('Canvas OK', 80, 120);
+  let webgl = 'unavailable';
+  const gl = document.querySelector('#webgl').getContext('webgl2');
+  if (gl) webgl = gl.getParameter(gl.RENDERER) || 'available';
+  document.querySelector('#status').textContent = `JS OK · WebGL2 ${webgl}`;
+  window.__elandraPhase0 = { ready: true, webgl2: Boolean(gl), userAgent: navigator.userAgent };
+</script>
