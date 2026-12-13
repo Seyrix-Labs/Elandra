@@ -189,9 +189,12 @@ Linux content-rendering baseline, but do not select a permanent browser-chrome
 architecture yet. Five repeated CEF Views windows mapped, but none demonstrated
 location-field navigation. A separate screenshot showed page text but no
 location toolbar; the window was 800x600 rather than the requested 1280x800.
-GTK4/Wayland cannot parent the foreign CEF surface, GTK4/XWayland did not render
-the child, and accelerated OSR did not receive accelerated frames. No tested
-approach currently meets the native chrome gate.
+CEF 158 documents that `GetChromeToolbar()` needs Chrome runtime style. After
+the prototype explicitly requested that style, it emitted browser and renderer
+context callbacks but no top-level window mapped within 25 seconds. GTK4/Wayland
+cannot parent the foreign CEF surface, GTK4/XWayland did not render the child,
+and accelerated OSR did not receive accelerated frames. No tested approach
+currently meets the native chrome gate. See the [CEF BrowserView API docs](https://cef-builds.spotifycdn.com/docs/158.0/classCefBrowserView.html).
 
 On Linux, `cef_window_info_t.parent_window` is an `unsigned long` native handle
 for child-window creation; it is not a Wayland `wl_surface` handle. GTK4 cannot

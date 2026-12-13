@@ -401,6 +401,10 @@ wrap_browser_view_delegate! {
         fn chrome_toolbar_type(&self, _browser_view: Option<&mut BrowserView>) -> ChromeToolbarType {
             ChromeToolbarType::LOCATION
         }
+
+        fn browser_runtime_style(&self) -> RuntimeStyle {
+            RuntimeStyle::CHROME
+        }
     }
 }
 

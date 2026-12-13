@@ -19,7 +19,7 @@ CEF offers native windowed rendering and off-screen rendering (OSR). Elandra tar
 
 ## Decision
 
-Keep CEF's ordinary top-level native window as the Linux content-rendering baseline. Do not select a permanent browser-chrome architecture yet: the CEF Views prototype rendered page content, but its `LOCATION` toolbar was absent in a screenshot, five repeated keyboard-navigation runs did not change the page, and the requested 1280x800 size opened as 800x600. GTK4 cannot embed an unrelated CEF Wayland surface using the available handle types; its XWayland child attempt failed during Mesa GPU initialization. Accelerated OSR remains a candidate only after CEF delivers accelerated frames. Reopen this decision when one native chrome path demonstrates repeatable startup, visible navigation, resize, focus, accessibility, and IME behavior.
+Keep CEF's ordinary top-level native window as the Linux content-rendering baseline. Do not select a permanent browser-chrome architecture yet: with CEF's default Views runtime style, page content rendered but its `LOCATION` toolbar was absent, five repeated keyboard-navigation runs did not change the page, and the requested 1280x800 size opened as 800x600. CEF documents that `GetChromeToolbar()` is only available with Chrome runtime style. The prototype now requests `RuntimeStyle::CHROME`; CEF created the browser and renderer context, but no top-level window mapped during a 25-second Wayland check. GTK4 cannot embed an unrelated CEF Wayland surface using the available handle types; its XWayland child attempt failed during Mesa GPU initialization. Accelerated OSR remains a candidate only after CEF delivers accelerated frames. Reopen this decision when one native chrome path demonstrates repeatable startup, visible navigation, resize, focus, accessibility, and IME behavior.
 
 ## Consequences
 
@@ -48,13 +48,16 @@ These are feasibility assessments, not benchmark results. No permanent chrome ar
 
 The pinned CEF 158 headers expose `CefBrowserView`, `CefWindow`, and a
 Chrome-style toolbar API. An opt-in prototype creates this hierarchy with the
-`LOCATION` toolbar. Five repeat launches all logged successful window creation
-and mapped a Wayland surface, but none changed from `about:blank` after
-Ctrl+L/input/Return. A data URL with visible text rendered in a screenshot, but
-the location toolbar was absent and the surface was 800x600 instead of the
-requested 1280x800. Page content can render; native browser chrome and reliable
-keyboard navigation were not demonstrated. CEF Views is not selected as a
-permanent architecture yet.
+`LOCATION` toolbar. With the default runtime style, five launches mapped
+Wayland windows but none changed from `about:blank` after
+Ctrl+L/input/Return. A data URL with visible text rendered, but the toolbar was
+absent and the surface was 800x600 rather than the requested 1280x800. The CEF
+158 [`CefBrowserView` API](https://cef-builds.spotifycdn.com/docs/158.0/classCefBrowserView.html)
+states that `GetChromeToolbar()` is supported only with Chrome runtime style.
+After explicitly requesting `RuntimeStyle::CHROME`, CEF emitted browser and
+renderer-context callbacks but no niri window mapped within 25 seconds. The
+toolbar path therefore remains blocked on Linux, and CEF Views is not selected
+as a permanent architecture.
 
 On Linux, CEF's `cef_window_handle_t` is `unsigned long`, and `parent_window` is
 the native child-window parent handle. That matches X11-style foreign-window
