@@ -1,0 +1,165 @@
+# Phase 0.2 investigation (in progress)
+
+Date: 2026-12-13  
+Branch: `codex/phase-0.2-security-rendering-memory`  
+Status: In progress; Phase 0 acceptance gates remain open
+
+## Instrumentation and host PID correlation
+
+`ELANDRA_DIAGNOSTICS` enables CEF renderer lifecycle logging. Each renderer
+handler gets a process-local token and logs `OnBrowserCreated` and
+`OnContextCreated` with the namespace-local PID, browser/frame IDs, main-frame
+flag, URL, and `CefNowFromSystemTraceTime` timestamp. The instrumentation creates
+no JavaScript binding and exposes no privileged API to page content.
+
+`ELANDRA_TRACE_PATH` enables a CEF all-category trace export when the browser
+starts. The trace exports on orderly window close. Its process metadata includes
+host-visible PIDs and process names. The `OnContextCreated` timestamp was
+correlated with the nearest renderer `RenderFrameImpl::DidClearWindowObject`
+trace event, then joined to the simultaneous host `/proc` snapshot. The
+correlation is within 24 microseconds for the main frame and 32 microseconds for
+the cross-site iframe. The joined details and trace hash are in
+[`phase-0.2-process-trace-map.json`](../../benchmarks/phase-0.2-process-trace-map.json);
+the full raw process snapshot is in
+[`phase-0.2-site-isolation-processes-traced.json`](../../benchmarks/phase-0.2-site-isolation-processes-traced.json).
+The full 21 MB CEF trace is kept at `/tmp/elandra-phase02-renderer-trace5.json`
+outside Git; its SHA-256 is recorded in the process trace map.
+
+## Renderer separation and security
+
+The controlled local test loaded
+`http://localhost:8765/tests/workloads/site-isolation.html`, with an iframe at
+`http://127.0.0.1:8765/tests/workloads/site-isolation-child.html`. These are
+different sites. CEF created separate renderer handler instances for the main
+frame and iframe. Trace correlation mapped them to two distinct host PIDs:
+
+| Frame | Host PID | PID namespace | `NSpid` | `NoNewPrivs` | Seccomp | Filters | Effective caps | PSS |
+| --- | ---: | --- | --- | ---: | ---: | ---: | --- | ---: |
+| Main frame (`localhost`) | 188078 | `pid:[4026533234]` | `188078 34 1` | 1 | 2 | 1 | `0000000000000000` | 27,631 KiB |
+| Cross-site iframe (`127.0.0.1`) | 188077 | `pid:[4026533168]` | `188077 33 1` | 1 | 2 | 1 | `0000000000000000` | 25,190 KiB |
+
+Both renderer processes ran as UID/GID 1000. Their user namespace maps only
+`1000 -> 1000` with a single ID extent, and their effective capability sets
+were empty. The renderer PIDs and PID namespace inodes differ. This demonstrates
+cross-site process separation and cross-origin iframe isolation for this
+controlled workload, and verifies effective seccomp filtering and namespace
+isolation for the corresponding renderer host PIDs.
+
+Both renderers shared the same user namespace and the host mount namespace in
+this snapshot; PID namespaces were distinct. The trusted zygote helper PID
+187994 had `CAP_SYS_ADMIN` in the unprivileged user namespace, which maps only
+host UID/GID 1000 and had `NoNewPrivs: 1`. Its renderer children had zero
+effective capabilities and active seccomp filters. This is Chromium's sandbox
+setup state, not a capability held by page renderers. The browser process had
+`Seccomp: 0` and no capabilities; it is the application/browser host process.
+
+The GPU process was identified independently by CEF trace process name `GPU
+Process`, `GpuWatchdog`/`VizCompositorThread` signatures, and open render-node
+FDs. It had `Seccomp: 2`, one filter, `NoNewPrivs: 1`, and no effective
+capabilities. The host-side process inspector now records trace-supporting
+thread names, render-node FD evidence, `NSpid`, namespace inodes, capability
+sets, ID maps, `Private_Dirty`, shared mappings, and anonymous memory.
+
+## Network Service sandbox behavior
+
+The pinned runtime's Network Service command line contains
+`--service-sandbox-type=none`; its host `/proc` status has `Seccomp: 0` and no
+PID namespace. Chromium's published process sandbox matrix lists the Linux
+Network Service as unsandboxed. Chromium's policy source also makes the
+separate Network Service sandbox opt-in; its Linux seccomp and file-allowlist
+features only apply when that sandbox is enabled. The observed state matches
+upstream Chromium behavior and is not evidence of an Elandra integration
+defect. It leaves the network service less isolated than renderer and GPU
+processes, so compromise there has a wider same-user impact. Keep TLS
+validation and renderer/site isolation intact, and track upstream changes.
+Do not claim the Linux Network Service is sandboxed.
+
+References: [Chromium sandbox matrix](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/security/process-sandboxes-by-platform.md), [Chromium sandbox policy features](https://chromium.googlesource.com/chromium/src/+/HEAD/sandbox/policy/features.cc), [CEF sandbox setup](https://github.com/chromiumembedded/cef/blob/master/docs/sandbox_setup.md).
+
+## Renderer crash and recovery
+
+Loading `chrome://crash` emitted Chromium's intentional renderer-crash log and
+left the browser window alive. No `ELANDRA_DIAG event=renderer_terminated`
+callback was observed, and a keyboard reload did not produce a confirmed
+recovered page. This pass therefore does not verify renderer crash notification
+or recovery. Investigate the missing CEF `OnRenderProcessTerminated` callback
+before accepting lifecycle handling.
+
+## Process-family memory snapshot
+
+The traced cross-site run used one Elandra window, two local page contexts, a
+fresh profile, and one `/proc` snapshot after both contexts existed. It reported
+14 processes and 522,338 KiB (510.1 MiB) process-family PSS. This is one
+diagnostic sample, not a median or an equivalent-workload benchmark.
+
+| Trace/process role | PID(s) | PSS | Private dirty | Anonymous | Shared clean + dirty |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Browser/launcher | 187964 | 129,557 KiB | 51,712 KiB | 49,296 KiB | 138,680 KiB |
+| GPU process | 188023 | 144,243 KiB | 96,740 KiB | 121,892 KiB | 179,936 KiB |
+| Network Service | 188025 | 37,187 KiB | 17,944 KiB | 17,656 KiB | 88,416 KiB |
+| Main-frame renderer | 188078 | 27,631 KiB | 7,796 KiB | 21,936 KiB | 109,104 KiB |
+| Cross-site iframe renderer | 188077 | 25,190 KiB | 7,436 KiB | 21,612 KiB | 105,424 KiB |
+| Other renderer | 188120 | 15,010 KiB | 5,932 KiB | 20,220 KiB | 72,752 KiB |
+| WebUI top renderer | 188065 | 51,554 KiB | 22,432 KiB | 36,700 KiB | 108,792 KiB |
+| Extension renderer | 188105 | 21,457 KiB | 8,528 KiB | 22,876 KiB | 84,512 KiB |
+| Storage Service | 188039 | 6,465 KiB | 1,440 KiB | 16,024 KiB | 45,932 KiB |
+| Tracing Service | 188053 | 15,152 KiB | 7,968 KiB | 22,596 KiB | 48,664 KiB |
+| Zygote helpers | 187991, 187992, 187994 | 27,932 KiB | 1,072 KiB | 45,476 KiB | 163,448 KiB |
+| Unnamed GPU-process child | 188132 | 20,960 KiB | 2,764 KiB | 37,960 KiB | 45,244 KiB |
+
+PSS is allocated proportionally for shared pages; shared columns overlap and
+must not be added as unique physical RAM. The `WebUI Top Renderer`, extension
+renderer, and extra renderer are trace-named process roles; their association
+with the two tested web documents was not asserted. No memory optimization was
+made. The sample cannot explain the prior approximately 126 MiB Elandra/Chrome
+gap because its workload and Chrome's production browser chrome differ from the
+prior blank-page comparison.
+
+## Rendering architecture findings
+
+The pinned CEF 158 headers expose `CefBrowserView`, `CefWindow`, and a
+Chrome-style toolbar API, making a single CEF Views window the leading native
+chrome prototype. It could host an address field and browser content without a
+foreign surface bridge. No integrated Views window has been built; focus,
+accessibility, resize, HiDPI, keyboard, and address submission remain untested.
+No permanent architecture is selected yet.
+
+On Linux, `cef_window_info_t.parent_window` is an `unsigned long` native handle
+for child-window creation; it is not a Wayland `wl_surface` handle. GTK4 cannot
+reparent an unrelated CEF Wayland client's surface into its widget tree, and
+GTK4 does not provide GTK3's `GtkSocket`/`GtkPlug` embedding path. A GTK4+CEF
+prototype has not been built. An XWayland-only experiment may still be
+possible, but would not demonstrate native Wayland embedding.
+
+The pinned binding exposes Linux accelerated `OnAcceleratedPaint` planes and
+an optional `accelerated_osr` Vulkan/wgpu DMA-BUF importer. The CEF frame is
+transient; importing it requires a GPU copy into a client-owned texture and
+waiting for GPU completion. That is a GPU-to-GPU copy, not a CPU readback. No
+OSR import, texture ownership, synchronization, latency, resize, or input
+experiment has been run. No zero-copy claim is made.
+
+The tested native CEF window opened under Wayland. CEF logged that Ozone
+Wayland is incompatible with Vulkan; prior Phase 0.1 evidence showed ANGLE
+OpenGL ES hardware WebGL/WebGL2. This does not prove that all compositing paths
+or hardware video decoding work.
+
+## Remaining work and verdict
+
+- Investigate why `OnRenderProcessTerminated` was not observed and verify a
+  confirmed renderer crash/reload recovery.
+- Build a CEF Views chrome prototype and GTK4 integration prototype, then select
+  a permanent architecture based on live behavior.
+- Build the accelerated OSR importer prototype and measure transfer/copy,
+  readback, synchronization, latency, resize, and input behavior.
+- Complete input, IME, clipboard, fractional scale, resize, video/decode,
+  compositor, and XWayland checks.
+- Expand benchmark repetition/workloads and run the stripped-runtime size test.
+- Run the complete formatting, Clippy, test, and release-build gates before
+  each verified milestone commit.
+
+**Phase 0 verdict: incomplete.** Renderer host identities, separate processes,
+site isolation for the controlled cross-site iframe, and effective renderer
+sandboxing are now demonstrated. The Network Service's unsandboxed Linux mode
+is understood as upstream behavior. Crash recovery, viable permanent
+UI/rendering architecture, broader functional validation, comparative
+benchmarks, and distribution size validation remain open.

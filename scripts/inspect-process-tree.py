@@ -26,15 +26,22 @@ def read_process(pid: int) -> dict | None:
         argv = [value.decode(errors="replace") for value in raw_argv if value]
         exe = os.readlink(base / "exe")
         stat = (base / "stat").read_text()
-        comm = stat[stat.find("(") + 1 : stat.rfind(")")]
+        stat_end = stat.rfind(")")
+        comm = stat[stat.find("(") + 1 : stat_end]
+        stat_fields = stat[stat_end + 2 :].split()
+        start_time_ticks = int(stat_fields[19])
         ppid = int(status.get("PPid", "0"))
-        pss_kib = private_kib = shared_kib = None
+        pss_kib = private_kib = private_dirty_kib = shared_kib = None
+        anonymous_kib = anon_hugepages_kib = None
         try:
             rollup = (base / "smaps_rollup").read_text()
             fields = {line.split(":", 1)[0]: int(line.split()[1]) for line in rollup.splitlines() if ":" in line and len(line.split()) > 1 and line.split()[1].isdigit()}
             pss_kib = fields.get("Pss")
             private_kib = fields.get("Private_Clean", 0) + fields.get("Private_Dirty", 0)
+            private_dirty_kib = fields.get("Private_Dirty", 0)
             shared_kib = fields.get("Shared_Clean", 0) + fields.get("Shared_Dirty", 0)
+            anonymous_kib = fields.get("Anonymous")
+            anon_hugepages_kib = fields.get("AnonHugePages")
         except (FileNotFoundError, PermissionError, ProcessLookupError):
             pass
         ns = {}
@@ -43,22 +50,62 @@ def read_process(pid: int) -> dict | None:
                 ns[name] = os.readlink(base / "ns" / name)
             except (FileNotFoundError, PermissionError, ProcessLookupError):
                 pass
+        thread_names = []
+        try:
+            for task in (base / "task").iterdir():
+                try:
+                    thread_names.append((task / "comm").read_text().strip())
+                except (FileNotFoundError, PermissionError, ProcessLookupError):
+                    pass
+        except (FileNotFoundError, PermissionError, ProcessLookupError):
+            pass
+        render_node_fds = []
+        try:
+            for fd in (base / "fd").iterdir():
+                try:
+                    target = os.readlink(fd)
+                    if target.startswith("/dev/dri/renderD"):
+                        render_node_fds.append(target)
+                except (FileNotFoundError, PermissionError, ProcessLookupError):
+                    pass
+        except (FileNotFoundError, PermissionError, ProcessLookupError):
+            pass
+        id_maps = {}
+        for name in ("uid_map", "gid_map"):
+            try:
+                id_maps[name] = (base / name).read_text().strip().splitlines()
+            except (FileNotFoundError, PermissionError, ProcessLookupError):
+                id_maps[name] = None
         args = " ".join(argv)
         role = "unknown"
+        role_evidence = []
         if "--type=renderer" in args:
             role = "renderer"
+            role_evidence.append("command_line_type")
         elif "--type=gpu-process" in args:
             role = "gpu"
+            role_evidence.append("command_line_type")
         elif "--type=zygote" in args or "zygote" in comm.lower():
             role = "zygote-or-forked-child (argv title may be stale)"
+            role_evidence.append("ambiguous_zygote_command_line_or_comm")
         elif "--utility-sub-type=network.mojom.NetworkService" in args:
             role = "network-service"
+            role_evidence.append("network_service_command_line")
         elif "--utility-sub-type=" in args:
             role = "utility"
+            role_evidence.append("utility_command_line")
         elif "--type=utility" in args:
             role = "utility"
+            role_evidence.append("utility_command_line")
         elif "--type=" not in args:
             role = "browser-or-launcher"
+            role_evidence.append("no_child_type_switch")
+        if role == "zygote-or-forked-child (argv title may be stale)" and {
+            "GpuWatchdog",
+            "VizCompositorTh",
+        }.issubset(thread_names) and render_node_fds:
+            role = "gpu (thread and render-node evidence)"
+            role_evidence = ["GpuWatchdog", "VizCompositorTh", "render_node_fd"]
         return {
             "pid": pid,
             "ppid": ppid,
@@ -66,16 +113,30 @@ def read_process(pid: int) -> dict | None:
             "exe": exe,
             "argv": argv,
             "role_hint": role,
+            "role_evidence": role_evidence,
+            "thread_names": thread_names,
+            "render_node_fds": render_node_fds,
             "nspid": status.get("NSpid"),
             "uid": status.get("Uid"),
             "gid": status.get("Gid"),
+            "cap_inh": status.get("CapInh"),
+            "cap_prm": status.get("CapPrm"),
+            "cap_eff": status.get("CapEff"),
+            "cap_bnd": status.get("CapBnd"),
+            "cap_amb": status.get("CapAmb"),
+            "uid_map": id_maps["uid_map"],
+            "gid_map": id_maps["gid_map"],
             "no_new_privs": status.get("NoNewPrivs"),
             "seccomp": status.get("Seccomp"),
             "seccomp_filters": status.get("Seccomp_filters"),
             "namespaces": ns,
+            "start_time_ticks": start_time_ticks,
             "pss_kib": pss_kib,
             "private_kib": private_kib,
+            "private_dirty_kib": private_dirty_kib,
             "shared_kib": shared_kib,
+            "anonymous_kib": anonymous_kib,
+            "anon_hugepages_kib": anon_hugepages_kib,
         }
     except (FileNotFoundError, PermissionError, ProcessLookupError, ValueError):
         return None

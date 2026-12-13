@@ -1,0 +1,986 @@
+{
+  "root_pid": 187964,
+  "processes": [
+    {
+      "pid": 187964,
+      "ppid": 31281,
+      "comm": "elandra",
+      "exe": "/home/quake/Projects/Elandra/target/release/elandra",
+      "argv": [
+        "/home/quake/Projects/Elandra/target/release/elandra",
+        "http://localhost:8765/tests/workloads/site-isolation.html"
+      ],
+      "role_hint": "browser-or-launcher",
+      "role_evidence": [
+        "no_child_type_switch"
+      ],
+      "thread_names": [
+        "elandra",
+        "sandbox_ipc_thr",
+        "elandra",
+        "HangWatcher",
+        "PerfettoTrace",
+        "ThreadPoolServi",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolAudio",
+        "D-Bus thread",
+        "ThreadPoolForeg",
+        "Chrome_IOThread",
+        "MemoryInfra",
+        "[pango] fontcon",
+        "pool-spawner",
+        "gmain",
+        "pool-0",
+        "gdbus",
+        "dconf worker",
+        "ThreadPoolSingl",
+        "CrShutdownDetec",
+        "ThreadPoolForeg",
+        "ThreadPoolForeg",
+        "ThreadPoolForeg",
+        "ThreadPoolForeg",
+        "inotify_reader",
+        "ThreadPoolForeg",
+        "ThreadPoolSingl",
+        "CompositorTileW",
+        "VideoCaptureThr",
+        "ThreadPoolSingl",
+        "ThreadPoolSingl",
+        "ThreadPoolForeg",
+        "ThreadPoolForeg",
+        "ThreadPoolForeg",
+        "CacheThread_Blo"
+      ],
+      "render_node_fds": [
+        "/dev/dri/renderD128"
+      ],
+      "nspid": "187964",
+      "uid": "1000\t1000\t1000\t1000",
+      "gid": "1000\t1000\t1000\t1000",
+      "cap_inh": "0000000800000000",
+      "cap_prm": "0000000000000000",
+      "cap_eff": "0000000000000000",
+      "cap_bnd": "000001ffffffffff",
+      "cap_amb": "0000000000000000",
+      "uid_map": [
+        "0          0 4294967295"
+      ],
+      "gid_map": [
+        "0          0 4294967295"
+      ],
+      "no_new_privs": "1",
+      "seccomp": "0",
+      "seccomp_filters": "0",
+      "namespaces": {
+        "pid": "pid:[4026531836]",
+        "user": "user:[4026531837]",
+        "mnt": "mnt:[4026531832]",
+        "net": "net:[4026531833]",
+        "ipc": "ipc:[4026531839]",
+        "uts": "uts:[4026531838]",
+        "cgroup": "cgroup:[4026531835]",
+        "time": "time:[4026531834]"
+      },
+      "start_time_ticks": 6130899,
+      "pss_kib": 129557,
+      "private_kib": 101708,
+      "private_dirty_kib": 51712,
+      "shared_kib": 138680,
+      "anonymous_kib": 49296,
+      "anon_hugepages_kib": 0,
+      "in_ppid_tree": true
+    },
+    {
+      "pid": 187991,
+      "ppid": 187964,
+      "comm": "elandra",
+      "exe": "/home/quake/Projects/Elandra/target/release/elandra",
+      "argv": [
+        "/home/quake/Projects/Elandra/target/release/elandra",
+        "--type=zygote",
+        "--no-zygote-sandbox",
+        "--enable-crash-reporter=,",
+        "--change-stack-guard-on-fork=enable",
+        "--user-data-dir=/tmp/elandra-phase02-trace-profile5/elandra/profile",
+        "--locales-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64/locales",
+        "--resources-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64"
+      ],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "thread_names": [
+        "elandra"
+      ],
+      "render_node_fds": [],
+      "nspid": "187991",
+      "uid": "1000\t1000\t1000\t1000",
+      "gid": "1000\t1000\t1000\t1000",
+      "cap_inh": "0000000800000000",
+      "cap_prm": "0000000000000000",
+      "cap_eff": "0000000000000000",
+      "cap_bnd": "000001ffffffffff",
+      "cap_amb": "0000000000000000",
+      "uid_map": [
+        "0          0 4294967295"
+      ],
+      "gid_map": [
+        "0          0 4294967295"
+      ],
+      "no_new_privs": "1",
+      "seccomp": "0",
+      "seccomp_filters": "0",
+      "namespaces": {
+        "pid": "pid:[4026531836]",
+        "user": "user:[4026531837]",
+        "mnt": "mnt:[4026531832]",
+        "net": "net:[4026531833]",
+        "ipc": "ipc:[4026531839]",
+        "uts": "uts:[4026531838]",
+        "cgroup": "cgroup:[4026531835]",
+        "time": "time:[4026531834]"
+      },
+      "start_time_ticks": 6130912,
+      "pss_kib": 14542,
+      "private_kib": 668,
+      "private_dirty_kib": 668,
+      "shared_kib": 71788,
+      "anonymous_kib": 15184,
+      "anon_hugepages_kib": 0,
+      "in_ppid_tree": true
+    },
+    {
+      "pid": 187992,
+      "ppid": 187964,
+      "comm": "elandra",
+      "exe": "/home/quake/Projects/Elandra/target/release/elandra",
+      "argv": [
+        "/home/quake/Projects/Elandra/target/release/elandra",
+        "--type=zygote",
+        "--enable-crash-reporter=,",
+        "--change-stack-guard-on-fork=enable",
+        "--user-data-dir=/tmp/elandra-phase02-trace-profile5/elandra/profile",
+        "--locales-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64/locales",
+        "--resources-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64"
+      ],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "thread_names": [
+        "elandra"
+      ],
+      "render_node_fds": [],
+      "nspid": "187992\t1",
+      "uid": "1000\t1000\t1000\t1000",
+      "gid": "1000\t1000\t1000\t1000",
+      "cap_inh": "0000000000000000",
+      "cap_prm": "0000000000000000",
+      "cap_eff": "0000000000000000",
+      "cap_bnd": "000001ffffffffff",
+      "cap_amb": "0000000000000000",
+      "uid_map": [
+        "1000       1000          1"
+      ],
+      "gid_map": [
+        "1000       1000          1"
+      ],
+      "no_new_privs": "1",
+      "seccomp": "0",
+      "seccomp_filters": "0",
+      "namespaces": {
+        "pid": "pid:[4026532829]",
+        "user": "user:[4026533162]",
+        "mnt": "mnt:[4026531832]",
+        "net": "net:[4026532830]",
+        "ipc": "ipc:[4026531839]",
+        "uts": "uts:[4026531838]",
+        "cgroup": "cgroup:[4026531835]",
+        "time": "time:[4026531834]"
+      },
+      "start_time_ticks": 6130913,
+      "pss_kib": 11024,
+      "private_kib": 156,
+      "private_dirty_kib": 156,
+      "shared_kib": 72296,
+      "anonymous_kib": 15096,
+      "anon_hugepages_kib": 0,
+      "in_ppid_tree": true
+    },
+    {
+      "pid": 187994,
+      "ppid": 187992,
+      "comm": "elandra",
+      "exe": "/home/quake/Projects/Elandra/target/release/elandra",
+      "argv": [
+        "/home/quake/Projects/Elandra/target/release/elandra",
+        "--type=zygote",
+        "--enable-crash-reporter=,",
+        "--change-stack-guard-on-fork=enable",
+        "--user-data-dir=/tmp/elandra-phase02-trace-profile5/elandra/profile",
+        "--locales-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64/locales",
+        "--resources-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64"
+      ],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "thread_names": [
+        "elandra"
+      ],
+      "render_node_fds": [],
+      "nspid": "187994\t3",
+      "uid": "1000\t1000\t1000\t1000",
+      "gid": "1000\t1000\t1000\t1000",
+      "cap_inh": "0000000000000000",
+      "cap_prm": "0000000000200000",
+      "cap_eff": "0000000000200000",
+      "cap_bnd": "000001ffffffffff",
+      "cap_amb": "0000000000000000",
+      "uid_map": [
+        "1000       1000          1"
+      ],
+      "gid_map": [
+        "1000       1000          1"
+      ],
+      "no_new_privs": "1",
+      "seccomp": "0",
+      "seccomp_filters": "0",
+      "namespaces": {
+        "pid": "pid:[4026532829]",
+        "user": "user:[4026533162]",
+        "mnt": "mnt:[4026531832]",
+        "net": "net:[4026532830]",
+        "ipc": "ipc:[4026531839]",
+        "uts": "uts:[4026531838]",
+        "cgroup": "cgroup:[4026531835]",
+        "time": "time:[4026531834]"
+      },
+      "start_time_ticks": 6130915,
+      "pss_kib": 2366,
+      "private_kib": 248,
+      "private_dirty_kib": 248,
+      "shared_kib": 19364,
+      "anonymous_kib": 15196,
+      "anon_hugepages_kib": 0,
+      "in_ppid_tree": true
+    },
+    {
+      "pid": 188023,
+      "ppid": 187991,
+      "comm": "elandra",
+      "exe": "/home/quake/Projects/Elandra/target/release/elandra",
+      "argv": [
+        "/home/quake/Projects/Elandra/target/release/elandra",
+        "--type=zygote",
+        "--no-zygote-sandbox",
+        "--enable-crash-reporter=,",
+        "--change-stack-guard-on-fork=enable",
+        "--user-data-dir=/tmp/elandra-phase02-trace-profile5/elandra/profile",
+        "--locales-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64/locales",
+        "--resources-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64"
+      ],
+      "role_hint": "gpu (thread and render-node evidence)",
+      "role_evidence": [
+        "GpuWatchdog",
+        "VizCompositorTh",
+        "render_node_fd"
+      ],
+      "thread_names": [
+        "elandra",
+        "GpuWatchdog",
+        "PerfettoTrace",
+        "HangWatcher",
+        "ThreadPoolServi",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolAudio",
+        "Chrome_ChildIOT",
+        "VizCompositorTh",
+        "elandra",
+        "elandra",
+        "elandra",
+        "elandra",
+        "elandra",
+        "elandra",
+        "elandra",
+        "elandra",
+        "elandra",
+        "elandra",
+        "elandra",
+        "elandra",
+        "elandra",
+        "elandra",
+        "elandra",
+        "elandra",
+        "elandra",
+        "ThreadPoolForeg"
+      ],
+      "render_node_fds": [
+        "/dev/dri/renderD128",
+        "/dev/dri/renderD128",
+        "/dev/dri/renderD128",
+        "/dev/dri/renderD128"
+      ],
+      "nspid": "188023",
+      "uid": "1000\t1000\t1000\t1000",
+      "gid": "1000\t1000\t1000\t1000",
+      "cap_inh": "0000000000000000",
+      "cap_prm": "0000000000000000",
+      "cap_eff": "0000000000000000",
+      "cap_bnd": "000001ffffffffff",
+      "cap_amb": "0000000000000000",
+      "uid_map": [
+        "0          0 4294967295"
+      ],
+      "gid_map": [
+        "0          0 4294967295"
+      ],
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "namespaces": {
+        "pid": "pid:[4026531836]",
+        "user": "user:[4026531837]",
+        "mnt": "mnt:[4026531832]",
+        "net": "net:[4026531833]",
+        "ipc": "ipc:[4026531839]",
+        "uts": "uts:[4026531838]",
+        "cgroup": "cgroup:[4026531835]",
+        "time": "time:[4026531834]"
+      },
+      "start_time_ticks": 6130921,
+      "pss_kib": 144243,
+      "private_kib": 103388,
+      "private_dirty_kib": 96740,
+      "shared_kib": 179936,
+      "anonymous_kib": 121892,
+      "anon_hugepages_kib": 14336,
+      "in_ppid_tree": true
+    },
+    {
+      "pid": 188025,
+      "ppid": 187964,
+      "comm": "elandra",
+      "exe": "/home/quake/Projects/Elandra/target/release/elandra",
+      "argv": [
+        "/proc/self/exe",
+        "--type=utility",
+        "--utility-sub-type=network.mojom.NetworkService",
+        "--lang=en-US",
+        "--service-sandbox-type=none",
+        "--render-node-override=/dev/dri/renderD128",
+        "--enable-crash-reporter=,",
+        "--change-stack-guard-on-fork=enable",
+        "--user-data-dir=/tmp/elandra-phase02-trace-profile5/elandra/profile",
+        "--locales-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64/locales",
+        "--resources-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64",
+        "--shared-files=v8_context_snapshot_data:100",
+        "--metrics-shmem-handle=4,i,13760680604800305786,1749940095544315615,524288",
+        "--field-trial-handle=3,i,8654362627597250097,8408708375985666733,262144",
+        "--disable-features=AutofillActorMode,GlicActorUi,KillOnInvalidNavigationHeaders,LensOverlay",
+        "--variations-seed-version",
+        "--pseudonymization-salt-handle=7,i,7257712078242535546,8976724134974571843,4",
+        "--trace-process-track-uuid=3190708989122997041"
+      ],
+      "role_hint": "network-service",
+      "role_evidence": [
+        "network_service_command_line"
+      ],
+      "thread_names": [
+        "elandra",
+        "HangWatcher",
+        "PerfettoTrace",
+        "ThreadPoolServi",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolAudio",
+        "Chrome_ChildIOT",
+        "ThreadPoolForeg",
+        "inotify_reader",
+        "ThreadPoolForeg",
+        "ThreadPoolForeg",
+        "ThreadPoolForeg",
+        "ThreadPoolForeg"
+      ],
+      "render_node_fds": [],
+      "nspid": "188025",
+      "uid": "1000\t1000\t1000\t1000",
+      "gid": "1000\t1000\t1000\t1000",
+      "cap_inh": "0000000800000000",
+      "cap_prm": "0000000000000000",
+      "cap_eff": "0000000000000000",
+      "cap_bnd": "000001ffffffffff",
+      "cap_amb": "0000000000000000",
+      "uid_map": [
+        "0          0 4294967295"
+      ],
+      "gid_map": [
+        "0          0 4294967295"
+      ],
+      "no_new_privs": "1",
+      "seccomp": "0",
+      "seccomp_filters": "0",
+      "namespaces": {
+        "pid": "pid:[4026531836]",
+        "user": "user:[4026531837]",
+        "mnt": "mnt:[4026531832]",
+        "net": "net:[4026531833]",
+        "ipc": "ipc:[4026531839]",
+        "uts": "uts:[4026531838]",
+        "cgroup": "cgroup:[4026531835]",
+        "time": "time:[4026531834]"
+      },
+      "start_time_ticks": 6130921,
+      "pss_kib": 37187,
+      "private_kib": 20636,
+      "private_dirty_kib": 17944,
+      "shared_kib": 88416,
+      "anonymous_kib": 17656,
+      "anon_hugepages_kib": 0,
+      "in_ppid_tree": true
+    },
+    {
+      "pid": 188039,
+      "ppid": 187994,
+      "comm": "elandra",
+      "exe": "/home/quake/Projects/Elandra/target/release/elandra",
+      "argv": [
+        "/home/quake/Projects/Elandra/target/release/elandra",
+        "--type=zygote",
+        "--enable-crash-reporter=,",
+        "--change-stack-guard-on-fork=enable",
+        "--user-data-dir=/tmp/elandra-phase02-trace-profile5/elandra/profile",
+        "--locales-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64/locales",
+        "--resources-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64"
+      ],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "thread_names": [
+        "elandra",
+        "PerfettoTrace",
+        "HangWatcher",
+        "ThreadPoolServi",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolAudio",
+        "Chrome_ChildIOT",
+        "ThreadPoolForeg",
+        "ThreadPoolForeg"
+      ],
+      "render_node_fds": [],
+      "nspid": "188039\t4\t1",
+      "uid": "1000\t1000\t1000\t1000",
+      "gid": "1000\t1000\t1000\t1000",
+      "cap_inh": "0000000000000000",
+      "cap_prm": "0000000000000000",
+      "cap_eff": "0000000000000000",
+      "cap_bnd": "000001ffffffffff",
+      "cap_amb": "0000000000000000",
+      "uid_map": [
+        "1000       1000          1"
+      ],
+      "gid_map": [
+        "1000       1000          1"
+      ],
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "namespaces": {
+        "pid": "pid:[4026532823]",
+        "user": "user:[4026533162]",
+        "mnt": "mnt:[4026531832]",
+        "net": "net:[4026532830]",
+        "ipc": "ipc:[4026531839]",
+        "uts": "uts:[4026531838]",
+        "cgroup": "cgroup:[4026531835]",
+        "time": "time:[4026531834]"
+      },
+      "start_time_ticks": 6130924,
+      "pss_kib": 6465,
+      "private_kib": 1504,
+      "private_dirty_kib": 1440,
+      "shared_kib": 45932,
+      "anonymous_kib": 16024,
+      "anon_hugepages_kib": 0,
+      "in_ppid_tree": true
+    },
+    {
+      "pid": 188053,
+      "ppid": 187994,
+      "comm": "elandra",
+      "exe": "/home/quake/Projects/Elandra/target/release/elandra",
+      "argv": [
+        "/home/quake/Projects/Elandra/target/release/elandra",
+        "--type=zygote",
+        "--enable-crash-reporter=,",
+        "--change-stack-guard-on-fork=enable",
+        "--user-data-dir=/tmp/elandra-phase02-trace-profile5/elandra/profile",
+        "--locales-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64/locales",
+        "--resources-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64"
+      ],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "thread_names": [
+        "elandra",
+        "PerfettoTrace",
+        "HangWatcher",
+        "ThreadPoolServi",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolAudio",
+        "Chrome_ChildIOT"
+      ],
+      "render_node_fds": [],
+      "nspid": "188053\t14\t1",
+      "uid": "1000\t1000\t1000\t1000",
+      "gid": "1000\t1000\t1000\t1000",
+      "cap_inh": "0000000000000000",
+      "cap_prm": "0000000000000000",
+      "cap_eff": "0000000000000000",
+      "cap_bnd": "000001ffffffffff",
+      "cap_amb": "0000000000000000",
+      "uid_map": [
+        "1000       1000          1"
+      ],
+      "gid_map": [
+        "1000       1000          1"
+      ],
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "namespaces": {
+        "pid": "pid:[4026532825]",
+        "user": "user:[4026533162]",
+        "mnt": "mnt:[4026531832]",
+        "net": "net:[4026532830]",
+        "ipc": "ipc:[4026531839]",
+        "uts": "uts:[4026531838]",
+        "cgroup": "cgroup:[4026531835]",
+        "time": "time:[4026531834]"
+      },
+      "start_time_ticks": 6130925,
+      "pss_kib": 15152,
+      "private_kib": 7968,
+      "private_dirty_kib": 7968,
+      "shared_kib": 48664,
+      "anonymous_kib": 22596,
+      "anon_hugepages_kib": 6144,
+      "in_ppid_tree": true
+    },
+    {
+      "pid": 188065,
+      "ppid": 187994,
+      "comm": "elandra",
+      "exe": "/home/quake/Projects/Elandra/target/release/elandra",
+      "argv": [
+        "/home/quake/Projects/Elandra/target/release/elandra",
+        "--type=zygote",
+        "--enable-crash-reporter=,",
+        "--change-stack-guard-on-fork=enable",
+        "--user-data-dir=/tmp/elandra-phase02-trace-profile5/elandra/profile",
+        "--locales-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64/locales",
+        "--resources-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64"
+      ],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "thread_names": [
+        "elandra",
+        "PerfettoTrace",
+        "ThreadPoolServi",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolAudio",
+        "Chrome_ChildIOT",
+        "ThreadPoolForeg",
+        "Compositor",
+        "ThreadPoolSingl",
+        "HangWatcher",
+        "ThreadPoolForeg",
+        "ThreadPoolForeg",
+        "ThreadPoolForeg",
+        "ThreadPoolForeg"
+      ],
+      "render_node_fds": [],
+      "nspid": "188065\t22\t1",
+      "uid": "1000\t1000\t1000\t1000",
+      "gid": "1000\t1000\t1000\t1000",
+      "cap_inh": "0000000000000000",
+      "cap_prm": "0000000000000000",
+      "cap_eff": "0000000000000000",
+      "cap_bnd": "000001ffffffffff",
+      "cap_amb": "0000000000000000",
+      "uid_map": [
+        "1000       1000          1"
+      ],
+      "gid_map": [
+        "1000       1000          1"
+      ],
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "namespaces": {
+        "pid": "pid:[4026533165]",
+        "user": "user:[4026533162]",
+        "mnt": "mnt:[4026531832]",
+        "net": "net:[4026532830]",
+        "ipc": "ipc:[4026531839]",
+        "uts": "uts:[4026531838]",
+        "cgroup": "cgroup:[4026531835]",
+        "time": "time:[4026531834]"
+      },
+      "start_time_ticks": 6130928,
+      "pss_kib": 51554,
+      "private_kib": 32224,
+      "private_dirty_kib": 22432,
+      "shared_kib": 108792,
+      "anonymous_kib": 36700,
+      "anon_hugepages_kib": 0,
+      "in_ppid_tree": true
+    },
+    {
+      "pid": 188077,
+      "ppid": 187994,
+      "comm": "elandra",
+      "exe": "/home/quake/Projects/Elandra/target/release/elandra",
+      "argv": [
+        "/home/quake/Projects/Elandra/target/release/elandra",
+        "--type=zygote",
+        "--enable-crash-reporter=,",
+        "--change-stack-guard-on-fork=enable",
+        "--user-data-dir=/tmp/elandra-phase02-trace-profile5/elandra/profile",
+        "--locales-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64/locales",
+        "--resources-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64"
+      ],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "thread_names": [
+        "elandra",
+        "PerfettoTrace",
+        "ThreadPoolServi",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolAudio",
+        "Chrome_ChildIOT",
+        "ThreadPoolForeg",
+        "Compositor",
+        "ThreadPoolSingl",
+        "HangWatcher"
+      ],
+      "render_node_fds": [],
+      "nspid": "188077\t33\t1",
+      "uid": "1000\t1000\t1000\t1000",
+      "gid": "1000\t1000\t1000\t1000",
+      "cap_inh": "0000000000000000",
+      "cap_prm": "0000000000000000",
+      "cap_eff": "0000000000000000",
+      "cap_bnd": "000001ffffffffff",
+      "cap_amb": "0000000000000000",
+      "uid_map": [
+        "1000       1000          1"
+      ],
+      "gid_map": [
+        "1000       1000          1"
+      ],
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "namespaces": {
+        "pid": "pid:[4026533168]",
+        "user": "user:[4026533162]",
+        "mnt": "mnt:[4026531832]",
+        "net": "net:[4026532830]",
+        "ipc": "ipc:[4026531839]",
+        "uts": "uts:[4026531838]",
+        "cgroup": "cgroup:[4026531835]",
+        "time": "time:[4026531834]"
+      },
+      "start_time_ticks": 6130929,
+      "pss_kib": 25190,
+      "private_kib": 7436,
+      "private_dirty_kib": 7436,
+      "shared_kib": 105424,
+      "anonymous_kib": 21612,
+      "anon_hugepages_kib": 0,
+      "in_ppid_tree": true
+    },
+    {
+      "pid": 188078,
+      "ppid": 187994,
+      "comm": "elandra",
+      "exe": "/home/quake/Projects/Elandra/target/release/elandra",
+      "argv": [
+        "/home/quake/Projects/Elandra/target/release/elandra",
+        "--type=zygote",
+        "--enable-crash-reporter=,",
+        "--change-stack-guard-on-fork=enable",
+        "--user-data-dir=/tmp/elandra-phase02-trace-profile5/elandra/profile",
+        "--locales-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64/locales",
+        "--resources-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64"
+      ],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "thread_names": [
+        "elandra",
+        "PerfettoTrace",
+        "ThreadPoolServi",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolAudio",
+        "Chrome_ChildIOT",
+        "ThreadPoolForeg",
+        "Compositor",
+        "ThreadPoolSingl",
+        "HangWatcher"
+      ],
+      "render_node_fds": [],
+      "nspid": "188078\t34\t1",
+      "uid": "1000\t1000\t1000\t1000",
+      "gid": "1000\t1000\t1000\t1000",
+      "cap_inh": "0000000000000000",
+      "cap_prm": "0000000000000000",
+      "cap_eff": "0000000000000000",
+      "cap_bnd": "000001ffffffffff",
+      "cap_amb": "0000000000000000",
+      "uid_map": [
+        "1000       1000          1"
+      ],
+      "gid_map": [
+        "1000       1000          1"
+      ],
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "namespaces": {
+        "pid": "pid:[4026533234]",
+        "user": "user:[4026533162]",
+        "mnt": "mnt:[4026531832]",
+        "net": "net:[4026532830]",
+        "ipc": "ipc:[4026531839]",
+        "uts": "uts:[4026531838]",
+        "cgroup": "cgroup:[4026531835]",
+        "time": "time:[4026531834]"
+      },
+      "start_time_ticks": 6130929,
+      "pss_kib": 27631,
+      "private_kib": 8500,
+      "private_dirty_kib": 7796,
+      "shared_kib": 109104,
+      "anonymous_kib": 21936,
+      "anon_hugepages_kib": 0,
+      "in_ppid_tree": true
+    },
+    {
+      "pid": 188105,
+      "ppid": 187994,
+      "comm": "elandra",
+      "exe": "/home/quake/Projects/Elandra/target/release/elandra",
+      "argv": [
+        "/home/quake/Projects/Elandra/target/release/elandra",
+        "--type=zygote",
+        "--enable-crash-reporter=,",
+        "--change-stack-guard-on-fork=enable",
+        "--user-data-dir=/tmp/elandra-phase02-trace-profile5/elandra/profile",
+        "--locales-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64/locales",
+        "--resources-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64"
+      ],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "thread_names": [
+        "elandra",
+        "PerfettoTrace",
+        "ThreadPoolServi",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolAudio",
+        "Chrome_ChildIOT",
+        "ThreadPoolForeg",
+        "Compositor",
+        "ThreadPoolSingl",
+        "HangWatcher",
+        "ServiceWorker t"
+      ],
+      "render_node_fds": [],
+      "nspid": "188105\t58\t1",
+      "uid": "1000\t1000\t1000\t1000",
+      "gid": "1000\t1000\t1000\t1000",
+      "cap_inh": "0000000000000000",
+      "cap_prm": "0000000000000000",
+      "cap_eff": "0000000000000000",
+      "cap_bnd": "000001ffffffffff",
+      "cap_amb": "0000000000000000",
+      "uid_map": [
+        "1000       1000          1"
+      ],
+      "gid_map": [
+        "1000       1000          1"
+      ],
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "namespaces": {
+        "pid": "pid:[4026533244]",
+        "user": "user:[4026533162]",
+        "mnt": "mnt:[4026531832]",
+        "net": "net:[4026532830]",
+        "ipc": "ipc:[4026531839]",
+        "uts": "uts:[4026531838]",
+        "cgroup": "cgroup:[4026531835]",
+        "time": "time:[4026531834]"
+      },
+      "start_time_ticks": 6130932,
+      "pss_kib": 21457,
+      "private_kib": 9168,
+      "private_dirty_kib": 8528,
+      "shared_kib": 84512,
+      "anonymous_kib": 22876,
+      "anon_hugepages_kib": 0,
+      "in_ppid_tree": true
+    },
+    {
+      "pid": 188120,
+      "ppid": 187994,
+      "comm": "elandra",
+      "exe": "/home/quake/Projects/Elandra/target/release/elandra",
+      "argv": [
+        "/home/quake/Projects/Elandra/target/release/elandra",
+        "--type=zygote",
+        "--enable-crash-reporter=,",
+        "--change-stack-guard-on-fork=enable",
+        "--user-data-dir=/tmp/elandra-phase02-trace-profile5/elandra/profile",
+        "--locales-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64/locales",
+        "--resources-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64"
+      ],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "thread_names": [
+        "elandra",
+        "PerfettoTrace",
+        "ThreadPoolServi",
+        "ThreadPoolForeg",
+        "ThreadPoolPrese",
+        "ThreadPoolAudio",
+        "Chrome_ChildIOT",
+        "ThreadPoolForeg",
+        "Compositor",
+        "ThreadPoolSingl",
+        "HangWatcher"
+      ],
+      "render_node_fds": [],
+      "nspid": "188120\t71\t1",
+      "uid": "1000\t1000\t1000\t1000",
+      "gid": "1000\t1000\t1000\t1000",
+      "cap_inh": "0000000000000000",
+      "cap_prm": "0000000000000000",
+      "cap_eff": "0000000000000000",
+      "cap_bnd": "000001ffffffffff",
+      "cap_amb": "0000000000000000",
+      "uid_map": [
+        "1000       1000          1"
+      ],
+      "gid_map": [
+        "1000       1000          1"
+      ],
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "namespaces": {
+        "pid": "pid:[4026533291]",
+        "user": "user:[4026533162]",
+        "mnt": "mnt:[4026531832]",
+        "net": "net:[4026532830]",
+        "ipc": "ipc:[4026531839]",
+        "uts": "uts:[4026531838]",
+        "cgroup": "cgroup:[4026531835]",
+        "time": "time:[4026531834]"
+      },
+      "start_time_ticks": 6130938,
+      "pss_kib": 15010,
+      "private_kib": 5932,
+      "private_dirty_kib": 5932,
+      "shared_kib": 72752,
+      "anonymous_kib": 20220,
+      "anon_hugepages_kib": 0,
+      "in_ppid_tree": true
+    },
+    {
+      "pid": 188132,
+      "ppid": 188023,
+      "comm": "elandra",
+      "exe": "/home/quake/Projects/Elandra/target/release/elandra",
+      "argv": [
+        "/home/quake/Projects/Elandra/target/release/elandra",
+        "--type=zygote",
+        "--no-zygote-sandbox",
+        "--enable-crash-reporter=,",
+        "--change-stack-guard-on-fork=enable",
+        "--user-data-dir=/tmp/elandra-phase02-trace-profile5/elandra/profile",
+        "--locales-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64/locales",
+        "--resources-dir-path=/home/quake/Projects/Elandra/target/release/build/cef-dll-sys/bf15df9fca095e75/out/cef_linux_x86_64"
+      ],
+      "role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "thread_names": [
+        "elandra"
+      ],
+      "render_node_fds": [
+        "/dev/dri/renderD128",
+        "/dev/dri/renderD128",
+        "/dev/dri/renderD128",
+        "/dev/dri/renderD128"
+      ],
+      "nspid": "188132",
+      "uid": "1000\t1000\t1000\t1000",
+      "gid": "1000\t1000\t1000\t1000",
+      "cap_inh": "0000000000000000",
+      "cap_prm": "0000000000000000",
+      "cap_eff": "0000000000000000",
+      "cap_bnd": "000001ffffffffff",
+      "cap_amb": "0000000000000000",
+      "uid_map": [
+        "0          0 4294967295"
+      ],
+      "gid_map": [
+        "0          0 4294967295"
+      ],
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "namespaces": {
+        "pid": "pid:[4026531836]",
+        "user": "user:[4026531837]",
+        "mnt": "mnt:[4026531832]",
+        "net": "net:[4026531833]",
+        "ipc": "ipc:[4026531839]",
+        "uts": "uts:[4026531838]",
+        "cgroup": "cgroup:[4026531835]",
+        "time": "time:[4026531834]"
+      },
+      "start_time_ticks": 6130941,
+      "pss_kib": 20960,
+      "private_kib": 2764,
+      "private_dirty_kib": 2764,
+      "shared_kib": 45244,
+      "anonymous_kib": 37960,
+      "anon_hugepages_kib": 0,
+      "in_ppid_tree": true
+    }
+  ]
+}

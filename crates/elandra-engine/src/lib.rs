@@ -1,7 +1,14 @@
 //! CEF process startup and browser callbacks.
 
 use cef::{args::Args, *};
-use std::{cell::RefCell, rc::Rc};
+use std::{
+    cell::RefCell,
+    rc::Rc,
+    sync::atomic::{AtomicBool, Ordering},
+};
+
+static TRACE_ACTIVE: AtomicBool = AtomicBool::new(false);
+static TRACE_PATH: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
 
 fn parse_user_url(arguments: impl IntoIterator<Item = String>) -> Result<Option<String>, String> {
     let arguments: Vec<_> = arguments.into_iter().collect();
@@ -78,6 +85,35 @@ wrap_client! {
         fn keyboard_handler(&self) -> Option<KeyboardHandler> {
             Some(ElandraKeyboardHandler::new(self.state.clone()))
         }
+
+        fn request_handler(&self) -> Option<RequestHandler> {
+            Some(ElandraRequestHandler::new())
+        }
+    }
+}
+
+wrap_request_handler! {
+    struct ElandraRequestHandler {}
+
+    impl RequestHandler {
+        fn on_render_process_terminated(
+            &self,
+            browser: Option<&mut Browser>,
+            status: TerminationStatus,
+            error_code: i32,
+            _error_string: Option<&CefString>,
+        ) {
+            if diagnostics_enabled()
+                && let Some(browser) = browser
+            {
+                eprintln!(
+                    "ELANDRA_DIAG event=renderer_terminated browser_id={} status={} error_code={}",
+                    browser.identifier(),
+                    status.get_raw(),
+                    error_code,
+                );
+            }
+        }
     }
 }
 
@@ -97,6 +133,16 @@ wrap_life_span_handler! {
 
         fn on_before_close(&self, _browser: Option<&mut Browser>) {
             self.state.borrow_mut().browser = None;
+            if TRACE_ACTIVE.swap(false, Ordering::AcqRel)
+                && let Some(path) = TRACE_PATH.get()
+            {
+                let trace_path = CefString::from(path.to_string_lossy().as_ref());
+                let mut callback = ElandraTraceEndCallback::new();
+                if end_tracing(Some(&trace_path), Some(&mut callback)) != 0 {
+                    return;
+                }
+                eprintln!("elandra: CEF tracing export did not start");
+            }
             quit_message_loop();
         }
     }
@@ -166,7 +212,108 @@ wrap_app! {
                 self.initial_url.clone(),
             ))
         }
+
+        fn render_process_handler(&self) -> Option<RenderProcessHandler> {
+            Some(ElandraRenderProcessHandler::new(renderer_instance_id()))
+        }
     }
+}
+
+// Emits renderer identity from CEF callbacks when explicitly requested. These
+// callbacks run in the renderer process and expose no page-facing API.
+wrap_render_process_handler! {
+    struct ElandraRenderProcessHandler {
+        process_instance: &'static str,
+    }
+
+    impl RenderProcessHandler {
+        fn on_browser_created(
+            &self,
+            browser: Option<&mut Browser>,
+            _extra_info: Option<&mut DictionaryValue>,
+        ) {
+            if diagnostics_enabled()
+                && let Some(browser) = browser
+            {
+                let trace_time_us = now_from_system_trace_time();
+                eprintln!(
+                    "ELANDRA_DIAG event=renderer_browser_created trace_time_us={} renderer_instance={} namespace_pid={} browser_id={}",
+                    trace_time_us,
+                    self.process_instance,
+                    std::process::id(),
+                    browser.identifier(),
+                );
+            }
+        }
+
+        fn on_browser_destroyed(&self, browser: Option<&mut Browser>) {
+            if diagnostics_enabled()
+                && let Some(browser) = browser
+            {
+                let trace_time_us = now_from_system_trace_time();
+                eprintln!(
+                    "ELANDRA_DIAG event=renderer_browser_destroyed trace_time_us={} renderer_instance={} namespace_pid={} browser_id={}",
+                    trace_time_us,
+                    self.process_instance,
+                    std::process::id(),
+                    browser.identifier(),
+                );
+            }
+        }
+
+        fn on_context_created(
+            &self,
+            browser: Option<&mut Browser>,
+            frame: Option<&mut Frame>,
+            _context: Option<&mut V8Context>,
+        ) {
+            if diagnostics_enabled()
+                && let (Some(browser), Some(frame)) = (browser, frame)
+            {
+                let frame_id = CefStringUtf16::from(&frame.identifier()).to_string();
+                let url = CefStringUtf16::from(&frame.url()).to_string();
+                let trace_time_us = now_from_system_trace_time();
+                eprintln!(
+                    "ELANDRA_DIAG event=renderer_context_created trace_time_us={} renderer_instance={} namespace_pid={} browser_id={} frame_id={} main_frame={} url={:?}",
+                    trace_time_us,
+                    self.process_instance,
+                    std::process::id(),
+                    browser.identifier(),
+                    frame_id,
+                    frame.is_main() != 0,
+                    url,
+                );
+            }
+        }
+    }
+}
+
+wrap_end_tracing_callback! {
+    struct ElandraTraceEndCallback {}
+
+    impl EndTracingCallback {
+        fn on_end_tracing_complete(&self, tracing_file: Option<&CefString>) {
+            eprintln!("elandra: CEF trace saved to {tracing_file:?}");
+            quit_message_loop();
+        }
+    }
+}
+
+fn renderer_instance_id() -> &'static str {
+    static INSTANCE_ID: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    INSTANCE_ID
+        .get_or_init(|| {
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_nanos()
+                .to_string()
+        })
+        .as_str()
+}
+
+fn diagnostics_enabled() -> bool {
+    std::env::var_os("ELANDRA_DIAGNOSTICS").is_some()
 }
 
 wrap_browser_process_handler! {
@@ -178,6 +325,7 @@ wrap_browser_process_handler! {
     impl BrowserProcessHandler {
         fn on_context_initialized(&self) {
             debug_assert_ne!(currently_on(ThreadId::UI), 0);
+            start_tracing_if_requested();
             let url = CefString::from(self.initial_url.as_str());
             let window_info = WindowInfo::default();
             let browser_settings = BrowserSettings::default();
@@ -195,6 +343,23 @@ wrap_browser_process_handler! {
                 quit_message_loop();
             }
         }
+    }
+}
+
+fn start_tracing_if_requested() {
+    let Some(path) = std::env::var_os("ELANDRA_TRACE_PATH").map(std::path::PathBuf::from) else {
+        return;
+    };
+    let categories = CefString::from("*");
+    if begin_tracing(Some(&categories), None) != 0 {
+        let _ = TRACE_PATH.set(path.clone());
+        TRACE_ACTIVE.store(true, Ordering::Release);
+        eprintln!(
+            "elandra: CEF tracing started; export path={}",
+            path.display()
+        );
+    } else {
+        eprintln!("elandra: CEF tracing failed to start");
     }
 }
 

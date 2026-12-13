@@ -43,3 +43,27 @@ These are feasibility assessments, not benchmark results. GTK4 is the leading ca
 - Native CEF windowed path may be X11-only, causing XWayland under a Wayland session.
 - Texture interop can fail across APIs/drivers or fall back to CPU copies.
 - UI framework accessibility and IME support need hands-on verification.
+
+## Phase 0.2 API inspection
+
+The pinned CEF 158 headers expose `CefBrowserView`, `CefWindow`, and a
+Chrome-style toolbar API that can host browser controls and web content in one
+CEF Views hierarchy. This is the leading native-chrome prototype because it
+avoids embedding a foreign Wayland surface. It has not yet been implemented or
+validated for the address field, focus, keyboard, accessibility, resize, or
+HiDPI behavior, so no permanent decision is made. The existing native CEF
+windowed path opened under the Wayland session, but it provides no integrated
+browser chrome.
+
+On Linux, CEF's `cef_window_handle_t` is `unsigned long`, and `parent_window` is
+the native child-window parent handle. That matches X11-style foreign-window
+parenting; it is not a Wayland `wl_surface` handle. GTK4/Wayland cannot reparent
+an unrelated CEF client's surface into its own widget tree. An XWayland GTK4
+experiment remains possible, but it would be a separate compatibility path.
+
+The pinned Rust binding's optional `accelerated_osr` feature provides a Linux
+DMA-BUF/Vulkan import helper for `OnAcceleratedPaint`. The CEF frame is
+transient and the helper copies into a client-owned texture while synchronizing
+GPU completion. This is a viable experiment path that may require a GPU-to-GPU
+copy; it does not imply CPU readback or zero-copy. No import or latency result
+exists yet.

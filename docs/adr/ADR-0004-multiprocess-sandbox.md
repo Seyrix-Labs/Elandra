@@ -22,8 +22,29 @@ Keep CEF sandbox enabled, dispatch subprocess command lines through the same exe
 
 Sandbox availability varies by kernel, container, distribution, and packaging. Startup must fail closed or clearly report when required isolation cannot be established.
 
-## Unresolved risks
+## Threat model and unresolved risks
 
-- Whether user namespaces and seccomp are active for each CEF child process.
-- Chromium site-isolation behavior and process locking require runtime inspection.
-- Crash reporting and safe profile directory policies are not yet implemented.
+The browser process and utility services handle renderer requests; the Network Service is unsandboxed on this Linux configuration. A Network Service compromise therefore has broader same-user access than a compromised renderer. Renderer and GPU processes have active seccomp filters and Chromium namespace restrictions in the observed run. Renderer crash notification and recovery remain unverified. Crash reporting and safe profile directory policies are not yet implemented.
+
+## Phase 0.2 evidence
+
+CEF renderer callbacks and Chromium trace timestamps were correlated with host
+`/proc` records. A controlled `localhost` page and `127.0.0.1` cross-site iframe
+ran in distinct host renderer PIDs and distinct PID namespace inodes. Both
+reported `NoNewPrivs: 1`, `Seccomp: 2`, one filter, zero effective capabilities,
+and a single-entry UID/GID map for host ID 1000. The renderer callbacks report
+namespace-local PID 1; CEF trace process metadata provides host PIDs for joining
+to `/proc`. Do not infer role from zygote-shaped argv alone.
+
+Chromium's Linux zygote bootstrap temporarily has `CAP_SYS_ADMIN` in an
+unprivileged user namespace whose only UID/GID mapping is host ID 1000. The
+observed renderer children have no effective capabilities and active seccomp
+filters. This is distinct from granting host-level capability to page code.
+
+The Network Service reports `--service-sandbox-type=none` and `Seccomp: 0`.
+Chromium's published process sandbox matrix lists its Linux Network Service as
+unsandboxed, so this is expected upstream behavior for the pinned platform, not
+evidence of a CEF integration bug. This leaves the network service less isolated
+than renderers and the GPU process. Track this upstream behavior and preserve
+renderer isolation and TLS validation. Do not enable unsupported sandbox modes
+or claim the Network Service is sandboxed.

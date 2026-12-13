@@ -1,0 +1,362 @@
+{
+  "runtime": "CEF 158.0.7 / Chromium 158.0.8127.108",
+  "workload": "localhost main page with 127.0.0.1 cross-site iframe",
+  "trace_sha256": "208fac990f6f4d47edec4766d9aeb62e11f403e705e5f5fad175526c80940bee",
+  "trace_events": 109316,
+  "proc_snapshot": "benchmarks/phase-0.2-site-isolation-processes-traced.json",
+  "root_pid": 187964,
+  "process_count": 14,
+  "process_family_pss_kib": 522338,
+  "renderer_context_correlations": [
+    {
+      "frame": "main",
+      "renderer_instance": "1797163680124364258",
+      "trace_time_us": 27325393373,
+      "frame_id": "7-C625C7DD5A3F57F00B46DD140648EE1B",
+      "url": "http://localhost:8765/tests/workloads/site-isolation.html",
+      "host_pid": 188078,
+      "trace_event": "RenderFrameImpl::DidClearWindowObject",
+      "trace_event_time_us": 27325393349,
+      "callback_to_event_delta_us": -24,
+      "process_name": "Renderer",
+      "pid_namespace": "pid:[4026533234]",
+      "user_namespace": "user:[4026533162]",
+      "nspid": "188078\t34\t1",
+      "uid": "1000\t1000\t1000\t1000",
+      "gid": "1000\t1000\t1000\t1000",
+      "uid_map": [
+        "1000       1000          1"
+      ],
+      "gid_map": [
+        "1000       1000          1"
+      ],
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "cap_eff": "0000000000000000",
+      "cap_prm": "0000000000000000",
+      "cap_bnd": "000001ffffffffff",
+      "pss_kib": 27631,
+      "private_dirty_kib": 7796,
+      "anonymous_kib": 21936,
+      "shared_kib": 109104
+    },
+    {
+      "frame": "cross_site_iframe",
+      "renderer_instance": "1797163680122688560",
+      "trace_time_us": 27325411858,
+      "frame_id": "8-496DE60B7A989F667E05D0BA85CC13D6",
+      "url": "http://127.0.0.1:8765/tests/workloads/site-isolation-child.html",
+      "host_pid": 188077,
+      "trace_event": "RenderFrameImpl::DidClearWindowObject",
+      "trace_event_time_us": 27325411826,
+      "callback_to_event_delta_us": -32,
+      "process_name": "Renderer",
+      "pid_namespace": "pid:[4026533168]",
+      "user_namespace": "user:[4026533162]",
+      "nspid": "188077\t33\t1",
+      "uid": "1000\t1000\t1000\t1000",
+      "gid": "1000\t1000\t1000\t1000",
+      "uid_map": [
+        "1000       1000          1"
+      ],
+      "gid_map": [
+        "1000       1000          1"
+      ],
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "cap_eff": "0000000000000000",
+      "cap_prm": "0000000000000000",
+      "cap_bnd": "000001ffffffffff",
+      "pss_kib": 25190,
+      "private_dirty_kib": 7436,
+      "anonymous_kib": 21612,
+      "shared_kib": 105424
+    }
+  ],
+  "process_roles": [
+    {
+      "host_pid": 187964,
+      "ppid": 31281,
+      "trace_process_name": "zygote or unnamed helper",
+      "argv_role_hint": "browser-or-launcher",
+      "role_evidence": [
+        "no_child_type_switch"
+      ],
+      "pss_kib": 129557,
+      "private_dirty_kib": 51712,
+      "shared_kib": 138680,
+      "anonymous_kib": 49296,
+      "no_new_privs": "1",
+      "seccomp": "0",
+      "seccomp_filters": "0",
+      "cap_eff": "0000000000000000",
+      "nspid": "187964",
+      "pid_namespace": "pid:[4026531836]",
+      "user_namespace": "user:[4026531837]"
+    },
+    {
+      "host_pid": 187991,
+      "ppid": 187964,
+      "trace_process_name": "zygote or unnamed helper",
+      "argv_role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "pss_kib": 14542,
+      "private_dirty_kib": 668,
+      "shared_kib": 71788,
+      "anonymous_kib": 15184,
+      "no_new_privs": "1",
+      "seccomp": "0",
+      "seccomp_filters": "0",
+      "cap_eff": "0000000000000000",
+      "nspid": "187991",
+      "pid_namespace": "pid:[4026531836]",
+      "user_namespace": "user:[4026531837]"
+    },
+    {
+      "host_pid": 187992,
+      "ppid": 187964,
+      "trace_process_name": "zygote or unnamed helper",
+      "argv_role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "pss_kib": 11024,
+      "private_dirty_kib": 156,
+      "shared_kib": 72296,
+      "anonymous_kib": 15096,
+      "no_new_privs": "1",
+      "seccomp": "0",
+      "seccomp_filters": "0",
+      "cap_eff": "0000000000000000",
+      "nspid": "187992\t1",
+      "pid_namespace": "pid:[4026532829]",
+      "user_namespace": "user:[4026533162]"
+    },
+    {
+      "host_pid": 187994,
+      "ppid": 187992,
+      "trace_process_name": "zygote or unnamed helper",
+      "argv_role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "pss_kib": 2366,
+      "private_dirty_kib": 248,
+      "shared_kib": 19364,
+      "anonymous_kib": 15196,
+      "no_new_privs": "1",
+      "seccomp": "0",
+      "seccomp_filters": "0",
+      "cap_eff": "0000000000200000",
+      "nspid": "187994\t3",
+      "pid_namespace": "pid:[4026532829]",
+      "user_namespace": "user:[4026533162]"
+    },
+    {
+      "host_pid": 188023,
+      "ppid": 187991,
+      "trace_process_name": "GPU Process",
+      "argv_role_hint": "gpu (thread and render-node evidence)",
+      "role_evidence": [
+        "GpuWatchdog",
+        "VizCompositorTh",
+        "render_node_fd"
+      ],
+      "pss_kib": 144243,
+      "private_dirty_kib": 96740,
+      "shared_kib": 179936,
+      "anonymous_kib": 121892,
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "cap_eff": "0000000000000000",
+      "nspid": "188023",
+      "pid_namespace": "pid:[4026531836]",
+      "user_namespace": "user:[4026531837]"
+    },
+    {
+      "host_pid": 188025,
+      "ppid": 187964,
+      "trace_process_name": "Service: network.mojom.NetworkService",
+      "argv_role_hint": "network-service",
+      "role_evidence": [
+        "network_service_command_line"
+      ],
+      "pss_kib": 37187,
+      "private_dirty_kib": 17944,
+      "shared_kib": 88416,
+      "anonymous_kib": 17656,
+      "no_new_privs": "1",
+      "seccomp": "0",
+      "seccomp_filters": "0",
+      "cap_eff": "0000000000000000",
+      "nspid": "188025",
+      "pid_namespace": "pid:[4026531836]",
+      "user_namespace": "user:[4026531837]"
+    },
+    {
+      "host_pid": 188039,
+      "ppid": 187994,
+      "trace_process_name": "Service: storage.mojom.StorageService",
+      "argv_role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "pss_kib": 6465,
+      "private_dirty_kib": 1440,
+      "shared_kib": 45932,
+      "anonymous_kib": 16024,
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "cap_eff": "0000000000000000",
+      "nspid": "188039\t4\t1",
+      "pid_namespace": "pid:[4026532823]",
+      "user_namespace": "user:[4026533162]"
+    },
+    {
+      "host_pid": 188053,
+      "ppid": 187994,
+      "trace_process_name": "Service: tracing.mojom.TracingService",
+      "argv_role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "pss_kib": 15152,
+      "private_dirty_kib": 7968,
+      "shared_kib": 48664,
+      "anonymous_kib": 22596,
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "cap_eff": "0000000000000000",
+      "nspid": "188053\t14\t1",
+      "pid_namespace": "pid:[4026532825]",
+      "user_namespace": "user:[4026533162]"
+    },
+    {
+      "host_pid": 188065,
+      "ppid": 187994,
+      "trace_process_name": "WebUI Top Renderer",
+      "argv_role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "pss_kib": 51554,
+      "private_dirty_kib": 22432,
+      "shared_kib": 108792,
+      "anonymous_kib": 36700,
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "cap_eff": "0000000000000000",
+      "nspid": "188065\t22\t1",
+      "pid_namespace": "pid:[4026533165]",
+      "user_namespace": "user:[4026533162]"
+    },
+    {
+      "host_pid": 188077,
+      "ppid": 187994,
+      "trace_process_name": "Renderer",
+      "argv_role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "pss_kib": 25190,
+      "private_dirty_kib": 7436,
+      "shared_kib": 105424,
+      "anonymous_kib": 21612,
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "cap_eff": "0000000000000000",
+      "nspid": "188077\t33\t1",
+      "pid_namespace": "pid:[4026533168]",
+      "user_namespace": "user:[4026533162]"
+    },
+    {
+      "host_pid": 188078,
+      "ppid": 187994,
+      "trace_process_name": "Renderer",
+      "argv_role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "pss_kib": 27631,
+      "private_dirty_kib": 7796,
+      "shared_kib": 109104,
+      "anonymous_kib": 21936,
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "cap_eff": "0000000000000000",
+      "nspid": "188078\t34\t1",
+      "pid_namespace": "pid:[4026533234]",
+      "user_namespace": "user:[4026533162]"
+    },
+    {
+      "host_pid": 188105,
+      "ppid": 187994,
+      "trace_process_name": "Extension Renderer",
+      "argv_role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "pss_kib": 21457,
+      "private_dirty_kib": 8528,
+      "shared_kib": 84512,
+      "anonymous_kib": 22876,
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "cap_eff": "0000000000000000",
+      "nspid": "188105\t58\t1",
+      "pid_namespace": "pid:[4026533244]",
+      "user_namespace": "user:[4026533162]"
+    },
+    {
+      "host_pid": 188120,
+      "ppid": 187994,
+      "trace_process_name": "Renderer",
+      "argv_role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "pss_kib": 15010,
+      "private_dirty_kib": 5932,
+      "shared_kib": 72752,
+      "anonymous_kib": 20220,
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "cap_eff": "0000000000000000",
+      "nspid": "188120\t71\t1",
+      "pid_namespace": "pid:[4026533291]",
+      "user_namespace": "user:[4026533162]"
+    },
+    {
+      "host_pid": 188132,
+      "ppid": 188023,
+      "trace_process_name": "zygote or unnamed helper",
+      "argv_role_hint": "zygote-or-forked-child (argv title may be stale)",
+      "role_evidence": [
+        "ambiguous_zygote_command_line_or_comm"
+      ],
+      "pss_kib": 20960,
+      "private_dirty_kib": 2764,
+      "shared_kib": 45244,
+      "anonymous_kib": 37960,
+      "no_new_privs": "1",
+      "seccomp": "2",
+      "seccomp_filters": "1",
+      "cap_eff": "0000000000000000",
+      "nspid": "188132",
+      "pid_namespace": "pid:[4026531836]",
+      "user_namespace": "user:[4026531837]"
+    }
+  ]
+}
