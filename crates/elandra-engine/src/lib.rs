@@ -216,15 +216,17 @@ wrap_request_handler! {
             error_code: i32,
             _error_string: Option<&CefString>,
         ) {
-            if diagnostics_enabled()
-                && let Some(browser) = browser
-            {
+            let Some(browser) = browser else { return };
+            if diagnostics_enabled() {
                 eprintln!(
                     "ELANDRA_DIAG event=renderer_terminated browser_id={} status={} error_code={}",
                     browser.identifier(),
                     status.get_raw(),
                     error_code,
                 );
+            }
+            if cef_views_enabled() {
+                views::show_renderer_stopped(browser);
             }
         }
     }
@@ -497,6 +499,7 @@ fn create_accelerated_osr_browser(initial_url: &str) {
     let settings = BrowserSettings::default();
     let window_info = WindowInfo {
         windowless_rendering_enabled: true.into(),
+        shared_texture_enabled: true.into(),
         ..Default::default()
     };
     let mut client = ElandraClient::new(BrowserState::new());

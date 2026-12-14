@@ -14,6 +14,16 @@ fn browser_window(browser: &mut Browser) -> Option<Window> {
     browser_view_get_for_browser(Some(browser))?.window()
 }
 
+pub(super) fn show_renderer_stopped(browser: &mut Browser) {
+    if let Some(window) = browser_window(browser)
+        && window.runtime_style() == RuntimeStyle::ALLOY
+    {
+        window.set_title(Some(&CefString::from(
+            "Page renderer stopped · Reload to recover",
+        )));
+    }
+}
+
 fn content_view(window: &Window) -> Option<BrowserView> {
     window.view_for_id(CONTENT_ID)?.as_browser_view()
 }
