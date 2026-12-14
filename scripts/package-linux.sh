@@ -12,16 +12,38 @@ if (( $# > 1 )); then
 fi
 
 workspace_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cargo build --locked --workspace --release --manifest-path "$workspace_root/Cargo.toml"
-binary="$workspace_root/target/release/elandra"
-cef_library="$(find "$workspace_root/target/release/build/cef-dll-sys" -type f -path '*/out/cef_linux_x86_64/libcef.so' -print -quit)"
-if [[ ! -x "$binary" || -z "$cef_library" ]]; then
-  printf 'The release executable or CEF runtime was not built\n' >&2
-  exit 1
-fi
-
-cef_dir="$(dirname "$cef_library")"
 bundle="$workspace_root/dist/$bundle_name"
+artifacts="$(
+  cargo build --locked --workspace --release --message-format=json \
+    --manifest-path "$workspace_root/Cargo.toml" |
+  python3 -c '
+import json
+import pathlib
+import sys
+
+binaries = set()
+cef_libraries = set()
+for line in sys.stdin:
+    message = json.loads(line)
+    if message["reason"] == "compiler-artifact" and message.get("executable"):
+        if message["target"]["name"] == "elandra":
+            binaries.add(message["executable"])
+    if message["reason"] == "build-script-executed" and "#cef-dll-sys@" in message["package_id"]:
+        for link in message["linked_paths"]:
+            library = pathlib.Path(link.removeprefix("native=")) / "libcef.so"
+            if library.is_file():
+                cef_libraries.add(str(library))
+if len(binaries) != 1 or len(cef_libraries) != 1:
+    sys.exit("Cargo did not report exactly one Elandra release binary and CEF library")
+print(binaries.pop())
+print(cef_libraries.pop())
+'
+)"
+mapfile -t selected_artifacts <<< "$artifacts"
+binary="${selected_artifacts[0]}"
+cef_library="${selected_artifacts[1]}"
+cef_dir="$(dirname "$cef_library")"
+
 if [[ -e "$bundle" ]]; then
   printf 'Bundle destination already exists: %s\n' "$bundle" >&2
   exit 2
@@ -67,6 +89,7 @@ if [[ "$bundle_name" == elandra-split-debug ]]; then
 
   {
     printf 'CEF distribution: %s\n' "$(basename "$cef_archive")"
+    printf 'Elandra build ID: %s\n' "$(build_id "$runtime/elandra")"
     printf 'libcef.so build ID: %s\n' "$original_id"
     printf 'Original libcef.so SHA-256: %s\n' "${original_sha%% *}"
     printf 'Runtime and debug-file SHA-256:\n'
