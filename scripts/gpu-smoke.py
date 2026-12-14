@@ -13,6 +13,7 @@ import subprocess
 import tempfile
 import time
 
+from niri_testing import ELANDRA_APP_ID, check_window, testing_environment, testing_workspace
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WORKLOAD = ROOT / "tests" / "workloads" / "gpu-probe.html"
@@ -35,8 +36,9 @@ def main() -> int:
     parser.add_argument("--output", type=pathlib.Path, default=ROOT / "benchmarks" / "phase-0.1-gpu.json")
     parser.add_argument("--settle-seconds", type=float, default=5)
     args = parser.parse_args()
+    workspace_id = testing_workspace()
     root = pathlib.Path(tempfile.mkdtemp(prefix="elandra-gpu-"))
-    env = os.environ.copy()
+    env = testing_environment()
     env["XDG_CONFIG_HOME"] = str(root / "config")
     log_path = root / "elandra.log"
     with log_path.open("w") as log:
@@ -49,6 +51,8 @@ def main() -> int:
         try:
             while time.monotonic() < deadline and process.poll() is None:
                 window = next((item for item in windows() if item.get("pid") == process.pid), None)
+                if window:
+                    check_window(window, workspace_id, ELANDRA_APP_ID)
                 if window and "webgl2=PASS" in window.get("title", ""):
                     break
                 time.sleep(0.1)

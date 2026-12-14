@@ -18,6 +18,7 @@ import tempfile
 import threading
 import time
 
+from niri_testing import CHROME_APP_ID, ELANDRA_APP_ID, check_window, testing_environment, testing_workspace
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 INSPECTOR = ROOT / "scripts" / "inspect-process-tree.py"
@@ -152,6 +153,7 @@ def main() -> int:
     if not os.environ.get("WAYLAND_DISPLAY"):
         parser.error("this benchmark needs a live Wayland session")
 
+    workspace_id = testing_workspace()
     with WorkloadServer(("0.0.0.0", 0), WorkloadHandler) as server:
         port = server.server_address[1]
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -167,6 +169,7 @@ def main() -> int:
                 "--no-first-run",
                 "--no-default-browser-check",
                 "--ozone-platform=wayland",
+                f"--class={CHROME_APP_ID}",
                 "--user-data-dir={profile}/chrome",
             ],
         }
@@ -184,7 +187,7 @@ def main() -> int:
                             command.append(url)
                         else:
                             command.append(url)
-                        env = os.environ.copy()
+                        env = testing_environment()
                         env["XDG_CONFIG_HOME"] = str(profile_root / "config")
                         log_path = log_root / f"{browser}-pages-{page_count}-run-{run}.log"
                         with log_path.open("w") as log:
@@ -200,6 +203,7 @@ def main() -> int:
                             window = None
                             try:
                                 window = wait_window(process.pid, args.ready_timeout)
+                                check_window(window, workspace_id, CHROME_APP_ID if browser == "chrome" else ELANDRA_APP_ID)
                                 seconds_to_window = time.perf_counter() - start
                                 title_marker = f"phase02-pages-{page_count}-loaded={page_count}/{page_count}"
                                 window = wait_title(window["id"], title_marker, args.ready_timeout)

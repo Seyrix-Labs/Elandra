@@ -14,6 +14,7 @@ import sys
 import tempfile
 import time
 
+from niri_testing import CHROME_APP_ID, ELANDRA_APP_ID, check_window, testing_environment, testing_workspace
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 INSPECTOR = ROOT / "scripts" / "inspect-process-tree.py"
@@ -109,11 +110,13 @@ def main() -> int:
     if sys.platform != "linux" or not os.environ.get("WAYLAND_DISPLAY"):
         parser.error("this smoke runner needs a live Linux Wayland session")
 
+    workspace_id = testing_workspace()
+    expected_app_id = CHROME_APP_ID if f"--class={CHROME_APP_ID}" in command else ELANDRA_APP_ID
     temp_root = pathlib.Path(tempfile.mkdtemp(prefix="elandra-lifecycle-"))
     records = []
     for index in range(args.runs):
         profile_root = temp_root / f"run-{index + 1}"
-        env = os.environ.copy()
+        env = testing_environment()
         env["XDG_CONFIG_HOME"] = str(profile_root / "config")
         profile_token = str(profile_root / "config" / "elandra" / "profile")
         launch_command = []
@@ -132,6 +135,7 @@ def main() -> int:
             window = None
             try:
                 window = wait_window(process.pid, args.startup_timeout)
+                check_window(window, workspace_id, expected_app_id)
                 window_seconds = time.perf_counter() - start
                 time.sleep(args.settle_seconds)
                 memory = pss_snapshot(process.pid)

@@ -5,13 +5,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import pathlib
 import re
 import subprocess
 import tempfile
 import time
 
+from niri_testing import ELANDRA_APP_ID, check_window, testing_environment, testing_workspace
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CASES = [
@@ -43,13 +43,14 @@ def main() -> int:
     parser.add_argument("--output", type=pathlib.Path, default=ROOT / "benchmarks" / "phase-0.1-tls.json")
     parser.add_argument("--settle-seconds", type=float, default=4)
     args = parser.parse_args()
+    workspace_id = testing_workspace()
     temp_root = pathlib.Path(tempfile.mkdtemp(prefix="elandra-tls-"))
     records = []
     for name, url, expected_title, invalid in CASES:
         case_root = temp_root / name
         config = case_root / "config"
         case_root.mkdir(parents=True)
-        env = os.environ.copy()
+        env = testing_environment()
         env["XDG_CONFIG_HOME"] = str(config)
         log_path = case_root / "elandra.log"
         with log_path.open("w") as log:
@@ -66,6 +67,12 @@ def main() -> int:
                 time.sleep(0.1)
             if not window:
                 raise RuntimeError(f"niri did not map a window for {name}; inspect {log_path}")
+            try:
+                check_window(window, workspace_id, ELANDRA_APP_ID)
+            except RuntimeError:
+                process.terminate()
+                process.wait(timeout=15)
+                raise
             time.sleep(args.settle_seconds)
             window = find_window(process.pid) or window
             title = window["title"]

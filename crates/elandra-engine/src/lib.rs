@@ -7,6 +7,8 @@ use std::{
     sync::atomic::{AtomicBool, Ordering},
 };
 
+mod views;
+
 static TRACE_ACTIVE: AtomicBool = AtomicBool::new(false);
 static TRACE_PATH: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
 
@@ -96,6 +98,10 @@ wrap_client! {
     impl Client {
         fn life_span_handler(&self) -> Option<LifeSpanHandler> {
             Some(ElandraLifeSpanHandler::new(self.state.clone()))
+        }
+
+        fn display_handler(&self) -> Option<DisplayHandler> {
+            cef_views_enabled().then(views::display_handler)
         }
 
         fn keyboard_handler(&self) -> Option<KeyboardHandler> {
@@ -395,36 +401,6 @@ wrap_render_process_handler! {
     }
 }
 
-wrap_browser_view_delegate! {
-    struct ElandraBrowserViewDelegate {}
-
-    impl ViewDelegate {}
-
-    impl BrowserViewDelegate {
-        fn chrome_toolbar_type(&self, _browser_view: Option<&mut BrowserView>) -> ChromeToolbarType {
-            ChromeToolbarType::LOCATION
-        }
-
-        fn browser_runtime_style(&self) -> RuntimeStyle {
-            RuntimeStyle::CHROME
-        }
-    }
-}
-
-wrap_window_delegate! {
-    struct ElandraWindowDelegate {}
-
-    impl ViewDelegate {}
-
-    impl PanelDelegate {}
-
-    impl WindowDelegate {
-        fn on_window_destroyed(&self, _window: Option<&mut Window>) {
-            quit_message_loop();
-        }
-    }
-}
-
 wrap_end_tracing_callback! {
     struct ElandraTraceEndCallback {}
 
@@ -464,7 +440,7 @@ wrap_browser_process_handler! {
             debug_assert_ne!(currently_on(ThreadId::UI), 0);
             start_tracing_if_requested();
             if cef_views_enabled() {
-                create_cef_views_window(&self.initial_url);
+                views::create_window(&self.initial_url);
                 return;
             }
             if accelerated_osr_enabled() {
@@ -513,40 +489,6 @@ fn cef_views_enabled() -> bool {
 
 fn accelerated_osr_enabled() -> bool {
     std::env::var_os("ELANDRA_ACCELERATED_OSR").is_some()
-}
-
-fn create_cef_views_window(initial_url: &str) {
-    let url = CefString::from(initial_url);
-    let settings = BrowserSettings::default();
-    let mut client = ElandraClient::new(BrowserState::new());
-    let mut view_delegate = ElandraBrowserViewDelegate::new();
-    let Some(browser_view) = browser_view_create(
-        Some(&mut client),
-        Some(&url),
-        Some(&settings),
-        None,
-        None,
-        Some(&mut view_delegate),
-    ) else {
-        eprintln!("elandra: CEF Views browser creation failed");
-        quit_message_loop();
-        return;
-    };
-    let mut window_delegate = ElandraWindowDelegate::new();
-    let Some(window) = window_create_top_level(Some(&mut window_delegate)) else {
-        eprintln!("elandra: CEF Views window creation failed");
-        quit_message_loop();
-        return;
-    };
-    window.set_to_fill_layout();
-    let mut browser_view_as_view = View::from(&browser_view);
-    window.add_child_view(Some(&mut browser_view_as_view));
-    window.center_window(Some(&Size {
-        width: 1280,
-        height: 800,
-    }));
-    window.show();
-    eprintln!("elandra: CEF Views prototype enabled (location toolbar)");
 }
 
 #[cfg(feature = "accelerated-osr")]
