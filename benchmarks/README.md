@@ -71,3 +71,26 @@ page also publishes Chromium Paint Timing when available. Missing paint
 samples are recorded explicitly. Idle CPU sums user and system ticks from
 processes present at both boundaries and uses one logical core as 100%.
 Document counts refer to the top-level page and its cross-site frames.
+
+### Nested presentation and reclamation probes
+
+The Phase 0.3 report also records paired trials in a private 1280×800 Niri
+window running over Xvfb. CEF used Wayland with Mesa EGL in this test setup.
+The output is a nested display and remains independent of the physical
+monitor.
+
+- For scrolling, open
+  `tests/workloads/phase-0.3-scroll-probe.html` in each native-window bundle.
+  Move the pointer to (400, 300) in the private Xvfb display. Send one XTest
+  wheel-down step and sample the (20, 300) output pixel until it changes
+  from red to green. Record the time before input injection and the time
+  after the first changed sample. The title reports document scroll distance
+  and scroll-handler-to-rAF time.
+- For reclamation, serve a copy of `page-count-root.html` alongside
+  `page-count-child.html`. Add a same-origin `fetch('/reclaim')` to the root's
+  script. Hold that response until the all-documents marker appears, 0.8 s
+  of settling elapses, and the initial process snapshot is saved. Return HTTP
+  204, remove all `iframe` nodes when the fetch completes, and sample family
+  PSS again 2.5 s after the root title reports completion. The one-document
+  case controls for the extra request and timer cost. Record Paint Timing
+  before releasing the response.

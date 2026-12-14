@@ -1,0 +1,16 @@
+<!doctype html>
+<title>frame waiting</title>
+<style>html { background: #c00000 } body { height: 3200px; margin: 0 }</style>
+<script>
+addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(() => {
+  const fp = performance.getEntriesByName('first-paint')[0];
+  document.title = `frame ready fp=${fp?.startTime ?? "missing"}`;
+})));
+addEventListener('scroll', () => {
+  const received = performance.now();
+  document.documentElement.style.background = '#00c000';
+  requestAnimationFrame(() => {
+    document.title = `scrolled y=${scrollY} raf=${(performance.now() - received).toFixed(2)}`;
+  });
+}, {once:true,passive:true});
+</script>

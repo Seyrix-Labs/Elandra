@@ -1,0 +1,5433 @@
+{
+  "environment": {
+    "date": "2026-12-14",
+    "cpu": "Ryzen 9 5900X",
+    "os": "Arch Linux",
+    "wayland_compositor": "niri 26.04",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "nvidia_driver": "620.85.02"
+  },
+  "native_vs_alloy": {
+    "host_kernel": "7.3.6-arch1-2",
+    "protocol": "Wayland",
+    "compositor": "niri",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "gpu_driver": "620.85.02",
+    "cef_version": "158.0.7",
+    "chromium_version": "158.0.8127.108",
+    "chrome_version": null,
+    "comparison": "alloy",
+    "window_workspace": "testing",
+    "runs_per_browser_per_workload": 5,
+    "profile_policy": "fresh temporary profile for every run; profile removed after clean shutdown",
+    "workload": "one top-level local page plus zero/four/nine cross-origin loopback iframe documents, each with 400 DOM cells",
+    "settle_seconds_after_page_ready": 1.5,
+    "records": {
+      "elandra": {
+        "1": [
+          {
+            "run": 1,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=1",
+            "seconds_to_window": 0.807374,
+            "seconds_to_page_ready": 0.816716,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.587375,
+            "idle_cpu_processes_sampled": 12,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 484061,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 129305,
+                "private_dirty_kib": 50644,
+                "shared_kib": 134144,
+                "anonymous_kib": 48060
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 57604,
+                "private_dirty_kib": 4952,
+                "shared_kib": 257668,
+                "anonymous_kib": 99228
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 131887,
+                "private_dirty_kib": 89452,
+                "shared_kib": 178440,
+                "anonymous_kib": 114216
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 36758,
+                "private_dirty_kib": 17540,
+                "shared_kib": 85776,
+                "anonymous_kib": 17288
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 4,
+                "pss_kib": 128507,
+                "private_dirty_kib": 45060,
+                "shared_kib": 371172,
+                "anonymous_kib": 102252
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 2,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=1",
+            "seconds_to_window": 0.733868,
+            "seconds_to_page_ready": 0.743084,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.647658,
+            "idle_cpu_processes_sampled": 12,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 489124,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 128975,
+                "private_dirty_kib": 50180,
+                "shared_kib": 134524,
+                "anonymous_kib": 47812
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 57483,
+                "private_dirty_kib": 4948,
+                "shared_kib": 255968,
+                "anonymous_kib": 99240
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 137358,
+                "private_dirty_kib": 94960,
+                "shared_kib": 178552,
+                "anonymous_kib": 119788
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 36716,
+                "private_dirty_kib": 17456,
+                "shared_kib": 85896,
+                "anonymous_kib": 17200
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 4,
+                "pss_kib": 128592,
+                "private_dirty_kib": 44972,
+                "shared_kib": 371064,
+                "anonymous_kib": 102212
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 3,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=1",
+            "seconds_to_window": 0.815144,
+            "seconds_to_page_ready": 0.825838,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.608227,
+            "idle_cpu_processes_sampled": 12,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 485803,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 129332,
+                "private_dirty_kib": 50464,
+                "shared_kib": 134804,
+                "anonymous_kib": 48168
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 57611,
+                "private_dirty_kib": 4936,
+                "shared_kib": 257852,
+                "anonymous_kib": 99232
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 135355,
+                "private_dirty_kib": 92952,
+                "shared_kib": 178516,
+                "anonymous_kib": 117776
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 36731,
+                "private_dirty_kib": 17488,
+                "shared_kib": 86168,
+                "anonymous_kib": 17244
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 4,
+                "pss_kib": 126774,
+                "private_dirty_kib": 43208,
+                "shared_kib": 371104,
+                "anonymous_kib": 100428
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 4,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=1",
+            "seconds_to_window": 0.740713,
+            "seconds_to_page_ready": 0.75037,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.7763,
+            "idle_cpu_sample_seconds": 2.576253,
+            "idle_cpu_processes_sampled": 12,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 395540,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 92892,
+                "private_dirty_kib": 50224,
+                "shared_kib": 181944,
+                "anonymous_kib": 47880
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 46489,
+                "private_dirty_kib": 4928,
+                "shared_kib": 257460,
+                "anonymous_kib": 99200
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 129213,
+                "private_dirty_kib": 91892,
+                "shared_kib": 181484,
+                "anonymous_kib": 116708
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 27532,
+                "private_dirty_kib": 17556,
+                "shared_kib": 88848,
+                "anonymous_kib": 17300
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 4,
+                "pss_kib": 99414,
+                "private_dirty_kib": 43436,
+                "shared_kib": 373408,
+                "anonymous_kib": 100628
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 5,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=1",
+            "seconds_to_window": 0.73667,
+            "seconds_to_page_ready": 0.746367,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3843,
+            "idle_cpu_sample_seconds": 2.60209,
+            "idle_cpu_processes_sampled": 12,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 490110,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 129246,
+                "private_dirty_kib": 50600,
+                "shared_kib": 134608,
+                "anonymous_kib": 48160
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 57541,
+                "private_dirty_kib": 4896,
+                "shared_kib": 257736,
+                "anonymous_kib": 99212
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 137703,
+                "private_dirty_kib": 95396,
+                "shared_kib": 178460,
+                "anonymous_kib": 120248
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 36666,
+                "private_dirty_kib": 17444,
+                "shared_kib": 85968,
+                "anonymous_kib": 17192
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 4,
+                "pss_kib": 128954,
+                "private_dirty_kib": 45216,
+                "shared_kib": 371556,
+                "anonymous_kib": 102412
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          }
+        ],
+        "5": [
+          {
+            "run": 1,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=5",
+            "seconds_to_window": 0.815157,
+            "seconds_to_page_ready": 0.824163,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.562739,
+            "idle_cpu_processes_sampled": 16,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 529319,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 127532,
+                "private_dirty_kib": 53280,
+                "shared_kib": 136536,
+                "anonymous_kib": 50476
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 53227,
+                "private_dirty_kib": 5084,
+                "shared_kib": 256536,
+                "anonymous_kib": 99332
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 137056,
+                "private_dirty_kib": 96292,
+                "shared_kib": 179252,
+                "anonymous_kib": 120728
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35486,
+                "private_dirty_kib": 17884,
+                "shared_kib": 86056,
+                "anonymous_kib": 17624
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 8,
+                "pss_kib": 176018,
+                "private_dirty_kib": 77872,
+                "shared_kib": 804172,
+                "anonymous_kib": 191732
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 2,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=5",
+            "seconds_to_window": 0.748248,
+            "seconds_to_page_ready": 0.76173,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.617383,
+            "idle_cpu_processes_sampled": 16,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 524770,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 127693,
+                "private_dirty_kib": 53412,
+                "shared_kib": 136444,
+                "anonymous_kib": 50668
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 53280,
+                "private_dirty_kib": 5096,
+                "shared_kib": 257816,
+                "anonymous_kib": 99332
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 132528,
+                "private_dirty_kib": 91716,
+                "shared_kib": 179324,
+                "anonymous_kib": 116244
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35408,
+                "private_dirty_kib": 17800,
+                "shared_kib": 85868,
+                "anonymous_kib": 17536
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 8,
+                "pss_kib": 175861,
+                "private_dirty_kib": 77860,
+                "shared_kib": 802068,
+                "anonymous_kib": 191768
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 3,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=5",
+            "seconds_to_window": 0.816654,
+            "seconds_to_page_ready": 0.825588,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.663125,
+            "idle_cpu_processes_sampled": 16,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 527552,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 127387,
+                "private_dirty_kib": 53072,
+                "shared_kib": 136556,
+                "anonymous_kib": 50512
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 53305,
+                "private_dirty_kib": 5028,
+                "shared_kib": 257744,
+                "anonymous_kib": 99324
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 135810,
+                "private_dirty_kib": 95024,
+                "shared_kib": 179280,
+                "anonymous_kib": 119512
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35420,
+                "private_dirty_kib": 17828,
+                "shared_kib": 86080,
+                "anonymous_kib": 17556
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 8,
+                "pss_kib": 175630,
+                "private_dirty_kib": 77552,
+                "shared_kib": 801972,
+                "anonymous_kib": 191576
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 4,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=5",
+            "seconds_to_window": 0.742567,
+            "seconds_to_page_ready": 0.752475,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3897,
+            "idle_cpu_sample_seconds": 2.565822,
+            "idle_cpu_processes_sampled": 16,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 525577,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 127575,
+                "private_dirty_kib": 53180,
+                "shared_kib": 136044,
+                "anonymous_kib": 50296
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 53186,
+                "private_dirty_kib": 5020,
+                "shared_kib": 256400,
+                "anonymous_kib": 99332
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 132800,
+                "private_dirty_kib": 92048,
+                "shared_kib": 179300,
+                "anonymous_kib": 116636
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35479,
+                "private_dirty_kib": 17840,
+                "shared_kib": 85980,
+                "anonymous_kib": 17568
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 8,
+                "pss_kib": 176537,
+                "private_dirty_kib": 78616,
+                "shared_kib": 801360,
+                "anonymous_kib": 192588
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 5,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=5",
+            "seconds_to_window": 0.799549,
+            "seconds_to_page_ready": 0.810938,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.7753,
+            "idle_cpu_sample_seconds": 2.579637,
+            "idle_cpu_processes_sampled": 16,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 529809,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 127392,
+                "private_dirty_kib": 53060,
+                "shared_kib": 136356,
+                "anonymous_kib": 50416
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 53295,
+                "private_dirty_kib": 5032,
+                "shared_kib": 257524,
+                "anonymous_kib": 99312
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 137538,
+                "private_dirty_kib": 96712,
+                "shared_kib": 179168,
+                "anonymous_kib": 121220
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35458,
+                "private_dirty_kib": 17884,
+                "shared_kib": 85916,
+                "anonymous_kib": 17616
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 8,
+                "pss_kib": 176126,
+                "private_dirty_kib": 78012,
+                "shared_kib": 803212,
+                "anonymous_kib": 191932
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          }
+        ],
+        "10": [
+          {
+            "run": 1,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=10",
+            "seconds_to_window": 0.904293,
+            "seconds_to_page_ready": 0.913237,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3748,
+            "idle_cpu_sample_seconds": 2.668048,
+            "idle_cpu_processes_sampled": 21,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 582939,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 131694,
+                "private_dirty_kib": 58724,
+                "shared_kib": 138056,
+                "anonymous_kib": 55448
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 51395,
+                "private_dirty_kib": 5280,
+                "shared_kib": 260320,
+                "anonymous_kib": 100384
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 137256,
+                "private_dirty_kib": 96980,
+                "shared_kib": 180104,
+                "anonymous_kib": 119312
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35372,
+                "private_dirty_kib": 18548,
+                "shared_kib": 86396,
+                "anonymous_kib": 18252
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 13,
+                "pss_kib": 227222,
+                "private_dirty_kib": 121368,
+                "shared_kib": 1344124,
+                "anonymous_kib": 308516
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 2,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=10",
+            "seconds_to_window": 0.822276,
+            "seconds_to_page_ready": 0.835519,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3754,
+            "idle_cpu_sample_seconds": 2.663661,
+            "idle_cpu_processes_sampled": 21,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 583577,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 131273,
+                "private_dirty_kib": 58220,
+                "shared_kib": 137976,
+                "anonymous_kib": 55172
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 51350,
+                "private_dirty_kib": 5364,
+                "shared_kib": 259344,
+                "anonymous_kib": 100368
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 138819,
+                "private_dirty_kib": 98636,
+                "shared_kib": 180064,
+                "anonymous_kib": 120972
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35251,
+                "private_dirty_kib": 18440,
+                "shared_kib": 86400,
+                "anonymous_kib": 18136
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 13,
+                "pss_kib": 226884,
+                "private_dirty_kib": 121020,
+                "shared_kib": 1344556,
+                "anonymous_kib": 308080
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 3,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=10",
+            "seconds_to_window": 0.804853,
+            "seconds_to_page_ready": 0.813785,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3826,
+            "idle_cpu_sample_seconds": 2.613625,
+            "idle_cpu_processes_sampled": 21,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 583111,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 131775,
+                "private_dirty_kib": 58824,
+                "shared_kib": 137808,
+                "anonymous_kib": 55464
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 51340,
+                "private_dirty_kib": 5224,
+                "shared_kib": 260132,
+                "anonymous_kib": 100356
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 138150,
+                "private_dirty_kib": 97872,
+                "shared_kib": 180096,
+                "anonymous_kib": 122124
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35252,
+                "private_dirty_kib": 18424,
+                "shared_kib": 86440,
+                "anonymous_kib": 18132
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 13,
+                "pss_kib": 226594,
+                "private_dirty_kib": 120728,
+                "shared_kib": 1344908,
+                "anonymous_kib": 308128
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 4,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=10",
+            "seconds_to_window": 0.814559,
+            "seconds_to_page_ready": 0.829296,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3787,
+            "idle_cpu_sample_seconds": 2.640811,
+            "idle_cpu_processes_sampled": 21,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 508485,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 100103,
+                "private_dirty_kib": 58060,
+                "shared_kib": 182540,
+                "anonymous_kib": 55036
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 42381,
+                "private_dirty_kib": 5188,
+                "shared_kib": 260168,
+                "anonymous_kib": 100380
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 129414,
+                "private_dirty_kib": 96036,
+                "shared_kib": 186264,
+                "anonymous_kib": 120344
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 27537,
+                "private_dirty_kib": 18472,
+                "shared_kib": 89172,
+                "anonymous_kib": 18176
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 13,
+                "pss_kib": 209050,
+                "private_dirty_kib": 121000,
+                "shared_kib": 1346508,
+                "anonymous_kib": 308000
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 5,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=10",
+            "seconds_to_window": 0.799714,
+            "seconds_to_page_ready": 0.809723,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3845,
+            "idle_cpu_sample_seconds": 2.600571,
+            "idle_cpu_processes_sampled": 21,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 583568,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 131362,
+                "private_dirty_kib": 58196,
+                "shared_kib": 138024,
+                "anonymous_kib": 55144
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 51413,
+                "private_dirty_kib": 5400,
+                "shared_kib": 259884,
+                "anonymous_kib": 100380
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 138783,
+                "private_dirty_kib": 98368,
+                "shared_kib": 180148,
+                "anonymous_kib": 122744
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35301,
+                "private_dirty_kib": 18480,
+                "shared_kib": 86532,
+                "anonymous_kib": 18176
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 13,
+                "pss_kib": 226709,
+                "private_dirty_kib": 120840,
+                "shared_kib": 1344024,
+                "anonymous_kib": 307820
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          }
+        ]
+      },
+      "alloy": {
+        "1": [
+          {
+            "run": 1,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=1",
+            "seconds_to_window": 0.556094,
+            "seconds_to_page_ready": 0.566693,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.560422,
+            "idle_cpu_processes_sampled": 11,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 427792,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 120851,
+                "private_dirty_kib": 44800,
+                "shared_kib": 130996,
+                "anonymous_kib": 42580
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 59862,
+                "private_dirty_kib": 4764,
+                "shared_kib": 258276,
+                "anonymous_kib": 100136
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 119777,
+                "private_dirty_kib": 76404,
+                "shared_kib": 176992,
+                "anonymous_kib": 102528
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 38119,
+                "private_dirty_kib": 17588,
+                "shared_kib": 85952,
+                "anonymous_kib": 17356
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 3,
+                "pss_kib": 89183,
+                "private_dirty_kib": 21120,
+                "shared_kib": 251800,
+                "anonymous_kib": 64540
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 2,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=1",
+            "seconds_to_window": 0.558047,
+            "seconds_to_page_ready": 0.568457,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.553926,
+            "idle_cpu_processes_sampled": 11,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 428647,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 121191,
+                "private_dirty_kib": 45112,
+                "shared_kib": 131168,
+                "anonymous_kib": 42896
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 59957,
+                "private_dirty_kib": 4780,
+                "shared_kib": 259612,
+                "anonymous_kib": 100132
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 120197,
+                "private_dirty_kib": 76924,
+                "shared_kib": 176804,
+                "anonymous_kib": 103044
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 38162,
+                "private_dirty_kib": 17620,
+                "shared_kib": 85996,
+                "anonymous_kib": 17368
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 3,
+                "pss_kib": 89140,
+                "private_dirty_kib": 21120,
+                "shared_kib": 251684,
+                "anonymous_kib": 64520
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 3,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=1",
+            "seconds_to_window": 0.55531,
+            "seconds_to_page_ready": 0.566167,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3919,
+            "idle_cpu_sample_seconds": 2.551817,
+            "idle_cpu_processes_sampled": 11,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 431371,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 121447,
+                "private_dirty_kib": 45492,
+                "shared_kib": 131060,
+                "anonymous_kib": 43232
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 59994,
+                "private_dirty_kib": 4740,
+                "shared_kib": 259644,
+                "anonymous_kib": 100132
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 122667,
+                "private_dirty_kib": 79420,
+                "shared_kib": 177020,
+                "anonymous_kib": 105536
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 38172,
+                "private_dirty_kib": 17652,
+                "shared_kib": 85900,
+                "anonymous_kib": 17400
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 3,
+                "pss_kib": 89091,
+                "private_dirty_kib": 21132,
+                "shared_kib": 251744,
+                "anonymous_kib": 64544
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 4,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=1",
+            "seconds_to_window": 0.558235,
+            "seconds_to_page_ready": 0.569549,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3907,
+            "idle_cpu_sample_seconds": 2.559432,
+            "idle_cpu_processes_sampled": 11,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 430446,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 121390,
+                "private_dirty_kib": 45320,
+                "shared_kib": 131292,
+                "anonymous_kib": 43200
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 59902,
+                "private_dirty_kib": 4764,
+                "shared_kib": 258852,
+                "anonymous_kib": 100116
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 121838,
+                "private_dirty_kib": 78488,
+                "shared_kib": 176828,
+                "anonymous_kib": 104640
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 38131,
+                "private_dirty_kib": 17628,
+                "shared_kib": 85764,
+                "anonymous_kib": 17380
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 3,
+                "pss_kib": 89185,
+                "private_dirty_kib": 21160,
+                "shared_kib": 251364,
+                "anonymous_kib": 64532
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 5,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=1",
+            "seconds_to_window": 0.552958,
+            "seconds_to_page_ready": 0.563712,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3918,
+            "idle_cpu_sample_seconds": 2.552603,
+            "idle_cpu_processes_sampled": 11,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 428515,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 121088,
+                "private_dirty_kib": 45144,
+                "shared_kib": 130824,
+                "anonymous_kib": 42824
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 59983,
+                "private_dirty_kib": 4776,
+                "shared_kib": 259452,
+                "anonymous_kib": 100128
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 120150,
+                "private_dirty_kib": 76868,
+                "shared_kib": 176948,
+                "anonymous_kib": 103008
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 38210,
+                "private_dirty_kib": 17648,
+                "shared_kib": 85884,
+                "anonymous_kib": 17396
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 3,
+                "pss_kib": 89084,
+                "private_dirty_kib": 21128,
+                "shared_kib": 251288,
+                "anonymous_kib": 64540
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          }
+        ],
+        "5": [
+          {
+            "run": 1,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=5",
+            "seconds_to_window": 0.558803,
+            "seconds_to_page_ready": 0.568122,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3903,
+            "idle_cpu_sample_seconds": 2.56213,
+            "idle_cpu_processes_sampled": 15,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 472366,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 117968,
+                "private_dirty_kib": 47532,
+                "shared_kib": 132752,
+                "anonymous_kib": 44992
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 54348,
+                "private_dirty_kib": 4928,
+                "shared_kib": 258136,
+                "anonymous_kib": 100240
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 122212,
+                "private_dirty_kib": 80940,
+                "shared_kib": 177876,
+                "anonymous_kib": 106888
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 36581,
+                "private_dirty_kib": 18104,
+                "shared_kib": 86196,
+                "anonymous_kib": 17836
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 7,
+                "pss_kib": 141257,
+                "private_dirty_kib": 54676,
+                "shared_kib": 693816,
+                "anonymous_kib": 155424
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 2,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=5",
+            "seconds_to_window": 0.55595,
+            "seconds_to_page_ready": 0.566713,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3881,
+            "idle_cpu_sample_seconds": 2.576765,
+            "idle_cpu_processes_sampled": 15,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 481076,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 118022,
+                "private_dirty_kib": 47504,
+                "shared_kib": 132584,
+                "anonymous_kib": 44984
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 54587,
+                "private_dirty_kib": 5168,
+                "shared_kib": 258732,
+                "anonymous_kib": 100244
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 130027,
+                "private_dirty_kib": 88800,
+                "shared_kib": 177672,
+                "anonymous_kib": 109556
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 36285,
+                "private_dirty_kib": 17920,
+                "shared_kib": 86040,
+                "anonymous_kib": 17648
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 7,
+                "pss_kib": 142155,
+                "private_dirty_kib": 55512,
+                "shared_kib": 694480,
+                "anonymous_kib": 156072
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 3,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=5",
+            "seconds_to_window": 0.554178,
+            "seconds_to_page_ready": 0.563573,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.7709,
+            "idle_cpu_sample_seconds": 2.59426,
+            "idle_cpu_processes_sampled": 15,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 481268,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 118095,
+                "private_dirty_kib": 47592,
+                "shared_kib": 132848,
+                "anonymous_kib": 44972
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 54560,
+                "private_dirty_kib": 5148,
+                "shared_kib": 259364,
+                "anonymous_kib": 100228
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 130418,
+                "private_dirty_kib": 89220,
+                "shared_kib": 177468,
+                "anonymous_kib": 109760
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 36311,
+                "private_dirty_kib": 17932,
+                "shared_kib": 86068,
+                "anonymous_kib": 17660
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 7,
+                "pss_kib": 141884,
+                "private_dirty_kib": 55256,
+                "shared_kib": 694420,
+                "anonymous_kib": 156096
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 4,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=5",
+            "seconds_to_window": 0.556079,
+            "seconds_to_page_ready": 0.566568,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.556819,
+            "idle_cpu_processes_sampled": 15,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 472694,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 118424,
+                "private_dirty_kib": 47804,
+                "shared_kib": 132644,
+                "anonymous_kib": 45280
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 54530,
+                "private_dirty_kib": 4892,
+                "shared_kib": 260208,
+                "anonymous_kib": 100232
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 122375,
+                "private_dirty_kib": 81108,
+                "shared_kib": 177724,
+                "anonymous_kib": 107028
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 36259,
+                "private_dirty_kib": 17904,
+                "shared_kib": 85876,
+                "anonymous_kib": 17636
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 7,
+                "pss_kib": 141106,
+                "private_dirty_kib": 54624,
+                "shared_kib": 693344,
+                "anonymous_kib": 155388
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 5,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=5",
+            "seconds_to_window": 0.556698,
+            "seconds_to_page_ready": 0.566601,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3889,
+            "idle_cpu_sample_seconds": 2.57113,
+            "idle_cpu_processes_sampled": 15,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 473903,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 117988,
+                "private_dirty_kib": 47468,
+                "shared_kib": 132604,
+                "anonymous_kib": 45012
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 54485,
+                "private_dirty_kib": 4860,
+                "shared_kib": 259952,
+                "anonymous_kib": 100228
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 123948,
+                "private_dirty_kib": 82616,
+                "shared_kib": 177648,
+                "anonymous_kib": 108572
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 36386,
+                "private_dirty_kib": 17968,
+                "shared_kib": 85896,
+                "anonymous_kib": 17696
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 7,
+                "pss_kib": 141096,
+                "private_dirty_kib": 54636,
+                "shared_kib": 693000,
+                "anonymous_kib": 155432
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          }
+        ],
+        "10": [
+          {
+            "run": 1,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=10",
+            "seconds_to_window": 0.617109,
+            "seconds_to_page_ready": 0.627305,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3882,
+            "idle_cpu_sample_seconds": 2.576303,
+            "idle_cpu_processes_sampled": 20,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 523888,
+            "by_role_hint": {
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 51661,
+                "private_dirty_kib": 5168,
+                "shared_kib": 257852,
+                "anonymous_kib": 100368
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 124219,
+                "private_dirty_kib": 83776,
+                "shared_kib": 178448,
+                "anonymous_kib": 108812
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35773,
+                "private_dirty_kib": 18360,
+                "shared_kib": 86148,
+                "anonymous_kib": 18068
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 12,
+                "pss_kib": 191153,
+                "private_dirty_kib": 96012,
+                "shared_kib": 1230528,
+                "anonymous_kib": 268476
+              },
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 121082,
+                "private_dirty_kib": 52300,
+                "shared_kib": 133720,
+                "anonymous_kib": 49488
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 2,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=10",
+            "seconds_to_window": 0.555432,
+            "seconds_to_page_ready": 0.564558,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3856,
+            "idle_cpu_sample_seconds": 2.593133,
+            "idle_cpu_processes_sampled": 20,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 535674,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 120891,
+                "private_dirty_kib": 52360,
+                "shared_kib": 133324,
+                "anonymous_kib": 49308
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 51708,
+                "private_dirty_kib": 5624,
+                "shared_kib": 258308,
+                "anonymous_kib": 99588
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 134446,
+                "private_dirty_kib": 94168,
+                "shared_kib": 177896,
+                "anonymous_kib": 113896
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35307,
+                "private_dirty_kib": 18140,
+                "shared_kib": 85524,
+                "anonymous_kib": 17864
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 12,
+                "pss_kib": 193322,
+                "private_dirty_kib": 98244,
+                "shared_kib": 1230320,
+                "anonymous_kib": 268820
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 3,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=10",
+            "seconds_to_window": 0.560314,
+            "seconds_to_page_ready": 0.568701,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3849,
+            "idle_cpu_sample_seconds": 2.597946,
+            "idle_cpu_processes_sampled": 20,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 536943,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 120823,
+                "private_dirty_kib": 52224,
+                "shared_kib": 133328,
+                "anonymous_kib": 49168
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 51502,
+                "private_dirty_kib": 5420,
+                "shared_kib": 258128,
+                "anonymous_kib": 99468
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 135809,
+                "private_dirty_kib": 95440,
+                "shared_kib": 178000,
+                "anonymous_kib": 115504
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35419,
+                "private_dirty_kib": 18212,
+                "shared_kib": 85632,
+                "anonymous_kib": 17920
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 12,
+                "pss_kib": 193390,
+                "private_dirty_kib": 98300,
+                "shared_kib": 1227192,
+                "anonymous_kib": 268916
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 4,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=10",
+            "seconds_to_window": 0.559901,
+            "seconds_to_page_ready": 0.569247,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.7739,
+            "idle_cpu_sample_seconds": 2.584159,
+            "idle_cpu_processes_sampled": 20,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 533053,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 121107,
+                "private_dirty_kib": 52552,
+                "shared_kib": 133060,
+                "anonymous_kib": 49436
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 51428,
+                "private_dirty_kib": 5428,
+                "shared_kib": 258028,
+                "anonymous_kib": 99460
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 131983,
+                "private_dirty_kib": 91668,
+                "shared_kib": 177888,
+                "anonymous_kib": 111480
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35358,
+                "private_dirty_kib": 18144,
+                "shared_kib": 85528,
+                "anonymous_kib": 17852
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 12,
+                "pss_kib": 193177,
+                "private_dirty_kib": 98208,
+                "shared_kib": 1228844,
+                "anonymous_kib": 268548
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 5,
+            "command": [
+              "scripts/run-elandra.sh",
+              "http://127.0.0.1:40061/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40061/page-count-root.html?pages=10",
+            "seconds_to_window": 0.612649,
+            "seconds_to_page_ready": 0.621848,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 1.1526,
+            "idle_cpu_sample_seconds": 2.602883,
+            "idle_cpu_processes_sampled": 20,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 525417,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 121057,
+                "private_dirty_kib": 52448,
+                "shared_kib": 132852,
+                "anonymous_kib": 49312
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 51219,
+                "private_dirty_kib": 5128,
+                "shared_kib": 257812,
+                "anonymous_kib": 99456
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 126982,
+                "private_dirty_kib": 86540,
+                "shared_kib": 178204,
+                "anonymous_kib": 111468
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35381,
+                "private_dirty_kib": 18152,
+                "shared_kib": 85384,
+                "anonymous_kib": 17856
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 12,
+                "pss_kib": 190778,
+                "private_dirty_kib": 96264,
+                "shared_kib": 1225424,
+                "anonymous_kib": 266292
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          }
+        ]
+      }
+    },
+    "summary": {
+      "elandra": {
+        "1": {
+          "runs": 5,
+          "window_mapping_median_seconds": 0.740713,
+          "window_mapping_p90_seconds": 0.815144,
+          "page_ready_median_seconds": 0.75037,
+          "page_ready_p90_seconds": 0.825838,
+          "family_idle_cpu_one_core_median_percent": 0.0,
+          "navigation_to_first_paint_median_ms": null,
+          "navigation_to_first_paint_sample_count": 0,
+          "process_tree_pss_median_kib": 485803,
+          "process_tree_pss_p90_kib": 490110,
+          "by_role_hint_median": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 129246,
+              "private_dirty_kib": 50464,
+              "shared_kib": 134608,
+              "anonymous_kib": 48060
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 57541,
+              "private_dirty_kib": 4936,
+              "shared_kib": 257668,
+              "anonymous_kib": 99228
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 135355,
+              "private_dirty_kib": 92952,
+              "shared_kib": 178516,
+              "anonymous_kib": 117776
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 36716,
+              "private_dirty_kib": 17488,
+              "shared_kib": 85968,
+              "anonymous_kib": 17244
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 4,
+              "pss_kib": 128507,
+              "private_dirty_kib": 44972,
+              "shared_kib": 371172,
+              "anonymous_kib": 102212
+            }
+          }
+        },
+        "5": {
+          "runs": 5,
+          "window_mapping_median_seconds": 0.799549,
+          "window_mapping_p90_seconds": 0.816654,
+          "page_ready_median_seconds": 0.810938,
+          "page_ready_p90_seconds": 0.825588,
+          "family_idle_cpu_one_core_median_percent": 0.0,
+          "navigation_to_first_paint_median_ms": null,
+          "navigation_to_first_paint_sample_count": 0,
+          "process_tree_pss_median_kib": 527552,
+          "process_tree_pss_p90_kib": 529809,
+          "by_role_hint_median": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 127532,
+              "private_dirty_kib": 53180,
+              "shared_kib": 136444,
+              "anonymous_kib": 50476
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 53280,
+              "private_dirty_kib": 5032,
+              "shared_kib": 257524,
+              "anonymous_kib": 99332
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 135810,
+              "private_dirty_kib": 95024,
+              "shared_kib": 179280,
+              "anonymous_kib": 119512
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 35458,
+              "private_dirty_kib": 17840,
+              "shared_kib": 85980,
+              "anonymous_kib": 17568
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 8,
+              "pss_kib": 176018,
+              "private_dirty_kib": 77872,
+              "shared_kib": 802068,
+              "anonymous_kib": 191768
+            }
+          }
+        },
+        "10": {
+          "runs": 5,
+          "window_mapping_median_seconds": 0.814559,
+          "window_mapping_p90_seconds": 0.904293,
+          "page_ready_median_seconds": 0.829296,
+          "page_ready_p90_seconds": 0.913237,
+          "family_idle_cpu_one_core_median_percent": 0.3787,
+          "navigation_to_first_paint_median_ms": null,
+          "navigation_to_first_paint_sample_count": 0,
+          "process_tree_pss_median_kib": 583111,
+          "process_tree_pss_p90_kib": 583577,
+          "by_role_hint_median": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 131362,
+              "private_dirty_kib": 58220,
+              "shared_kib": 138024,
+              "anonymous_kib": 55172
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 51350,
+              "private_dirty_kib": 5280,
+              "shared_kib": 260132,
+              "anonymous_kib": 100380
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 138150,
+              "private_dirty_kib": 97872,
+              "shared_kib": 180104,
+              "anonymous_kib": 120972
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 35252,
+              "private_dirty_kib": 18472,
+              "shared_kib": 86440,
+              "anonymous_kib": 18176
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 13,
+              "pss_kib": 226709,
+              "private_dirty_kib": 121000,
+              "shared_kib": 1344556,
+              "anonymous_kib": 308080
+            }
+          }
+        }
+      },
+      "alloy": {
+        "1": {
+          "runs": 5,
+          "window_mapping_median_seconds": 0.556094,
+          "window_mapping_p90_seconds": 0.558235,
+          "page_ready_median_seconds": 0.566693,
+          "page_ready_p90_seconds": 0.569549,
+          "family_idle_cpu_one_core_median_percent": 0.3907,
+          "navigation_to_first_paint_median_ms": null,
+          "navigation_to_first_paint_sample_count": 0,
+          "process_tree_pss_median_kib": 428647,
+          "process_tree_pss_p90_kib": 431371,
+          "by_role_hint_median": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 121191,
+              "private_dirty_kib": 45144,
+              "shared_kib": 131060,
+              "anonymous_kib": 42896
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 59957,
+              "private_dirty_kib": 4764,
+              "shared_kib": 259452,
+              "anonymous_kib": 100132
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 120197,
+              "private_dirty_kib": 76924,
+              "shared_kib": 176948,
+              "anonymous_kib": 103044
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 38162,
+              "private_dirty_kib": 17628,
+              "shared_kib": 85900,
+              "anonymous_kib": 17380
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 3,
+              "pss_kib": 89140,
+              "private_dirty_kib": 21128,
+              "shared_kib": 251684,
+              "anonymous_kib": 64540
+            }
+          }
+        },
+        "5": {
+          "runs": 5,
+          "window_mapping_median_seconds": 0.556079,
+          "window_mapping_p90_seconds": 0.558803,
+          "page_ready_median_seconds": 0.566601,
+          "page_ready_p90_seconds": 0.568122,
+          "family_idle_cpu_one_core_median_percent": 0.3889,
+          "navigation_to_first_paint_median_ms": null,
+          "navigation_to_first_paint_sample_count": 0,
+          "process_tree_pss_median_kib": 473903,
+          "process_tree_pss_p90_kib": 481268,
+          "by_role_hint_median": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 118022,
+              "private_dirty_kib": 47532,
+              "shared_kib": 132644,
+              "anonymous_kib": 44992
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 54530,
+              "private_dirty_kib": 4928,
+              "shared_kib": 259364,
+              "anonymous_kib": 100232
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 123948,
+              "private_dirty_kib": 82616,
+              "shared_kib": 177672,
+              "anonymous_kib": 108572
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 36311,
+              "private_dirty_kib": 17932,
+              "shared_kib": 86040,
+              "anonymous_kib": 17660
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 7,
+              "pss_kib": 141257,
+              "private_dirty_kib": 54676,
+              "shared_kib": 693816,
+              "anonymous_kib": 155432
+            }
+          }
+        },
+        "10": {
+          "runs": 5,
+          "window_mapping_median_seconds": 0.560314,
+          "window_mapping_p90_seconds": 0.617109,
+          "page_ready_median_seconds": 0.569247,
+          "page_ready_p90_seconds": 0.627305,
+          "family_idle_cpu_one_core_median_percent": 0.3882,
+          "navigation_to_first_paint_median_ms": null,
+          "navigation_to_first_paint_sample_count": 0,
+          "process_tree_pss_median_kib": 533053,
+          "process_tree_pss_p90_kib": 536943,
+          "by_role_hint_median": {
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 51502,
+              "private_dirty_kib": 5420,
+              "shared_kib": 258028,
+              "anonymous_kib": 99468
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 131983,
+              "private_dirty_kib": 91668,
+              "shared_kib": 178000,
+              "anonymous_kib": 111480
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 35381,
+              "private_dirty_kib": 18152,
+              "shared_kib": 85528,
+              "anonymous_kib": 17864
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 12,
+              "pss_kib": 193177,
+              "private_dirty_kib": 98208,
+              "shared_kib": 1228844,
+              "anonymous_kib": 268548
+            },
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 121057,
+              "private_dirty_kib": 52360,
+              "shared_kib": 133324,
+              "anonymous_kib": 49312
+            }
+          }
+        }
+      }
+    },
+    "limitations": [
+      "window mapping is the first visible top-level window, not first paint",
+      "page readiness is the root document title after all cross-origin iframes load",
+      "renderer process role hints remain ambiguous for forked zygote children",
+      "Chrome production UI, Chrome-style CEF, and Alloy-style CEF serve different browser UI features",
+      "CPU counts user and system time for processes present at both idle sample boundaries",
+      "Paint Timing is relative to document navigation; a hidden window may have no paint sample",
+      "GPU VRAM, JS speed, scrolling latency, and memory reclamation are not measured"
+    ]
+  },
+  "original_vs_split_debug": {
+    "host_kernel": "7.3.6-arch1-2",
+    "protocol": "Wayland",
+    "compositor": "niri",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "gpu_driver": "620.85.02",
+    "cef_version": "158.0.7",
+    "chromium_version": "158.0.8127.108",
+    "chrome_version": null,
+    "comparison": "split-debug",
+    "window_workspace": "testing",
+    "runs_per_browser_per_workload": 5,
+    "profile_policy": "fresh temporary profile for every run; profile removed after clean shutdown",
+    "workload": "one top-level local page plus zero/four/nine cross-origin loopback iframe documents, each with 400 DOM cells",
+    "settle_seconds_after_page_ready": 1.5,
+    "records": {
+      "elandra": {
+        "1": [
+          {
+            "run": 1,
+            "command": [
+              "dist/elandra/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=1",
+            "seconds_to_window": 0.858763,
+            "seconds_to_page_ready": 0.869004,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.7806,
+            "idle_cpu_sample_seconds": 2.562279,
+            "idle_cpu_processes_sampled": 12,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 491150,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 128736,
+                "private_dirty_kib": 50352,
+                "shared_kib": 133524,
+                "anonymous_kib": 47944
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 57403,
+                "private_dirty_kib": 4908,
+                "shared_kib": 256692,
+                "anonymous_kib": 99208
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 140798,
+                "private_dirty_kib": 98068,
+                "shared_kib": 178356,
+                "anonymous_kib": 120860
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 36777,
+                "private_dirty_kib": 17556,
+                "shared_kib": 85552,
+                "anonymous_kib": 17300
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 4,
+                "pss_kib": 127436,
+                "private_dirty_kib": 44064,
+                "shared_kib": 367972,
+                "anonymous_kib": 101268
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 2,
+            "command": [
+              "dist/elandra/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=1",
+            "seconds_to_window": 0.735684,
+            "seconds_to_page_ready": 0.746657,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.565792,
+            "idle_cpu_processes_sampled": 12,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 486598,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 128320,
+                "private_dirty_kib": 49700,
+                "shared_kib": 134456,
+                "anonymous_kib": 47384
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 57552,
+                "private_dirty_kib": 4984,
+                "shared_kib": 256980,
+                "anonymous_kib": 99220
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 137269,
+                "private_dirty_kib": 94644,
+                "shared_kib": 178524,
+                "anonymous_kib": 117384
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 36661,
+                "private_dirty_kib": 17428,
+                "shared_kib": 85812,
+                "anonymous_kib": 17172
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 4,
+                "pss_kib": 126796,
+                "private_dirty_kib": 43360,
+                "shared_kib": 370956,
+                "anonymous_kib": 100560
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 3,
+            "command": [
+              "dist/elandra/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=1",
+            "seconds_to_window": 0.733917,
+            "seconds_to_page_ready": 0.743707,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.55637,
+            "idle_cpu_processes_sampled": 12,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 491636,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 129181,
+                "private_dirty_kib": 50660,
+                "shared_kib": 134200,
+                "anonymous_kib": 48196
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 57518,
+                "private_dirty_kib": 4932,
+                "shared_kib": 257036,
+                "anonymous_kib": 99220
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 139748,
+                "private_dirty_kib": 97084,
+                "shared_kib": 178456,
+                "anonymous_kib": 119816
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 36706,
+                "private_dirty_kib": 17540,
+                "shared_kib": 85592,
+                "anonymous_kib": 17284
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 4,
+                "pss_kib": 128483,
+                "private_dirty_kib": 45112,
+                "shared_kib": 370668,
+                "anonymous_kib": 102332
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 4,
+            "command": [
+              "dist/elandra/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=1",
+            "seconds_to_window": 0.738679,
+            "seconds_to_page_ready": 0.74707,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.558784,
+            "idle_cpu_processes_sampled": 12,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 487326,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 129164,
+                "private_dirty_kib": 50412,
+                "shared_kib": 133796,
+                "anonymous_kib": 48128
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 57553,
+                "private_dirty_kib": 4916,
+                "shared_kib": 257680,
+                "anonymous_kib": 99200
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 137384,
+                "private_dirty_kib": 94756,
+                "shared_kib": 178504,
+                "anonymous_kib": 119568
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 36377,
+                "private_dirty_kib": 17380,
+                "shared_kib": 85308,
+                "anonymous_kib": 17128
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 4,
+                "pss_kib": 126848,
+                "private_dirty_kib": 43452,
+                "shared_kib": 370224,
+                "anonymous_kib": 100632
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 5,
+            "command": [
+              "dist/elandra/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=1",
+            "seconds_to_window": 0.732879,
+            "seconds_to_page_ready": 0.742028,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3884,
+            "idle_cpu_sample_seconds": 2.574926,
+            "idle_cpu_processes_sampled": 12,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 489281,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 128411,
+                "private_dirty_kib": 49788,
+                "shared_kib": 134552,
+                "anonymous_kib": 47348
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 57425,
+                "private_dirty_kib": 4952,
+                "shared_kib": 255940,
+                "anonymous_kib": 99216
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 138323,
+                "private_dirty_kib": 95588,
+                "shared_kib": 178528,
+                "anonymous_kib": 120352
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 36700,
+                "private_dirty_kib": 17456,
+                "shared_kib": 85828,
+                "anonymous_kib": 17200
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 4,
+                "pss_kib": 128422,
+                "private_dirty_kib": 45016,
+                "shared_kib": 370760,
+                "anonymous_kib": 102220
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          }
+        ],
+        "5": [
+          {
+            "run": 1,
+            "command": [
+              "dist/elandra/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=5",
+            "seconds_to_window": 0.794688,
+            "seconds_to_page_ready": 0.804374,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3873,
+            "idle_cpu_sample_seconds": 2.58179,
+            "idle_cpu_processes_sampled": 16,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 534047,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 127452,
+                "private_dirty_kib": 53260,
+                "shared_kib": 136420,
+                "anonymous_kib": 50688
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 53311,
+                "private_dirty_kib": 5052,
+                "shared_kib": 257812,
+                "anonymous_kib": 99320
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 140630,
+                "private_dirty_kib": 99576,
+                "shared_kib": 179440,
+                "anonymous_kib": 121904
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35362,
+                "private_dirty_kib": 17780,
+                "shared_kib": 85924,
+                "anonymous_kib": 17520
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 8,
+                "pss_kib": 177292,
+                "private_dirty_kib": 79448,
+                "shared_kib": 800848,
+                "anonymous_kib": 193620
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 2,
+            "command": [
+              "dist/elandra/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=5",
+            "seconds_to_window": 0.80242,
+            "seconds_to_page_ready": 0.811669,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3897,
+            "idle_cpu_sample_seconds": 2.566179,
+            "idle_cpu_processes_sampled": 16,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 533137,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 127139,
+                "private_dirty_kib": 53096,
+                "shared_kib": 136148,
+                "anonymous_kib": 50352
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 53260,
+                "private_dirty_kib": 5068,
+                "shared_kib": 257164,
+                "anonymous_kib": 99324
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 139436,
+                "private_dirty_kib": 98264,
+                "shared_kib": 179492,
+                "anonymous_kib": 120700
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35313,
+                "private_dirty_kib": 17752,
+                "shared_kib": 86008,
+                "anonymous_kib": 17476
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 8,
+                "pss_kib": 177989,
+                "private_dirty_kib": 80012,
+                "shared_kib": 802148,
+                "anonymous_kib": 193920
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 3,
+            "command": [
+              "dist/elandra/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=5",
+            "seconds_to_window": 0.800249,
+            "seconds_to_page_ready": 0.809712,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.581564,
+            "idle_cpu_processes_sampled": 16,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 532023,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 126650,
+                "private_dirty_kib": 52636,
+                "shared_kib": 136192,
+                "anonymous_kib": 50060
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 53277,
+                "private_dirty_kib": 5032,
+                "shared_kib": 257716,
+                "anonymous_kib": 99316
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 140923,
+                "private_dirty_kib": 99836,
+                "shared_kib": 179464,
+                "anonymous_kib": 122324
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35302,
+                "private_dirty_kib": 17768,
+                "shared_kib": 85680,
+                "anonymous_kib": 17492
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 8,
+                "pss_kib": 175871,
+                "private_dirty_kib": 77760,
+                "shared_kib": 802332,
+                "anonymous_kib": 191844
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 4,
+            "command": [
+              "dist/elandra/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=5",
+            "seconds_to_window": 0.741166,
+            "seconds_to_page_ready": 0.752585,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.585259,
+            "idle_cpu_processes_sampled": 16,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 533008,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 127535,
+                "private_dirty_kib": 53476,
+                "shared_kib": 136028,
+                "anonymous_kib": 50564
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 53234,
+                "private_dirty_kib": 5040,
+                "shared_kib": 257672,
+                "anonymous_kib": 99316
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 139375,
+                "private_dirty_kib": 98236,
+                "shared_kib": 179360,
+                "anonymous_kib": 120860
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35427,
+                "private_dirty_kib": 17880,
+                "shared_kib": 85820,
+                "anonymous_kib": 17604
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 8,
+                "pss_kib": 177437,
+                "private_dirty_kib": 79624,
+                "shared_kib": 801752,
+                "anonymous_kib": 193456
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 5,
+            "command": [
+              "dist/elandra/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=5",
+            "seconds_to_window": 0.741953,
+            "seconds_to_page_ready": 0.751649,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.607315,
+            "idle_cpu_processes_sampled": 16,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 530210,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 127179,
+                "private_dirty_kib": 52960,
+                "shared_kib": 136276,
+                "anonymous_kib": 50272
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 53186,
+                "private_dirty_kib": 5048,
+                "shared_kib": 255840,
+                "anonymous_kib": 99316
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 139811,
+                "private_dirty_kib": 98736,
+                "shared_kib": 179352,
+                "anonymous_kib": 121216
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35384,
+                "private_dirty_kib": 17788,
+                "shared_kib": 85988,
+                "anonymous_kib": 17512
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 8,
+                "pss_kib": 174650,
+                "private_dirty_kib": 76700,
+                "shared_kib": 799896,
+                "anonymous_kib": 190692
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          }
+        ],
+        "10": [
+          {
+            "run": 1,
+            "command": [
+              "dist/elandra/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=10",
+            "seconds_to_window": 0.796408,
+            "seconds_to_page_ready": 0.8074,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3843,
+            "idle_cpu_sample_seconds": 2.602126,
+            "idle_cpu_processes_sampled": 21,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 587537,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 130324,
+                "private_dirty_kib": 57672,
+                "shared_kib": 137068,
+                "anonymous_kib": 54736
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 50970,
+                "private_dirty_kib": 5288,
+                "shared_kib": 257880,
+                "anonymous_kib": 99444
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 142988,
+                "private_dirty_kib": 102712,
+                "shared_kib": 179868,
+                "anonymous_kib": 124756
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 34936,
+                "private_dirty_kib": 18240,
+                "shared_kib": 85900,
+                "anonymous_kib": 17944
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 13,
+                "pss_kib": 228319,
+                "private_dirty_kib": 122840,
+                "shared_kib": 1338832,
+                "anonymous_kib": 307580
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 2,
+            "command": [
+              "dist/elandra/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=10",
+            "seconds_to_window": 0.802233,
+            "seconds_to_page_ready": 0.81289,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3865,
+            "idle_cpu_sample_seconds": 2.587617,
+            "idle_cpu_processes_sampled": 21,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 587429,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 130673,
+                "private_dirty_kib": 57900,
+                "shared_kib": 137260,
+                "anonymous_kib": 54784
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 50953,
+                "private_dirty_kib": 5288,
+                "shared_kib": 258144,
+                "anonymous_kib": 99472
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 142038,
+                "private_dirty_kib": 101764,
+                "shared_kib": 179848,
+                "anonymous_kib": 123600
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 34850,
+                "private_dirty_kib": 18196,
+                "shared_kib": 85816,
+                "anonymous_kib": 17904
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 13,
+                "pss_kib": 228915,
+                "private_dirty_kib": 123404,
+                "shared_kib": 1338252,
+                "anonymous_kib": 308412
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 3,
+            "command": [
+              "dist/elandra/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=10",
+            "seconds_to_window": 0.805561,
+            "seconds_to_page_ready": 0.815846,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3839,
+            "idle_cpu_sample_seconds": 2.604558,
+            "idle_cpu_processes_sampled": 21,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 583593,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 130864,
+                "private_dirty_kib": 58228,
+                "shared_kib": 137320,
+                "anonymous_kib": 54968
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 50886,
+                "private_dirty_kib": 5176,
+                "shared_kib": 257940,
+                "anonymous_kib": 99428
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 140348,
+                "private_dirty_kib": 100076,
+                "shared_kib": 179828,
+                "anonymous_kib": 122236
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 34875,
+                "private_dirty_kib": 18196,
+                "shared_kib": 85856,
+                "anonymous_kib": 17920
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 13,
+                "pss_kib": 226620,
+                "private_dirty_kib": 121128,
+                "shared_kib": 1338852,
+                "anonymous_kib": 305820
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 4,
+            "command": [
+              "dist/elandra/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=10",
+            "seconds_to_window": 0.795626,
+            "seconds_to_page_ready": 0.805037,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 1.1486,
+            "idle_cpu_sample_seconds": 2.611964,
+            "idle_cpu_processes_sampled": 21,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 585206,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 130739,
+                "private_dirty_kib": 57860,
+                "shared_kib": 137284,
+                "anonymous_kib": 54832
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 50872,
+                "private_dirty_kib": 5220,
+                "shared_kib": 256860,
+                "anonymous_kib": 99468
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 142681,
+                "private_dirty_kib": 102244,
+                "shared_kib": 180104,
+                "anonymous_kib": 124412
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35023,
+                "private_dirty_kib": 18336,
+                "shared_kib": 85736,
+                "anonymous_kib": 18036
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 13,
+                "pss_kib": 225891,
+                "private_dirty_kib": 120408,
+                "shared_kib": 1336252,
+                "anonymous_kib": 305512
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 5,
+            "command": [
+              "dist/elandra/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=10",
+            "seconds_to_window": 0.797084,
+            "seconds_to_page_ready": 0.80689,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3864,
+            "idle_cpu_sample_seconds": 2.587862,
+            "idle_cpu_processes_sampled": 21,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 583121,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 131040,
+                "private_dirty_kib": 58508,
+                "shared_kib": 136944,
+                "anonymous_kib": 55048
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 50836,
+                "private_dirty_kib": 5260,
+                "shared_kib": 257652,
+                "anonymous_kib": 99468
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 139996,
+                "private_dirty_kib": 99656,
+                "shared_kib": 179780,
+                "anonymous_kib": 121636
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 34904,
+                "private_dirty_kib": 18216,
+                "shared_kib": 85920,
+                "anonymous_kib": 17932
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 13,
+                "pss_kib": 226345,
+                "private_dirty_kib": 121192,
+                "shared_kib": 1337196,
+                "anonymous_kib": 305956
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          }
+        ]
+      },
+      "split-debug": {
+        "1": [
+          {
+            "run": 1,
+            "command": [
+              "dist/elandra-split-debug/runtime/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=1",
+            "seconds_to_window": 0.733469,
+            "seconds_to_page_ready": 0.743191,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3875,
+            "idle_cpu_sample_seconds": 2.580545,
+            "idle_cpu_processes_sampled": 12,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 489991,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 128578,
+                "private_dirty_kib": 50420,
+                "shared_kib": 135656,
+                "anonymous_kib": 48016
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 57520,
+                "private_dirty_kib": 4924,
+                "shared_kib": 255092,
+                "anonymous_kib": 99248
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 137508,
+                "private_dirty_kib": 94756,
+                "shared_kib": 179328,
+                "anonymous_kib": 119608
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 37017,
+                "private_dirty_kib": 17464,
+                "shared_kib": 86420,
+                "anonymous_kib": 17212
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 4,
+                "pss_kib": 129368,
+                "private_dirty_kib": 45256,
+                "shared_kib": 373724,
+                "anonymous_kib": 102456
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 2,
+            "command": [
+              "dist/elandra-split-debug/runtime/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=1",
+            "seconds_to_window": 0.737892,
+            "seconds_to_page_ready": 0.74892,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.547802,
+            "idle_cpu_processes_sampled": 12,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 491620,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 128350,
+                "private_dirty_kib": 50076,
+                "shared_kib": 136112,
+                "anonymous_kib": 47632
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 57296,
+                "private_dirty_kib": 4920,
+                "shared_kib": 251396,
+                "anonymous_kib": 99216
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 141487,
+                "private_dirty_kib": 98592,
+                "shared_kib": 179244,
+                "anonymous_kib": 121376
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 37045,
+                "private_dirty_kib": 17512,
+                "shared_kib": 86652,
+                "anonymous_kib": 17260
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 4,
+                "pss_kib": 127442,
+                "private_dirty_kib": 43284,
+                "shared_kib": 373812,
+                "anonymous_kib": 100468
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 3,
+            "command": [
+              "dist/elandra-split-debug/runtime/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=1",
+            "seconds_to_window": 0.736819,
+            "seconds_to_page_ready": 0.746509,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.575208,
+            "idle_cpu_processes_sampled": 12,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 489567,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 128620,
+                "private_dirty_kib": 50504,
+                "shared_kib": 136084,
+                "anonymous_kib": 48076
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 57290,
+                "private_dirty_kib": 4928,
+                "shared_kib": 252880,
+                "anonymous_kib": 99220
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 137339,
+                "private_dirty_kib": 94508,
+                "shared_kib": 179256,
+                "anonymous_kib": 119312
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 37034,
+                "private_dirty_kib": 17476,
+                "shared_kib": 86652,
+                "anonymous_kib": 17232
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 4,
+                "pss_kib": 129284,
+                "private_dirty_kib": 45152,
+                "shared_kib": 373772,
+                "anonymous_kib": 102312
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 4,
+            "command": [
+              "dist/elandra-split-debug/runtime/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=1",
+            "seconds_to_window": 0.736318,
+            "seconds_to_page_ready": 0.746498,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.567305,
+            "idle_cpu_processes_sampled": 12,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 492308,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 129119,
+                "private_dirty_kib": 50956,
+                "shared_kib": 135992,
+                "anonymous_kib": 48480
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 57510,
+                "private_dirty_kib": 4944,
+                "shared_kib": 254820,
+                "anonymous_kib": 99232
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 139174,
+                "private_dirty_kib": 96388,
+                "shared_kib": 179244,
+                "anonymous_kib": 119140
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 37063,
+                "private_dirty_kib": 17544,
+                "shared_kib": 86752,
+                "anonymous_kib": 17288
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 4,
+                "pss_kib": 129442,
+                "private_dirty_kib": 45360,
+                "shared_kib": 373640,
+                "anonymous_kib": 102520
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 5,
+            "command": [
+              "dist/elandra-split-debug/runtime/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=1"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=1",
+            "seconds_to_window": 0.733682,
+            "seconds_to_page_ready": 0.742949,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.7804,
+            "idle_cpu_sample_seconds": 2.562675,
+            "idle_cpu_processes_sampled": 12,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 491554,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 128044,
+                "private_dirty_kib": 49936,
+                "shared_kib": 135984,
+                "anonymous_kib": 47520
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 57491,
+                "private_dirty_kib": 4916,
+                "shared_kib": 254700,
+                "anonymous_kib": 99212
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 139614,
+                "private_dirty_kib": 96796,
+                "shared_kib": 179224,
+                "anonymous_kib": 119592
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 37041,
+                "private_dirty_kib": 17516,
+                "shared_kib": 86392,
+                "anonymous_kib": 17260
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 4,
+                "pss_kib": 129364,
+                "private_dirty_kib": 45264,
+                "shared_kib": 373900,
+                "anonymous_kib": 102436
+              }
+            },
+            "window_title": "phase02-pages-1-loaded=1/1 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          }
+        ],
+        "5": [
+          {
+            "run": 1,
+            "command": [
+              "dist/elandra-split-debug/runtime/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=5",
+            "seconds_to_window": 0.741572,
+            "seconds_to_page_ready": 0.752314,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.783,
+            "idle_cpu_sample_seconds": 2.554404,
+            "idle_cpu_processes_sampled": 16,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 534598,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 126919,
+                "private_dirty_kib": 53320,
+                "shared_kib": 137884,
+                "anonymous_kib": 50700
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 53172,
+                "private_dirty_kib": 5056,
+                "shared_kib": 252788,
+                "anonymous_kib": 99316
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 141926,
+                "private_dirty_kib": 100636,
+                "shared_kib": 180276,
+                "anonymous_kib": 123248
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35734,
+                "private_dirty_kib": 17868,
+                "shared_kib": 86732,
+                "anonymous_kib": 17592
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 8,
+                "pss_kib": 176847,
+                "private_dirty_kib": 77800,
+                "shared_kib": 809376,
+                "anonymous_kib": 191748
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 2,
+            "command": [
+              "dist/elandra-split-debug/runtime/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=5",
+            "seconds_to_window": 0.741107,
+            "seconds_to_page_ready": 0.751702,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.562724,
+            "idle_cpu_processes_sampled": 16,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 535900,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 127184,
+                "private_dirty_kib": 53736,
+                "shared_kib": 137528,
+                "anonymous_kib": 50904
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 53295,
+                "private_dirty_kib": 5072,
+                "shared_kib": 254940,
+                "anonymous_kib": 99332
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 141230,
+                "private_dirty_kib": 100044,
+                "shared_kib": 179984,
+                "anonymous_kib": 122476
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35626,
+                "private_dirty_kib": 17828,
+                "shared_kib": 86652,
+                "anonymous_kib": 17556
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 8,
+                "pss_kib": 178565,
+                "private_dirty_kib": 79748,
+                "shared_kib": 809004,
+                "anonymous_kib": 193656
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 3,
+            "command": [
+              "dist/elandra-split-debug/runtime/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=5",
+            "seconds_to_window": 0.738357,
+            "seconds_to_page_ready": 0.748255,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.560219,
+            "idle_cpu_processes_sampled": 16,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 533879,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 126749,
+                "private_dirty_kib": 53096,
+                "shared_kib": 138076,
+                "anonymous_kib": 50412
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 53224,
+                "private_dirty_kib": 5048,
+                "shared_kib": 253576,
+                "anonymous_kib": 99328
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 139208,
+                "private_dirty_kib": 98124,
+                "shared_kib": 179888,
+                "anonymous_kib": 120576
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35600,
+                "private_dirty_kib": 17788,
+                "shared_kib": 86512,
+                "anonymous_kib": 17512
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 8,
+                "pss_kib": 179098,
+                "private_dirty_kib": 80156,
+                "shared_kib": 809220,
+                "anonymous_kib": 194020
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 4,
+            "command": [
+              "dist/elandra-split-debug/runtime/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=5",
+            "seconds_to_window": 0.744296,
+            "seconds_to_page_ready": 0.754136,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3912,
+            "idle_cpu_sample_seconds": 2.556054,
+            "idle_cpu_processes_sampled": 16,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 534818,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 126865,
+                "private_dirty_kib": 53268,
+                "shared_kib": 137828,
+                "anonymous_kib": 50664
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 53360,
+                "private_dirty_kib": 5128,
+                "shared_kib": 255176,
+                "anonymous_kib": 99340
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 140490,
+                "private_dirty_kib": 99268,
+                "shared_kib": 180072,
+                "anonymous_kib": 121600
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35688,
+                "private_dirty_kib": 17892,
+                "shared_kib": 86816,
+                "anonymous_kib": 17624
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 8,
+                "pss_kib": 178415,
+                "private_dirty_kib": 79644,
+                "shared_kib": 808376,
+                "anonymous_kib": 193648
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 5,
+            "command": [
+              "dist/elandra-split-debug/runtime/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=5"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=5",
+            "seconds_to_window": 0.743449,
+            "seconds_to_page_ready": 0.752916,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3878,
+            "idle_cpu_sample_seconds": 2.578558,
+            "idle_cpu_processes_sampled": 16,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 532980,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 126715,
+                "private_dirty_kib": 53036,
+                "shared_kib": 138032,
+                "anonymous_kib": 50436
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 53320,
+                "private_dirty_kib": 5036,
+                "shared_kib": 255428,
+                "anonymous_kib": 99328
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 140742,
+                "private_dirty_kib": 99520,
+                "shared_kib": 180136,
+                "anonymous_kib": 122056
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35670,
+                "private_dirty_kib": 17836,
+                "shared_kib": 86704,
+                "anonymous_kib": 17564
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 8,
+                "pss_kib": 176533,
+                "private_dirty_kib": 77684,
+                "shared_kib": 808624,
+                "anonymous_kib": 191648
+              }
+            },
+            "window_title": "phase02-pages-5-loaded=5/5 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          }
+        ],
+        "10": [
+          {
+            "run": 1,
+            "command": [
+              "dist/elandra-split-debug/runtime/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=10",
+            "seconds_to_window": 0.806031,
+            "seconds_to_page_ready": 0.816556,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.7753,
+            "idle_cpu_sample_seconds": 2.579735,
+            "idle_cpu_processes_sampled": 21,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 587214,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 130117,
+                "private_dirty_kib": 57880,
+                "shared_kib": 138936,
+                "anonymous_kib": 54824
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 51081,
+                "private_dirty_kib": 5376,
+                "shared_kib": 255244,
+                "anonymous_kib": 99468
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 141361,
+                "private_dirty_kib": 100788,
+                "shared_kib": 180756,
+                "anonymous_kib": 122964
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35188,
+                "private_dirty_kib": 18236,
+                "shared_kib": 86648,
+                "anonymous_kib": 17940
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 13,
+                "pss_kib": 229467,
+                "private_dirty_kib": 123112,
+                "shared_kib": 1347656,
+                "anonymous_kib": 307892
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 2,
+            "command": [
+              "dist/elandra-split-debug/runtime/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=10",
+            "seconds_to_window": 0.795406,
+            "seconds_to_page_ready": 0.805282,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.3883,
+            "idle_cpu_sample_seconds": 2.575336,
+            "idle_cpu_processes_sampled": 21,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 584397,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 130539,
+                "private_dirty_kib": 58464,
+                "shared_kib": 138444,
+                "anonymous_kib": 55180
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 50921,
+                "private_dirty_kib": 5180,
+                "shared_kib": 255508,
+                "anonymous_kib": 99436
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 138673,
+                "private_dirty_kib": 98176,
+                "shared_kib": 180604,
+                "anonymous_kib": 122492
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35136,
+                "private_dirty_kib": 18236,
+                "shared_kib": 86612,
+                "anonymous_kib": 17944
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 13,
+                "pss_kib": 229128,
+                "private_dirty_kib": 122868,
+                "shared_kib": 1349576,
+                "anonymous_kib": 307404
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 3,
+            "command": [
+              "dist/elandra-split-debug/runtime/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=10",
+            "seconds_to_window": 0.737999,
+            "seconds_to_page_ready": 0.747606,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 2.3241,
+            "idle_cpu_sample_seconds": 2.581609,
+            "idle_cpu_processes_sampled": 21,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 584800,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 130291,
+                "private_dirty_kib": 57992,
+                "shared_kib": 139456,
+                "anonymous_kib": 55028
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 50976,
+                "private_dirty_kib": 5248,
+                "shared_kib": 255288,
+                "anonymous_kib": 99472
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 138973,
+                "private_dirty_kib": 98396,
+                "shared_kib": 180804,
+                "anonymous_kib": 120748
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35213,
+                "private_dirty_kib": 18296,
+                "shared_kib": 86636,
+                "anonymous_kib": 18000
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 13,
+                "pss_kib": 229347,
+                "private_dirty_kib": 122804,
+                "shared_kib": 1348248,
+                "anonymous_kib": 307340
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 4,
+            "command": [
+              "dist/elandra-split-debug/runtime/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=10",
+            "seconds_to_window": 0.80373,
+            "seconds_to_page_ready": 0.813342,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.0,
+            "idle_cpu_sample_seconds": 2.589615,
+            "idle_cpu_processes_sampled": 21,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 586908,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 130374,
+                "private_dirty_kib": 58336,
+                "shared_kib": 138768,
+                "anonymous_kib": 55024
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 50954,
+                "private_dirty_kib": 5308,
+                "shared_kib": 255308,
+                "anonymous_kib": 99448
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 142772,
+                "private_dirty_kib": 102144,
+                "shared_kib": 180812,
+                "anonymous_kib": 124560
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35184,
+                "private_dirty_kib": 18304,
+                "shared_kib": 86828,
+                "anonymous_kib": 18008
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 13,
+                "pss_kib": 227624,
+                "private_dirty_kib": 121220,
+                "shared_kib": 1349560,
+                "anonymous_kib": 305672
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          },
+          {
+            "run": 5,
+            "command": [
+              "dist/elandra-split-debug/runtime/elandra",
+              "http://127.0.0.1:40637/page-count-root.html?pages=10"
+            ],
+            "url": "http://127.0.0.1:40637/page-count-root.html?pages=10",
+            "seconds_to_window": 0.800958,
+            "seconds_to_page_ready": 0.8117,
+            "navigation_to_first_paint_ms": null,
+            "family_idle_cpu_one_core_percent": 0.7718,
+            "idle_cpu_sample_seconds": 2.591194,
+            "idle_cpu_processes_sampled": 21,
+            "settle_seconds_after_page_ready": 1.5,
+            "process_tree_pss_kib": 583680,
+            "by_role_hint": {
+              "browser-or-launcher": {
+                "processes": 1,
+                "pss_kib": 130105,
+                "private_dirty_kib": 58036,
+                "shared_kib": 138892,
+                "anonymous_kib": 54808
+              },
+              "zygote-or-forked-child (argv title may be stale)": {
+                "processes": 5,
+                "pss_kib": 50883,
+                "private_dirty_kib": 5232,
+                "shared_kib": 255260,
+                "anonymous_kib": 99480
+              },
+              "gpu (thread and render-node evidence)": {
+                "processes": 1,
+                "pss_kib": 139852,
+                "private_dirty_kib": 99436,
+                "shared_kib": 180596,
+                "anonymous_kib": 123508
+              },
+              "network-service": {
+                "processes": 1,
+                "pss_kib": 35067,
+                "private_dirty_kib": 18188,
+                "shared_kib": 86740,
+                "anonymous_kib": 17896
+              },
+              "renderer-candidate (thread evidence)": {
+                "processes": 13,
+                "pss_kib": 227773,
+                "private_dirty_kib": 121468,
+                "shared_kib": 1351528,
+                "anonymous_kib": 305896
+              }
+            },
+            "window_title": "phase02-pages-10-loaded=10/10 - Chromium",
+            "exit_code": 0,
+            "orphan_processes_detected": false
+          }
+        ]
+      }
+    },
+    "summary": {
+      "elandra": {
+        "1": {
+          "runs": 5,
+          "window_mapping_median_seconds": 0.735684,
+          "window_mapping_p90_seconds": 0.858763,
+          "page_ready_median_seconds": 0.746657,
+          "page_ready_p90_seconds": 0.869004,
+          "family_idle_cpu_one_core_median_percent": 0.0,
+          "navigation_to_first_paint_median_ms": null,
+          "navigation_to_first_paint_sample_count": 0,
+          "process_tree_pss_median_kib": 489281,
+          "process_tree_pss_p90_kib": 491636,
+          "by_role_hint_median": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 128736,
+              "private_dirty_kib": 50352,
+              "shared_kib": 134200,
+              "anonymous_kib": 47944
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 57518,
+              "private_dirty_kib": 4932,
+              "shared_kib": 256980,
+              "anonymous_kib": 99216
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 138323,
+              "private_dirty_kib": 95588,
+              "shared_kib": 178504,
+              "anonymous_kib": 119816
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 36700,
+              "private_dirty_kib": 17456,
+              "shared_kib": 85592,
+              "anonymous_kib": 17200
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 4,
+              "pss_kib": 127436,
+              "private_dirty_kib": 44064,
+              "shared_kib": 370668,
+              "anonymous_kib": 101268
+            }
+          }
+        },
+        "5": {
+          "runs": 5,
+          "window_mapping_median_seconds": 0.794688,
+          "window_mapping_p90_seconds": 0.80242,
+          "page_ready_median_seconds": 0.804374,
+          "page_ready_p90_seconds": 0.811669,
+          "family_idle_cpu_one_core_median_percent": 0.0,
+          "navigation_to_first_paint_median_ms": null,
+          "navigation_to_first_paint_sample_count": 0,
+          "process_tree_pss_median_kib": 533008,
+          "process_tree_pss_p90_kib": 534047,
+          "by_role_hint_median": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 127179,
+              "private_dirty_kib": 53096,
+              "shared_kib": 136192,
+              "anonymous_kib": 50352
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 53260,
+              "private_dirty_kib": 5048,
+              "shared_kib": 257672,
+              "anonymous_kib": 99316
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 139811,
+              "private_dirty_kib": 98736,
+              "shared_kib": 179440,
+              "anonymous_kib": 121216
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 35362,
+              "private_dirty_kib": 17780,
+              "shared_kib": 85924,
+              "anonymous_kib": 17512
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 8,
+              "pss_kib": 177292,
+              "private_dirty_kib": 79448,
+              "shared_kib": 801752,
+              "anonymous_kib": 193456
+            }
+          }
+        },
+        "10": {
+          "runs": 5,
+          "window_mapping_median_seconds": 0.797084,
+          "window_mapping_p90_seconds": 0.805561,
+          "page_ready_median_seconds": 0.8074,
+          "page_ready_p90_seconds": 0.815846,
+          "family_idle_cpu_one_core_median_percent": 0.3864,
+          "navigation_to_first_paint_median_ms": null,
+          "navigation_to_first_paint_sample_count": 0,
+          "process_tree_pss_median_kib": 585206,
+          "process_tree_pss_p90_kib": 587537,
+          "by_role_hint_median": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 130739,
+              "private_dirty_kib": 57900,
+              "shared_kib": 137260,
+              "anonymous_kib": 54832
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 50886,
+              "private_dirty_kib": 5260,
+              "shared_kib": 257880,
+              "anonymous_kib": 99468
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 142038,
+              "private_dirty_kib": 101764,
+              "shared_kib": 179848,
+              "anonymous_kib": 123600
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 34904,
+              "private_dirty_kib": 18216,
+              "shared_kib": 85856,
+              "anonymous_kib": 17932
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 13,
+              "pss_kib": 226620,
+              "private_dirty_kib": 121192,
+              "shared_kib": 1338252,
+              "anonymous_kib": 305956
+            }
+          }
+        }
+      },
+      "split-debug": {
+        "1": {
+          "runs": 5,
+          "window_mapping_median_seconds": 0.736318,
+          "window_mapping_p90_seconds": 0.737892,
+          "page_ready_median_seconds": 0.746498,
+          "page_ready_p90_seconds": 0.74892,
+          "family_idle_cpu_one_core_median_percent": 0.0,
+          "navigation_to_first_paint_median_ms": null,
+          "navigation_to_first_paint_sample_count": 0,
+          "process_tree_pss_median_kib": 491554,
+          "process_tree_pss_p90_kib": 492308,
+          "by_role_hint_median": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 128578,
+              "private_dirty_kib": 50420,
+              "shared_kib": 135992,
+              "anonymous_kib": 48016
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 57491,
+              "private_dirty_kib": 4924,
+              "shared_kib": 254700,
+              "anonymous_kib": 99220
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 139174,
+              "private_dirty_kib": 96388,
+              "shared_kib": 179244,
+              "anonymous_kib": 119592
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 37041,
+              "private_dirty_kib": 17512,
+              "shared_kib": 86652,
+              "anonymous_kib": 17260
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 4,
+              "pss_kib": 129364,
+              "private_dirty_kib": 45256,
+              "shared_kib": 373772,
+              "anonymous_kib": 102436
+            }
+          }
+        },
+        "5": {
+          "runs": 5,
+          "window_mapping_median_seconds": 0.741572,
+          "window_mapping_p90_seconds": 0.744296,
+          "page_ready_median_seconds": 0.752314,
+          "page_ready_p90_seconds": 0.754136,
+          "family_idle_cpu_one_core_median_percent": 0.3878,
+          "navigation_to_first_paint_median_ms": null,
+          "navigation_to_first_paint_sample_count": 0,
+          "process_tree_pss_median_kib": 534598,
+          "process_tree_pss_p90_kib": 535900,
+          "by_role_hint_median": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 126865,
+              "private_dirty_kib": 53268,
+              "shared_kib": 137884,
+              "anonymous_kib": 50664
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 53295,
+              "private_dirty_kib": 5056,
+              "shared_kib": 254940,
+              "anonymous_kib": 99328
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 140742,
+              "private_dirty_kib": 99520,
+              "shared_kib": 180072,
+              "anonymous_kib": 122056
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 35670,
+              "private_dirty_kib": 17836,
+              "shared_kib": 86704,
+              "anonymous_kib": 17564
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 8,
+              "pss_kib": 178415,
+              "private_dirty_kib": 79644,
+              "shared_kib": 809004,
+              "anonymous_kib": 193648
+            }
+          }
+        },
+        "10": {
+          "runs": 5,
+          "window_mapping_median_seconds": 0.800958,
+          "window_mapping_p90_seconds": 0.806031,
+          "page_ready_median_seconds": 0.8117,
+          "page_ready_p90_seconds": 0.816556,
+          "family_idle_cpu_one_core_median_percent": 0.7718,
+          "navigation_to_first_paint_median_ms": null,
+          "navigation_to_first_paint_sample_count": 0,
+          "process_tree_pss_median_kib": 584800,
+          "process_tree_pss_p90_kib": 587214,
+          "by_role_hint_median": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 130291,
+              "private_dirty_kib": 58036,
+              "shared_kib": 138892,
+              "anonymous_kib": 55024
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 50954,
+              "private_dirty_kib": 5248,
+              "shared_kib": 255288,
+              "anonymous_kib": 99468
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 139852,
+              "private_dirty_kib": 99436,
+              "shared_kib": 180756,
+              "anonymous_kib": 122964
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 35184,
+              "private_dirty_kib": 18236,
+              "shared_kib": 86648,
+              "anonymous_kib": 17944
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 13,
+              "pss_kib": 229128,
+              "private_dirty_kib": 122804,
+              "shared_kib": 1349560,
+              "anonymous_kib": 307340
+            }
+          }
+        }
+      }
+    },
+    "limitations": [
+      "window mapping is the first visible top-level window, not first paint",
+      "page readiness is the root document title after all cross-origin iframes load",
+      "renderer process role hints remain ambiguous for forked zygote children",
+      "Chrome production UI, Chrome-style CEF, and Alloy-style CEF serve different browser UI features",
+      "CPU counts user and system time for processes present at both idle sample boundaries",
+      "Paint Timing is relative to document navigation; a hidden window may have no paint sample",
+      "GPU VRAM, JS speed, scrolling latency, and memory reclamation are not measured"
+    ]
+  },
+  "native_blank_spare_renderer": {
+    "control": {
+      "host_kernel": "7.3.6-arch1-2",
+      "session_type": "wayland",
+      "wayland_display": true,
+      "compositor": "niri",
+      "command": [
+        "dist/phase03-lab/elandra",
+        "about:blank"
+      ],
+      "profile_policy": "one new temporary XDG_CONFIG_HOME per run",
+      "settle_seconds_before_pss": 1,
+      "records": [
+        {
+          "run": 1,
+          "seconds_to_niri_window": 0.732573,
+          "seconds_from_window_close_to_exit": 0.123587,
+          "pss_sample_seconds_after_window": 1,
+          "process_count": 12,
+          "process_tree_pss_kib": 490710,
+          "by_role_hint": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 128953,
+              "private_kib": 101456,
+              "private_dirty_kib": 49756,
+              "shared_kib": 133044,
+              "anonymous_kib": 47708
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 56991,
+              "private_kib": 4860,
+              "private_dirty_kib": 4780,
+              "shared_kib": 253148,
+              "anonymous_kib": 99164
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 141084,
+              "private_kib": 104608,
+              "private_dirty_kib": 98264,
+              "shared_kib": 178292,
+              "anonymous_kib": 121052
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 36897,
+              "private_kib": 20416,
+              "private_dirty_kib": 17532,
+              "shared_kib": 85260,
+              "anonymous_kib": 17288
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 4,
+              "pss_kib": 126785,
+              "private_kib": 56768,
+              "private_dirty_kib": 44600,
+              "shared_kib": 359704,
+              "anonymous_kib": 101960
+            }
+          },
+          "exit_code": 0,
+          "orphan_processes_detected": false
+        },
+        {
+          "run": 2,
+          "seconds_to_niri_window": 0.731442,
+          "seconds_from_window_close_to_exit": 0.123904,
+          "pss_sample_seconds_after_window": 1,
+          "process_count": 12,
+          "process_tree_pss_kib": 485663,
+          "by_role_hint": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 128611,
+              "private_kib": 101100,
+              "private_dirty_kib": 49444,
+              "shared_kib": 133160,
+              "anonymous_kib": 47436
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 57246,
+              "private_kib": 4852,
+              "private_dirty_kib": 4780,
+              "shared_kib": 255964,
+              "anonymous_kib": 99148
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 138542,
+              "private_kib": 102148,
+              "private_dirty_kib": 95856,
+              "shared_kib": 178092,
+              "anonymous_kib": 120624
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 36680,
+              "private_kib": 20284,
+              "private_dirty_kib": 17384,
+              "shared_kib": 85344,
+              "anonymous_kib": 17140
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 4,
+              "pss_kib": 124584,
+              "private_kib": 54704,
+              "private_dirty_kib": 42548,
+              "shared_kib": 359420,
+              "anonymous_kib": 99908
+            }
+          },
+          "exit_code": 0,
+          "orphan_processes_detected": false
+        },
+        {
+          "run": 3,
+          "seconds_to_niri_window": 0.733593,
+          "seconds_from_window_close_to_exit": 0.125283,
+          "pss_sample_seconds_after_window": 1,
+          "process_count": 12,
+          "process_tree_pss_kib": 487278,
+          "by_role_hint": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 128625,
+              "private_kib": 101192,
+              "private_dirty_kib": 49504,
+              "shared_kib": 133140,
+              "anonymous_kib": 47384
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 57128,
+              "private_kib": 4856,
+              "private_dirty_kib": 4784,
+              "shared_kib": 255008,
+              "anonymous_kib": 99152
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 140368,
+              "private_kib": 103964,
+              "private_dirty_kib": 97624,
+              "shared_kib": 178100,
+              "anonymous_kib": 120368
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 36661,
+              "private_kib": 20260,
+              "private_dirty_kib": 17364,
+              "shared_kib": 85260,
+              "anonymous_kib": 17120
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 4,
+              "pss_kib": 124496,
+              "private_kib": 54636,
+              "private_dirty_kib": 42480,
+              "shared_kib": 359572,
+              "anonymous_kib": 99780
+            }
+          },
+          "exit_code": 0,
+          "orphan_processes_detected": false
+        },
+        {
+          "run": 4,
+          "seconds_to_niri_window": 0.676134,
+          "seconds_from_window_close_to_exit": 0.074225,
+          "pss_sample_seconds_after_window": 1,
+          "process_count": 12,
+          "process_tree_pss_kib": 490173,
+          "by_role_hint": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 128512,
+              "private_kib": 100992,
+              "private_dirty_kib": 49464,
+              "shared_kib": 133264,
+              "anonymous_kib": 47424
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 57289,
+              "private_kib": 4848,
+              "private_dirty_kib": 4756,
+              "shared_kib": 256924,
+              "anonymous_kib": 99136
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 140941,
+              "private_kib": 104540,
+              "private_dirty_kib": 98200,
+              "shared_kib": 178188,
+              "anonymous_kib": 120976
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 36626,
+              "private_kib": 20244,
+              "private_dirty_kib": 17360,
+              "shared_kib": 85344,
+              "anonymous_kib": 17136
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 4,
+              "pss_kib": 126805,
+              "private_kib": 56836,
+              "private_dirty_kib": 44680,
+              "shared_kib": 360168,
+              "anonymous_kib": 101968
+            }
+          },
+          "exit_code": 0,
+          "orphan_processes_detected": false
+        },
+        {
+          "run": 5,
+          "seconds_to_niri_window": 0.732731,
+          "seconds_from_window_close_to_exit": 0.123675,
+          "pss_sample_seconds_after_window": 1,
+          "process_count": 12,
+          "process_tree_pss_kib": 485852,
+          "by_role_hint": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 128527,
+              "private_kib": 101108,
+              "private_dirty_kib": 49464,
+              "shared_kib": 133092,
+              "anonymous_kib": 47304
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 57244,
+              "private_kib": 4872,
+              "private_dirty_kib": 4804,
+              "shared_kib": 256320,
+              "anonymous_kib": 99184
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 136943,
+              "private_kib": 100504,
+              "private_dirty_kib": 94236,
+              "shared_kib": 178332,
+              "anonymous_kib": 119024
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 36646,
+              "private_kib": 20268,
+              "private_dirty_kib": 17380,
+              "shared_kib": 85268,
+              "anonymous_kib": 17136
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 4,
+              "pss_kib": 126492,
+              "private_kib": 56596,
+              "private_dirty_kib": 44432,
+              "shared_kib": 360068,
+              "anonymous_kib": 101780
+            }
+          },
+          "exit_code": 0,
+          "orphan_processes_detected": false
+        }
+      ],
+      "summary": {
+        "run_count": 5,
+        "window_startup_median_seconds": 0.732573,
+        "window_startup_p90_seconds": 0.733593,
+        "process_tree_pss_median_kib": 487278,
+        "process_tree_pss_p90_kib": 490710,
+        "orphan_runs": 0
+      },
+      "limitations": [
+        "niri window mapping is first visible native window, not first rendered page",
+        "fresh temporary profile per run; warm-start behavior is not measured",
+        "PSS is sampled once after the configured settle interval",
+        "role totals use command-line hints and retain an ambiguous zygote/forked-child bucket",
+        "GPU memory, JavaScript, video decode, scrolling, and frame latency are not measured"
+      ]
+    },
+    "disabled": {
+      "host_kernel": "7.3.6-arch1-2",
+      "session_type": "wayland",
+      "wayland_display": true,
+      "compositor": "niri",
+      "command": [
+        "dist/phase03-lab/elandra",
+        "about:blank"
+      ],
+      "profile_policy": "one new temporary XDG_CONFIG_HOME per run",
+      "settle_seconds_before_pss": 1,
+      "records": [
+        {
+          "run": 1,
+          "seconds_to_niri_window": 0.728602,
+          "seconds_from_window_close_to_exit": 0.07333,
+          "pss_sample_seconds_after_window": 1,
+          "process_count": 11,
+          "process_tree_pss_kib": 478762,
+          "by_role_hint": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 128932,
+              "private_kib": 100696,
+              "private_dirty_kib": 49108,
+              "shared_kib": 133292,
+              "anonymous_kib": 47032
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 59087,
+              "private_kib": 4856,
+              "private_dirty_kib": 4776,
+              "shared_kib": 256464,
+              "anonymous_kib": 99160
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 138005,
+              "private_kib": 101116,
+              "private_dirty_kib": 94824,
+              "shared_kib": 178024,
+              "anonymous_kib": 117592
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 37081,
+              "private_kib": 20236,
+              "private_dirty_kib": 17356,
+              "shared_kib": 85452,
+              "anonymous_kib": 17132
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 3,
+              "pss_kib": 115657,
+              "private_kib": 49412,
+              "private_dirty_kib": 37192,
+              "shared_kib": 288300,
+              "anonymous_kib": 80160
+            }
+          },
+          "exit_code": 0,
+          "orphan_processes_detected": false
+        },
+        {
+          "run": 2,
+          "seconds_to_niri_window": 0.73155,
+          "seconds_from_window_close_to_exit": 0.073728,
+          "pss_sample_seconds_after_window": 1,
+          "process_count": 11,
+          "process_tree_pss_kib": 483045,
+          "by_role_hint": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 129512,
+              "private_kib": 101280,
+              "private_dirty_kib": 49684,
+              "shared_kib": 133204,
+              "anonymous_kib": 47672
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 59133,
+              "private_kib": 4852,
+              "private_dirty_kib": 4788,
+              "shared_kib": 256668,
+              "anonymous_kib": 99160
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 140109,
+              "private_kib": 103200,
+              "private_dirty_kib": 96868,
+              "shared_kib": 178224,
+              "anonymous_kib": 119628
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 37127,
+              "private_kib": 20300,
+              "private_dirty_kib": 17408,
+              "shared_kib": 85100,
+              "anonymous_kib": 17164
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 3,
+              "pss_kib": 117164,
+              "private_kib": 50972,
+              "private_dirty_kib": 38816,
+              "shared_kib": 288328,
+              "anonymous_kib": 81776
+            }
+          },
+          "exit_code": 0,
+          "orphan_processes_detected": false
+        },
+        {
+          "run": 3,
+          "seconds_to_niri_window": 0.733338,
+          "seconds_from_window_close_to_exit": 0.124704,
+          "pss_sample_seconds_after_window": 1,
+          "process_count": 11,
+          "process_tree_pss_kib": 479381,
+          "by_role_hint": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 129105,
+              "private_kib": 100992,
+              "private_dirty_kib": 49340,
+              "shared_kib": 132444,
+              "anonymous_kib": 47328
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 59117,
+              "private_kib": 4836,
+              "private_dirty_kib": 4772,
+              "shared_kib": 256548,
+              "anonymous_kib": 99168
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 138492,
+              "private_kib": 101548,
+              "private_dirty_kib": 95276,
+              "shared_kib": 178320,
+              "anonymous_kib": 120100
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 37108,
+              "private_kib": 20268,
+              "private_dirty_kib": 17388,
+              "shared_kib": 85248,
+              "anonymous_kib": 17144
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 3,
+              "pss_kib": 115559,
+              "private_kib": 49340,
+              "private_dirty_kib": 37184,
+              "shared_kib": 287948,
+              "anonymous_kib": 80152
+            }
+          },
+          "exit_code": 0,
+          "orphan_processes_detected": false
+        },
+        {
+          "run": 4,
+          "seconds_to_niri_window": 0.673034,
+          "seconds_from_window_close_to_exit": 0.124024,
+          "pss_sample_seconds_after_window": 1,
+          "process_count": 11,
+          "process_tree_pss_kib": 482624,
+          "by_role_hint": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 128913,
+              "private_kib": 100728,
+              "private_dirty_kib": 49076,
+              "shared_kib": 132744,
+              "anonymous_kib": 47100
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 59057,
+              "private_kib": 4892,
+              "private_dirty_kib": 4792,
+              "shared_kib": 255964,
+              "anonymous_kib": 99164
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 141863,
+              "private_kib": 104904,
+              "private_dirty_kib": 98636,
+              "shared_kib": 178280,
+              "anonymous_kib": 121392
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 37121,
+              "private_kib": 20256,
+              "private_dirty_kib": 17372,
+              "shared_kib": 85348,
+              "anonymous_kib": 17124
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 3,
+              "pss_kib": 115670,
+              "private_kib": 49388,
+              "private_dirty_kib": 37164,
+              "shared_kib": 288496,
+              "anonymous_kib": 80156
+            }
+          },
+          "exit_code": 0,
+          "orphan_processes_detected": false
+        },
+        {
+          "run": 5,
+          "seconds_to_niri_window": 0.67237,
+          "seconds_from_window_close_to_exit": 0.074297,
+          "pss_sample_seconds_after_window": 1,
+          "process_count": 11,
+          "process_tree_pss_kib": 481374,
+          "by_role_hint": {
+            "browser-or-launcher": {
+              "processes": 1,
+              "pss_kib": 129065,
+              "private_kib": 100892,
+              "private_dirty_kib": 49224,
+              "shared_kib": 132556,
+              "anonymous_kib": 47252
+            },
+            "zygote-or-forked-child (argv title may be stale)": {
+              "processes": 5,
+              "pss_kib": 58866,
+              "private_kib": 4856,
+              "private_dirty_kib": 4784,
+              "shared_kib": 253620,
+              "anonymous_kib": 99156
+            },
+            "gpu (thread and render-node evidence)": {
+              "processes": 1,
+              "pss_kib": 140663,
+              "private_kib": 103720,
+              "private_dirty_kib": 97320,
+              "shared_kib": 178256,
+              "anonymous_kib": 120088
+            },
+            "network-service": {
+              "processes": 1,
+              "pss_kib": 37228,
+              "private_kib": 20336,
+              "private_dirty_kib": 17448,
+              "shared_kib": 85192,
+              "anonymous_kib": 17204
+            },
+            "renderer-candidate (thread evidence)": {
+              "processes": 3,
+              "pss_kib": 115552,
+              "private_kib": 49276,
+              "private_dirty_kib": 37112,
+              "shared_kib": 288432,
+              "anonymous_kib": 80072
+            }
+          },
+          "exit_code": 0,
+          "orphan_processes_detected": false
+        }
+      ],
+      "summary": {
+        "run_count": 5,
+        "window_startup_median_seconds": 0.728602,
+        "window_startup_p90_seconds": 0.733338,
+        "process_tree_pss_median_kib": 481374,
+        "process_tree_pss_p90_kib": 483045,
+        "orphan_runs": 0
+      },
+      "limitations": [
+        "niri window mapping is first visible native window, not first rendered page",
+        "fresh temporary profile per run; warm-start behavior is not measured",
+        "PSS is sampled once after the configured settle interval",
+        "role totals use command-line hints and retain an ambiguous zygote/forked-child bucket",
+        "GPU memory, JavaScript, video decode, scrolling, and frame latency are not measured"
+      ]
+    }
+  },
+  "sandbox_frames": {
+    "split_debug": {
+      "executable": "dist/elandra-split-debug/runtime/elandra",
+      "build": "stripped",
+      "trace_sha256": "99a4fc6e36d56de60578966b0bff63f757f1cb7b2056ac5e927aa698457d4f81",
+      "frames": [
+        {
+          "pid": 162581,
+          "nspid": "162581\t23\t1",
+          "uid_map": [
+            "1000       1000          1"
+          ],
+          "gid_map": [
+            "1000       1000          1"
+          ],
+          "seccomp": "2",
+          "no_new_privs": "1",
+          "seccomp_filters": "1",
+          "cap_eff": "0000000000000000",
+          "namespaces": {
+            "pid": "pid:[4026533289]",
+            "user": "user:[4026533287]",
+            "mnt": "mnt:[4026531832]",
+            "net": "net:[4026533235]",
+            "ipc": "ipc:[4026531839]",
+            "uts": "uts:[4026531838]",
+            "cgroup": "cgroup:[4026531835]",
+            "time": "time:[4026531834]"
+          },
+          "pss_kib": 32543,
+          "url": "http://localhost:37093/root",
+          "main_frame": true,
+          "delta_us": 25
+        },
+        {
+          "pid": 162580,
+          "nspid": "162580\t22\t1",
+          "uid_map": [
+            "1000       1000          1"
+          ],
+          "gid_map": [
+            "1000       1000          1"
+          ],
+          "seccomp": "2",
+          "no_new_privs": "1",
+          "seccomp_filters": "1",
+          "cap_eff": "0000000000000000",
+          "namespaces": {
+            "pid": "pid:[4026533288]",
+            "user": "user:[4026533287]",
+            "mnt": "mnt:[4026531832]",
+            "net": "net:[4026533235]",
+            "ipc": "ipc:[4026531839]",
+            "uts": "uts:[4026531838]",
+            "cgroup": "cgroup:[4026531835]",
+            "time": "time:[4026531834]"
+          },
+          "pss_kib": 28632,
+          "url": "http://127.0.0.1:37093/child",
+          "main_frame": false,
+          "delta_us": 42
+        }
+      ]
+    },
+    "no_spare": {
+      "executable": "dist/phase03-lab/elandra",
+      "build": "no-spare",
+      "trace_sha256": "55a40e30e0fef2e1fe54163fb1967a7393ea7833d2d0c90ed83545fe69585304",
+      "frames": [
+        {
+          "pid": 162770,
+          "nspid": "162770\t22\t1",
+          "uid_map": [
+            "1000       1000          1"
+          ],
+          "gid_map": [
+            "1000       1000          1"
+          ],
+          "seccomp": "2",
+          "no_new_privs": "1",
+          "seccomp_filters": "1",
+          "cap_eff": "0000000000000000",
+          "namespaces": {
+            "pid": "pid:[4026533288]",
+            "user": "user:[4026533287]",
+            "mnt": "mnt:[4026531832]",
+            "net": "net:[4026533235]",
+            "ipc": "ipc:[4026531839]",
+            "uts": "uts:[4026531838]",
+            "cgroup": "cgroup:[4026531835]",
+            "time": "time:[4026531834]"
+          },
+          "pss_kib": 34451,
+          "url": "http://localhost:45517/root",
+          "main_frame": true,
+          "delta_us": 27
+        },
+        {
+          "pid": 162801,
+          "nspid": "162801\t45\t1",
+          "uid_map": [
+            "1000       1000          1"
+          ],
+          "gid_map": [
+            "1000       1000          1"
+          ],
+          "seccomp": "2",
+          "no_new_privs": "1",
+          "seccomp_filters": "1",
+          "cap_eff": "0000000000000000",
+          "namespaces": {
+            "pid": "pid:[4026533290]",
+            "user": "user:[4026533287]",
+            "mnt": "mnt:[4026531832]",
+            "net": "net:[4026533235]",
+            "ipc": "ipc:[4026531839]",
+            "uts": "uts:[4026531838]",
+            "cgroup": "cgroup:[4026531835]",
+            "time": "time:[4026531834]"
+          },
+          "pss_kib": 31046,
+          "url": "http://127.0.0.1:45517/child",
+          "main_frame": false,
+          "delta_us": 28
+        }
+      ]
+    }
+  },
+  "split_debug_tls": {
+    "cef_version": "158.0.7",
+    "chromium_version": "158.0.8127.108",
+    "profile_policy": "one fresh temporary XDG_CONFIG_HOME per URL",
+    "certificate_bypass_flags": [],
+    "cases": [
+      {
+        "case": "expired",
+        "url": "https://expired.badssl.com/",
+        "expected_title": "Privacy error - Chromium",
+        "observed_title": "Privacy error - Chromium",
+        "expected_invalid_certificate": true,
+        "tls_net_errors": [
+          -201,
+          -201
+        ],
+        "exit_code": 0,
+        "profile_processes_remaining": false,
+        "passed": true
+      },
+      {
+        "case": "self-signed",
+        "url": "https://self-signed.badssl.com/",
+        "expected_title": "Privacy error - Chromium",
+        "observed_title": "Privacy error - Chromium",
+        "expected_invalid_certificate": true,
+        "tls_net_errors": [
+          -202,
+          -202
+        ],
+        "exit_code": 0,
+        "profile_processes_remaining": false,
+        "passed": true
+      },
+      {
+        "case": "hostname-mismatch",
+        "url": "https://wrong.host.badssl.com/",
+        "expected_title": "Privacy error - Chromium",
+        "observed_title": "Privacy error - Chromium",
+        "expected_invalid_certificate": true,
+        "tls_net_errors": [
+          -200,
+          -200
+        ],
+        "exit_code": 0,
+        "profile_processes_remaining": false,
+        "passed": true
+      },
+      {
+        "case": "valid",
+        "url": "https://example.com/",
+        "expected_title": "Example Domain - Chromium",
+        "observed_title": "Example Domain - Chromium",
+        "expected_invalid_certificate": false,
+        "tls_net_errors": [],
+        "exit_code": 0,
+        "profile_processes_remaining": false,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "limitations": [
+      "uses the visible Chromium title and CEF net error logs, not an internal certificate callback",
+      "depends on live badssl.com and example.com DNS/network/certificates",
+      "a passing TLS interstitial proves rejection, not the full certificate policy surface"
+    ]
+  },
+  "split_debug_shell": {
+    "titles": [
+      "focus:w=1280:h=760:dpr=1",
+      "views-second",
+      "focus:w=1280:h=760:dpr=1",
+      "views-second",
+      "views-reloaded",
+      "focus:w=1280:h=760:dpr=1",
+      "click:w=1280:h=760:dpr=1",
+      "scroll-240",
+      "resize:w=960:h=760:dpr=1",
+      "input-ELANDRA_CLIPBOARD:w=960:h=760:dpr=1",
+      "views-reloaded",
+      "Page renderer stopped \u00b7 Reload to recover",
+      "views-recovered",
+      "focus:w=960:h=760:dpr=1",
+      "resize:w=960:h=760:dpr=1.25"
+    ],
+    "renderer_loss": {
+      "pid": 168795,
+      "callback": "event=renderer_terminated browser_id=1 status=1 error_code=9"
+    },
+    "clipboard_round_trip": true,
+    "exit_code": 0
+  },
+  "nested_package_scroll": [
+    {
+      "config": "original",
+      "run": 1,
+      "first_paint_ms": null,
+      "inject_to_visible_change_upper_ms": 14.675,
+      "last_unmodified_sample_end_ms": 8.74,
+      "scroll_pixels": 2,
+      "scroll_handler_to_raf_ms": 0.8
+    },
+    {
+      "config": "split-debug",
+      "run": 1,
+      "first_paint_ms": null,
+      "inject_to_visible_change_upper_ms": 14.877,
+      "last_unmodified_sample_end_ms": 6.689,
+      "scroll_pixels": 2,
+      "scroll_handler_to_raf_ms": 0.5
+    },
+    {
+      "config": "original",
+      "run": 2,
+      "first_paint_ms": null,
+      "inject_to_visible_change_upper_ms": 22.453,
+      "last_unmodified_sample_end_ms": 11.951,
+      "scroll_pixels": 2,
+      "scroll_handler_to_raf_ms": 1.1
+    },
+    {
+      "config": "split-debug",
+      "run": 2,
+      "first_paint_ms": null,
+      "inject_to_visible_change_upper_ms": 20.002,
+      "last_unmodified_sample_end_ms": 14.666,
+      "scroll_pixels": 2,
+      "scroll_handler_to_raf_ms": 0.7
+    },
+    {
+      "config": "original",
+      "run": 3,
+      "first_paint_ms": null,
+      "inject_to_visible_change_upper_ms": 13.042,
+      "last_unmodified_sample_end_ms": 7.502,
+      "scroll_pixels": 2,
+      "scroll_handler_to_raf_ms": 0.6
+    },
+    {
+      "config": "split-debug",
+      "run": 3,
+      "first_paint_ms": null,
+      "inject_to_visible_change_upper_ms": 20.027,
+      "last_unmodified_sample_end_ms": 14.989,
+      "scroll_pixels": 2,
+      "scroll_handler_to_raf_ms": 0.8
+    },
+    {
+      "config": "original",
+      "run": 4,
+      "first_paint_ms": null,
+      "inject_to_visible_change_upper_ms": 15.725,
+      "last_unmodified_sample_end_ms": 11.679,
+      "scroll_pixels": 5,
+      "scroll_handler_to_raf_ms": 0.8
+    },
+    {
+      "config": "split-debug",
+      "run": 4,
+      "first_paint_ms": null,
+      "inject_to_visible_change_upper_ms": 14.557,
+      "last_unmodified_sample_end_ms": 8.954,
+      "scroll_pixels": 5,
+      "scroll_handler_to_raf_ms": 0.5
+    },
+    {
+      "config": "original",
+      "run": 5,
+      "first_paint_ms": null,
+      "inject_to_visible_change_upper_ms": 17.902,
+      "last_unmodified_sample_end_ms": 12.624,
+      "scroll_pixels": 2,
+      "scroll_handler_to_raf_ms": 0.8
+    },
+    {
+      "config": "split-debug",
+      "run": 5,
+      "first_paint_ms": null,
+      "inject_to_visible_change_upper_ms": 13.802,
+      "last_unmodified_sample_end_ms": 6.394,
+      "scroll_pixels": 5,
+      "scroll_handler_to_raf_ms": 0.6
+    }
+  ],
+  "split_debug_video": {
+    "codec": "VP8",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "gpu_pid": 163517,
+    "hardware_decoder_counter": null,
+    "trace_counts": {
+      "VpxVideoDecoder": 2,
+      "vpx_codec_decode": 261
+    },
+    "decoded_frame_samples": [
+      18,
+      49,
+      71,
+      101,
+      140,
+      169,
+      191,
+      221
+    ],
+    "presentation_callback_samples": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      11,
+      13
+    ]
+  },
+  "nested_package_reclamation": [
+    {
+      "config": "original",
+      "run": 1,
+      "documents": 1,
+      "before": {
+        "pss_kib": 394588,
+        "renderer_candidates": 4
+      },
+      "after": {
+        "pss_kib": 395607,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 108.0,
+      "reclaimed_kib": -1019
+    },
+    {
+      "config": "split-debug",
+      "run": 1,
+      "documents": 1,
+      "before": {
+        "pss_kib": 397309,
+        "renderer_candidates": 4
+      },
+      "after": {
+        "pss_kib": 398145,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 104.0,
+      "reclaimed_kib": -836
+    },
+    {
+      "config": "original",
+      "run": 2,
+      "documents": 1,
+      "before": {
+        "pss_kib": 393074,
+        "renderer_candidates": 4
+      },
+      "after": {
+        "pss_kib": 393924,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 84.0,
+      "reclaimed_kib": -850
+    },
+    {
+      "config": "split-debug",
+      "run": 2,
+      "documents": 1,
+      "before": {
+        "pss_kib": 391287,
+        "renderer_candidates": 4
+      },
+      "after": {
+        "pss_kib": 392285,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 108.0,
+      "reclaimed_kib": -998
+    },
+    {
+      "config": "original",
+      "run": 3,
+      "documents": 1,
+      "before": {
+        "pss_kib": 392955,
+        "renderer_candidates": 4
+      },
+      "after": {
+        "pss_kib": 393934,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 100.0,
+      "reclaimed_kib": -979
+    },
+    {
+      "config": "split-debug",
+      "run": 3,
+      "documents": 1,
+      "before": {
+        "pss_kib": 396802,
+        "renderer_candidates": 4
+      },
+      "after": {
+        "pss_kib": 397804,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 100.0,
+      "reclaimed_kib": -1002
+    },
+    {
+      "config": "original",
+      "run": 4,
+      "documents": 1,
+      "before": {
+        "pss_kib": 393255,
+        "renderer_candidates": 4
+      },
+      "after": {
+        "pss_kib": 394231,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 96.0,
+      "reclaimed_kib": -976
+    },
+    {
+      "config": "split-debug",
+      "run": 4,
+      "documents": 1,
+      "before": {
+        "pss_kib": 390927,
+        "renderer_candidates": 4
+      },
+      "after": {
+        "pss_kib": 391928,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 96.0,
+      "reclaimed_kib": -1001
+    },
+    {
+      "config": "original",
+      "run": 5,
+      "documents": 1,
+      "before": {
+        "pss_kib": 394830,
+        "renderer_candidates": 4
+      },
+      "after": {
+        "pss_kib": 395680,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 96.0,
+      "reclaimed_kib": -850
+    },
+    {
+      "config": "split-debug",
+      "run": 5,
+      "documents": 1,
+      "before": {
+        "pss_kib": 394524,
+        "renderer_candidates": 4
+      },
+      "after": {
+        "pss_kib": 395503,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 96.0,
+      "reclaimed_kib": -979
+    },
+    {
+      "config": "original",
+      "run": 1,
+      "documents": 5,
+      "before": {
+        "pss_kib": 442549,
+        "renderer_candidates": 8
+      },
+      "after": {
+        "pss_kib": 405678,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 132.0,
+      "reclaimed_kib": 36871
+    },
+    {
+      "config": "split-debug",
+      "run": 1,
+      "documents": 5,
+      "before": {
+        "pss_kib": 445518,
+        "renderer_candidates": 8
+      },
+      "after": {
+        "pss_kib": 407973,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 116.0,
+      "reclaimed_kib": 37545
+    },
+    {
+      "config": "original",
+      "run": 2,
+      "documents": 5,
+      "before": {
+        "pss_kib": 441826,
+        "renderer_candidates": 8
+      },
+      "after": {
+        "pss_kib": 404719,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 152.0,
+      "reclaimed_kib": 37107
+    },
+    {
+      "config": "split-debug",
+      "run": 2,
+      "documents": 5,
+      "before": {
+        "pss_kib": 443887,
+        "renderer_candidates": 8
+      },
+      "after": {
+        "pss_kib": 407093,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 108.0,
+      "reclaimed_kib": 36794
+    },
+    {
+      "config": "original",
+      "run": 3,
+      "documents": 5,
+      "before": {
+        "pss_kib": 444980,
+        "renderer_candidates": 8
+      },
+      "after": {
+        "pss_kib": 408380,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 128.0,
+      "reclaimed_kib": 36600
+    },
+    {
+      "config": "split-debug",
+      "run": 3,
+      "documents": 5,
+      "before": {
+        "pss_kib": 444196,
+        "renderer_candidates": 8
+      },
+      "after": {
+        "pss_kib": 407264,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 116.0,
+      "reclaimed_kib": 36932
+    },
+    {
+      "config": "original",
+      "run": 4,
+      "documents": 5,
+      "before": {
+        "pss_kib": 445301,
+        "renderer_candidates": 8
+      },
+      "after": {
+        "pss_kib": 408122,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 144.0,
+      "reclaimed_kib": 37179
+    },
+    {
+      "config": "split-debug",
+      "run": 4,
+      "documents": 5,
+      "before": {
+        "pss_kib": 441877,
+        "renderer_candidates": 8
+      },
+      "after": {
+        "pss_kib": 405051,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 140.0,
+      "reclaimed_kib": 36826
+    },
+    {
+      "config": "original",
+      "run": 5,
+      "documents": 5,
+      "before": {
+        "pss_kib": 443575,
+        "renderer_candidates": 8
+      },
+      "after": {
+        "pss_kib": 406481,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 136.0,
+      "reclaimed_kib": 37094
+    },
+    {
+      "config": "split-debug",
+      "run": 5,
+      "documents": 5,
+      "before": {
+        "pss_kib": 443480,
+        "renderer_candidates": 8
+      },
+      "after": {
+        "pss_kib": 406403,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 112.0,
+      "reclaimed_kib": 37077
+    },
+    {
+      "config": "original",
+      "run": 1,
+      "documents": 10,
+      "before": {
+        "pss_kib": 499771,
+        "renderer_candidates": 13
+      },
+      "after": {
+        "pss_kib": 415072,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 184.0,
+      "reclaimed_kib": 84699
+    },
+    {
+      "config": "split-debug",
+      "run": 1,
+      "documents": 10,
+      "before": {
+        "pss_kib": 502102,
+        "renderer_candidates": 13
+      },
+      "after": {
+        "pss_kib": 417626,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 132.0,
+      "reclaimed_kib": 84476
+    },
+    {
+      "config": "original",
+      "run": 2,
+      "documents": 10,
+      "before": {
+        "pss_kib": 497834,
+        "renderer_candidates": 13
+      },
+      "after": {
+        "pss_kib": 413569,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 176.0,
+      "reclaimed_kib": 84265
+    },
+    {
+      "config": "split-debug",
+      "run": 2,
+      "documents": 10,
+      "before": {
+        "pss_kib": 500601,
+        "renderer_candidates": 13
+      },
+      "after": {
+        "pss_kib": 416187,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 192.0,
+      "reclaimed_kib": 84414
+    },
+    {
+      "config": "original",
+      "run": 3,
+      "documents": 10,
+      "before": {
+        "pss_kib": 497707,
+        "renderer_candidates": 13
+      },
+      "after": {
+        "pss_kib": 412735,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 148.0,
+      "reclaimed_kib": 84972
+    },
+    {
+      "config": "split-debug",
+      "run": 3,
+      "documents": 10,
+      "before": {
+        "pss_kib": 497694,
+        "renderer_candidates": 13
+      },
+      "after": {
+        "pss_kib": 413192,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 180.0,
+      "reclaimed_kib": 84502
+    },
+    {
+      "config": "original",
+      "run": 4,
+      "documents": 10,
+      "before": {
+        "pss_kib": 498807,
+        "renderer_candidates": 13
+      },
+      "after": {
+        "pss_kib": 413990,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 172.0,
+      "reclaimed_kib": 84817
+    },
+    {
+      "config": "split-debug",
+      "run": 4,
+      "documents": 10,
+      "before": {
+        "pss_kib": 497369,
+        "renderer_candidates": 13
+      },
+      "after": {
+        "pss_kib": 412524,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 188.0,
+      "reclaimed_kib": 84845
+    },
+    {
+      "config": "original",
+      "run": 5,
+      "documents": 10,
+      "before": {
+        "pss_kib": 497367,
+        "renderer_candidates": 13
+      },
+      "after": {
+        "pss_kib": 412381,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 188.0,
+      "reclaimed_kib": 84986
+    },
+    {
+      "config": "split-debug",
+      "run": 5,
+      "documents": 10,
+      "before": {
+        "pss_kib": 498158,
+        "renderer_candidates": 13
+      },
+      "after": {
+        "pss_kib": 413534,
+        "renderer_candidates": 4
+      },
+      "navigation_to_first_paint_ms": 180.0,
+      "reclaimed_kib": 84624
+    }
+  ]
+}
