@@ -35,6 +35,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=pathlib.Path, default=ROOT / "benchmarks" / "phase-0.1-gpu.json")
     parser.add_argument("--settle-seconds", type=float, default=5)
+    parser.add_argument("--executable", default="scripts/run-elandra.sh",
+                        help="Elandra launcher or a packaged Elandra executable")
     args = parser.parse_args()
     workspace_id = testing_workspace()
     root = pathlib.Path(tempfile.mkdtemp(prefix="elandra-gpu-"))
@@ -43,7 +45,7 @@ def main() -> int:
     log_path = root / "elandra.log"
     with log_path.open("w") as log:
         process = subprocess.Popen(
-            ["scripts/run-elandra.sh", WORKLOAD.as_uri()], cwd=ROOT, env=env,
+            [args.executable, WORKLOAD.as_uri()], cwd=ROOT, env=env,
             stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
         )
         window = None

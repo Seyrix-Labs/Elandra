@@ -39,3 +39,30 @@ Removing DWARF makes installed and compressed packages much smaller, but it
 also removes source-level debug data from the runtime library. A distribution
 decision still needs repeated lifecycle, security, graphics, crash, and
 long-running-session validation, plus a policy for retaining matching symbols.
+
+## Phase 0.3 split-debug package
+
+Run `scripts/package-linux.sh --split-debug` with GNU binutils installed.
+The script builds the locked release and stages the copies before publishing:
+
+- `dist/elandra-split-debug/runtime/` contains the executable, CEF libraries
+  and resources, licensing files, and Chromium third-party credits.
+- `dist/elandra-split-debug/symbols/` contains the matching CEF debug ELF,
+  manifest, and CEF notices.
+
+The runtime and symbol file carry the same ELF build ID. The runtime's
+`.gnu_debuglink` identifies the companion file and includes its CRC. Verify the
+SHA-256 values in `CEF-SYMBOLS.txt` before using symbols. For GDB, place
+`libcef.so.debug` beside `libcef.so` on a diagnostic copy or install it in the
+debug directory under `.build-id/ID_PREFIX/ID_REST.debug`. Keep the symbol
+directory outside the distributed runtime archive. The original Cargo CEF
+archive and extracted runtime are preserved.
+
+Run `scripts/package-linux.sh` to build an unstripped comparison package.
+For byte-reproducible GNU tar and Zstandard archives from the same build
+outputs and tool versions, use the same timestamps, archive root, and options:
+
+```sh
+tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner \
+  -cf - -C dist/elandra-split-debug/runtime . | zstd -q -19 -T1 > dist/elandra-runtime.tar.zst
+```

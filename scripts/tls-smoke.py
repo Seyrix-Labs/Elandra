@@ -42,6 +42,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=pathlib.Path, default=ROOT / "benchmarks" / "phase-0.1-tls.json")
     parser.add_argument("--settle-seconds", type=float, default=4)
+    parser.add_argument("--executable", default="scripts/run-elandra.sh",
+                        help="Elandra launcher or a packaged Elandra executable")
     args = parser.parse_args()
     workspace_id = testing_workspace()
     temp_root = pathlib.Path(tempfile.mkdtemp(prefix="elandra-tls-"))
@@ -55,7 +57,7 @@ def main() -> int:
         log_path = case_root / "elandra.log"
         with log_path.open("w") as log:
             process = subprocess.Popen(
-                ["scripts/run-elandra.sh", url], cwd=ROOT, env=env,
+                [args.executable, url], cwd=ROOT, env=env,
                 stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
             )
             window = None
