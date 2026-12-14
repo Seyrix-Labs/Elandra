@@ -185,6 +185,9 @@ def main() -> int:
     result = []
     for pid in sorted(selected):
         record = processes[pid]
+        if pid == args.root_pid:
+            record["role_hint"] = "browser-or-launcher"
+            record["role_evidence"] = ["requested_root_pid"]
         record["in_ppid_tree"] = pid == args.root_pid or record["ppid"] in selected
         result.append(record)
     snapshot = {"root_pid": args.root_pid, "processes": result}

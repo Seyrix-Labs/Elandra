@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare Elandra and Chrome on deterministic 1/5/10-page workloads."""
+"""Compare Elandra configurations on deterministic 1/5/10-page workloads."""
 
 from __future__ import annotations
 
@@ -7,8 +7,10 @@ import argparse
 import http.server
 import ipaddress
 import json
+import math
 import os
 import pathlib
+import re
 import shutil
 import socketserver
 import statistics
@@ -114,11 +116,25 @@ def close_window(window_id: int | None) -> None:
         )
 
 
+def cpu_ticks(snapshot: dict) -> dict[tuple[int, int], int]:
+    samples = {}
+    for process in snapshot["processes"]:
+        pid = process["pid"]
+        try:
+            stat = pathlib.Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
+        except (FileNotFoundError, PermissionError, ProcessLookupError):
+            continue
+        samples[pid, int(stat[19])] = int(stat[11]) + int(stat[12])
+    return samples
+
+
 def summarize_records(records: list[dict]) -> dict:
     pss = [record["process_tree_pss_kib"] for record in records]
     ready = [record["seconds_to_page_ready"] for record in records]
     mapped = [record["seconds_to_window"] for record in records]
-    p90_index = max(0, int(len(records) * 0.9 + 0.5) - 1)
+    p90_index = math.ceil(len(records) * 0.9) - 1
+    first_paint = [record["navigation_to_first_paint_ms"] for record in records
+                   if record["navigation_to_first_paint_ms"] is not None]
     roles: dict[str, dict[str, list[int]]] = {}
     for record in records:
         for role, values in record["by_role_hint"].items():
@@ -131,8 +147,12 @@ def summarize_records(records: list[dict]) -> dict:
         "window_mapping_p90_seconds": sorted(mapped)[p90_index],
         "page_ready_median_seconds": statistics.median(ready),
         "page_ready_p90_seconds": sorted(ready)[p90_index],
+        "family_idle_cpu_one_core_median_percent": statistics.median(
+            record["family_idle_cpu_one_core_percent"] for record in records),
+        "navigation_to_first_paint_median_ms": statistics.median(first_paint) if first_paint else None,
+        "navigation_to_first_paint_sample_count": len(first_paint),
         "process_tree_pss_median_kib": statistics.median(pss),
-        "process_tree_pss_p90_kib": sorted(pss)[max(0, int(len(pss) * 0.9 + 0.5) - 1)],
+        "process_tree_pss_p90_kib": sorted(pss)[p90_index],
         "by_role_hint_median": {
             role: {key: statistics.median(samples) for key, samples in fields.items()}
             for role, fields in roles.items()
@@ -147,7 +167,13 @@ def main() -> int:
     parser.add_argument("--ready-timeout", type=float, default=30)
     parser.add_argument("--output", type=pathlib.Path, default=ROOT / "benchmarks" / "phase-0.2-page-count.json")
     parser.add_argument("--chrome", default="google-chrome-stable")
+    parser.add_argument("--compare", choices=("chrome", "alloy", "split-debug"), default="chrome")
+    parser.add_argument("--elandra", default="scripts/run-elandra.sh")
+    parser.add_argument("--split-debug", default="dist/elandra-split-debug/runtime/elandra")
+    parser.add_argument("--idle-seconds", type=float, default=2)
     args = parser.parse_args()
+    if args.idle_seconds <= 0:
+        parser.error("--idle-seconds must be positive")
     if args.runs < 1:
         parser.error("--runs must be at least one")
     if not os.environ.get("WAYLAND_DISPLAY"):
@@ -161,9 +187,10 @@ def main() -> int:
         profile_temp_root = temp_root / "profiles"
         log_root = temp_root / "logs"
         log_root.mkdir()
-        records: dict[str, dict[str, list[dict]]] = {"elandra": {}, "chrome": {}}
-        commands = {
-            "elandra": ["scripts/run-elandra.sh"],
+        records: dict[str, dict[str, list[dict]]] = {"elandra": {}, args.compare: {}}
+        comparison = {
+            "alloy": [args.elandra],
+            "split-debug": [args.split_debug],
             "chrome": [
                 args.chrome,
                 "--no-first-run",
@@ -173,6 +200,7 @@ def main() -> int:
                 "--user-data-dir={profile}/chrome",
             ],
         }
+        commands = {"elandra": [args.elandra], args.compare: comparison[args.compare]}
         try:
             for browser, template in commands.items():
                 for page_count in (1, 5, 10):
@@ -183,11 +211,11 @@ def main() -> int:
                         profile = str(profile_root)
                         command = [argument.replace("{profile}", profile) for argument in template]
                         url = f"http://127.0.0.1:{port}/page-count-root.html?pages={page_count}"
-                        if browser == "elandra":
-                            command.append(url)
-                        else:
-                            command.append(url)
+                        command.append(url)
                         env = testing_environment()
+                        env.pop("ELANDRA_CEF_VIEWS", None)
+                        if browser == "alloy":
+                            env["ELANDRA_CEF_VIEWS"] = "1"
                         env["XDG_CONFIG_HOME"] = str(profile_root / "config")
                         log_path = log_root / f"{browser}-pages-{page_count}-run-{run}.log"
                         with log_path.open("w") as log:
@@ -210,6 +238,16 @@ def main() -> int:
                                 seconds_to_ready = time.perf_counter() - start
                                 time.sleep(args.settle_seconds)
                                 snapshot = inspect(process.pid)
+                                cpu_start_time = time.monotonic()
+                                cpu_start = cpu_ticks(snapshot)
+                                time.sleep(args.idle_seconds)
+                                cpu_end = cpu_ticks(inspect(process.pid))
+                                cpu_seconds = time.monotonic() - cpu_start_time
+                                stable_processes = cpu_start.keys() & cpu_end.keys()
+                                ticks = sum(cpu_end[key] - cpu_start[key] for key in stable_processes)
+                                cpu_percent = 100 * ticks / (os.sysconf("SC_CLK_TCK") * cpu_seconds)
+                                window = find_window(process.pid) or window
+                                paint = re.search(r"\bfirst-paint-ms=([0-9.]+)", window["title"])
                                 grouped: dict[str, dict[str, int]] = {}
                                 for item in snapshot["processes"]:
                                     role = item["role_hint"]
@@ -223,6 +261,10 @@ def main() -> int:
                                     "url": url,
                                     "seconds_to_window": round(seconds_to_window, 6),
                                     "seconds_to_page_ready": round(seconds_to_ready, 6),
+                                    "navigation_to_first_paint_ms": float(paint[1]) if paint else None,
+                                    "family_idle_cpu_one_core_percent": round(cpu_percent, 4),
+                                    "idle_cpu_sample_seconds": round(cpu_seconds, 6),
+                                    "idle_cpu_processes_sampled": len(stable_processes),
                                     "settle_seconds_after_page_ready": args.settle_seconds,
                                     "process_tree_pss_kib": sum(item.get("pss_kib") or 0 for item in snapshot["processes"]),
                                     "by_role_hint": grouped,
@@ -260,7 +302,10 @@ def main() -> int:
         "gpu_driver": subprocess.check_output(["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"], text=True).strip(),
         "cef_version": "158.0.7",
         "chromium_version": "158.0.8127.108",
-        "chrome_version": subprocess.check_output([args.chrome, "--version"], text=True).strip(),
+        "chrome_version": subprocess.check_output([args.chrome, "--version"], text=True).strip()
+        if args.compare == "chrome" else None,
+        "comparison": args.compare,
+        "window_workspace": "testing",
         "runs_per_browser_per_workload": args.runs,
         "profile_policy": "fresh temporary profile for every run; profile removed after clean shutdown",
         "workload": "one top-level local page plus zero/four/nine cross-origin loopback iframe documents, each with 400 DOM cells",
@@ -274,8 +319,10 @@ def main() -> int:
             "window mapping is the first visible top-level window, not first paint",
             "page readiness is the root document title after all cross-origin iframes load",
             "renderer process role hints remain ambiguous for forked zygote children",
-            "Chrome production UI and Elandra's minimal CEF window differ",
-            "GPU VRAM, CPU idle, JS speed, scrolling latency, and memory reclamation are not measured",
+            "Chrome production UI, Chrome-style CEF, and Alloy-style CEF serve different browser UI features",
+            "CPU counts user and system time for processes present at both idle sample boundaries",
+            "Paint Timing is relative to document navigation; a hidden window may have no paint sample",
+            "GPU VRAM, JS speed, scrolling latency, and memory reclamation are not measured",
         ],
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -11,10 +11,21 @@
 <script>
   const total = Number(new URLSearchParams(location.search).get("pages") || 1);
   let loaded = 1;
+  let firstPaint;
   const status = document.querySelector("#status");
   function report() {
     document.title = `phase02-pages-${total}-loaded=${loaded}/${total}`;
+    if (firstPaint !== undefined) document.title += ` first-paint-ms=${firstPaint.toFixed(2)}`;
     status.textContent = document.title;
+  }
+  if (PerformanceObserver.supportedEntryTypes.includes("paint")) {
+    new PerformanceObserver((entries) => {
+      const paint = entries.getEntriesByName("first-paint")[0];
+      if (paint) {
+        firstPaint = paint.startTime;
+        report();
+      }
+    }).observe({type: "paint", buffered: true});
   }
   report();
   for (let index = 1; index < total; index++) {

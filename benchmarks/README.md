@@ -53,3 +53,21 @@ The page title reports video-frame callbacks and dimensions. Check
 `nvidia-smi dmon -s u -d 1` during playback; capability status alone does not
 prove that a given clip used hardware decode. The Phase 0.2 observations are in
 `phase-0.2-media.json`.
+
+## Phase 0.3 configuration comparisons
+
+After installing the Niri rules in [the test guide](../tests/README.md), compare
+the native window to the Alloy shell, then the unstripped and split-debug
+distributions using the same native window:
+
+```sh
+python scripts/page-count-benchmark.py --compare alloy --runs 5 --settle-seconds 1.5 --output alloy.json
+python scripts/page-count-benchmark.py --compare split-debug --elandra dist/elandra/elandra --runs 5 --settle-seconds 1.5 --output package.json
+```
+
+The workspace stays in the background. Window mapping is Niri's first
+registered window and page readiness is the all-documents title marker. The
+page also publishes Chromium Paint Timing when available. Missing paint
+samples are recorded explicitly. Idle CPU sums user and system ticks from
+processes present at both boundaries and uses one logical core as 100%.
+Document counts refer to the top-level page and its cross-site frames.
