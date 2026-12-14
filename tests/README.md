@@ -30,3 +30,19 @@ fresh `XDG_CONFIG_HOME`. Switch to the workspace explicitly for manual input.
 
 The Views shell uses `ELANDRA_CEF_VIEWS=1` for Alloy with Elandra's controls or
 `ELANDRA_CEF_VIEWS=chrome` for the Chrome-style content-window diagnostic.
+
+### Shell interaction and renderer recovery
+
+Run `python scripts/views-smoke.py --output artifacts/views-smoke` on a Linux
+system with Xvfb, the X11/XTest client libraries, Niri, `wtype`, and the Wayland
+clipboard tools. The test starts a private, fixed-size Niri display and routes
+its test browser to that instance's `testing` workspace. It uses separate
+clipboard and focus state. The test exercises the real shell controls, kills a
+sandboxed renderer belonging to the temporary browser, waits for the
+termination notification, and verifies Reload repopulates the same window.
+
+On the Phase 0.3 NVIDIA host, the nested display required
+`__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json`
+for compatible buffer import. This is a nested-test environment setting. Use
+`--executable dist/elandra-split-debug/runtime/elandra` to test the package.
+The output directory receives the shell screenshot, event results and logs.
