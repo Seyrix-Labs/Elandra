@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Elandra GPU probe starting</title>
+<style>body { font: 16px sans-serif; background: #162033; color: #f5f5f5; }</style>
+<h1>Canvas and WebGL probe</h1>
+<p id="results">starting</p>
+<canvas id="canvas-2d" width="32" height="32"></canvas>
+<canvas id="webgl" width="32" height="32"></canvas>
+<canvas id="webgl2" width="32" height="32"></canvas>
+<script>
+  const results = [];
+  const canvas2d = document.querySelector('#canvas-2d').getContext('2d', {willReadFrequently: true});
+  canvas2d.fillStyle = '#336699';
+  canvas2d.fillRect(0, 0, 32, 32);
+  const pixel2d = [...canvas2d.getImageData(4, 4, 1, 1).data];
+  results.push(`2d=${pixel2d[0] === 51 && pixel2d[1] === 102 && pixel2d[2] === 153 ? 'PASS' : 'FAIL'}`);
+
+  function probeWebGL(id, contextName) {
+    const gl = document.querySelector(id).getContext(contextName, {alpha: false, preserveDrawingBuffer: true});
+    if (!gl) return `${contextName}=UNAVAILABLE`;
+    gl.viewport(0, 0, 32, 32);
+    gl.clearColor(0.2, 0.4, 0.6, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.finish();
+    const pixel = new Uint8Array(4);
+    gl.readPixels(4, 4, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+    const passed = Math.abs(pixel[0] - 51) <= 2 && Math.abs(pixel[1] - 102) <= 2 && Math.abs(pixel[2] - 153) <= 2;
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+    return `${contextName}=${passed ? 'PASS' : 'FAIL'}:${renderer}`;
+  }
+  results.push(probeWebGL('#webgl', 'webgl'));
+  results.push(probeWebGL('#webgl2', 'webgl2'));
+  const summary = results.join(' | ');
+  document.querySelector('#results').textContent = summary;
+  document.title = summary;
+  window.__elandraGpuProbe = results;
+</script>

@@ -1,0 +1,303 @@
+{
+  "host_kernel": "7.3.6-arch1-2",
+  "session_type": "wayland",
+  "wayland_display": true,
+  "compositor": "niri",
+  "command": [
+    "google-chrome-stable",
+    "--user-data-dir={profile}/chrome",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--ozone-platform=wayland",
+    "about:blank"
+  ],
+  "profile_policy": "one new temporary XDG_CONFIG_HOME per run",
+  "settle_seconds_before_pss": 1.0,
+  "records": [
+    {
+      "run": 1,
+      "seconds_to_niri_window": 0.663091,
+      "seconds_from_window_close_to_exit": 0.071854,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 16,
+      "process_tree_pss_kib": 362552,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 3,
+          "pss_kib": 82151,
+          "private_kib": 55568,
+          "shared_kib": 193436
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 3,
+          "pss_kib": 21105,
+          "private_kib": 1168,
+          "shared_kib": 181508
+        },
+        "gpu": {
+          "processes": 1,
+          "pss_kib": 111792,
+          "private_kib": 74200,
+          "shared_kib": 202468
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 25660,
+          "private_kib": 18852,
+          "shared_kib": 99300
+        },
+        "utility": {
+          "processes": 1,
+          "pss_kib": 4982,
+          "private_kib": 1416,
+          "shared_kib": 56636
+        },
+        "renderer": {
+          "processes": 6,
+          "pss_kib": 95856,
+          "private_kib": 61740,
+          "shared_kib": 588508
+        },
+        "unknown": {
+          "processes": 1,
+          "pss_kib": 21006,
+          "private_kib": 2264,
+          "shared_kib": 48836
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 2,
+      "seconds_to_niri_window": 0.660927,
+      "seconds_from_window_close_to_exit": 0.072553,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 16,
+      "process_tree_pss_kib": 360539,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 3,
+          "pss_kib": 80289,
+          "private_kib": 54068,
+          "shared_kib": 192784
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 3,
+          "pss_kib": 21202,
+          "private_kib": 1168,
+          "shared_kib": 182716
+        },
+        "gpu": {
+          "processes": 1,
+          "pss_kib": 111364,
+          "private_kib": 73764,
+          "shared_kib": 202492
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 27183,
+          "private_kib": 20532,
+          "shared_kib": 98504
+        },
+        "utility": {
+          "processes": 1,
+          "pss_kib": 5034,
+          "private_kib": 1432,
+          "shared_kib": 56884
+        },
+        "renderer": {
+          "processes": 6,
+          "pss_kib": 94462,
+          "private_kib": 59440,
+          "shared_kib": 594056
+        },
+        "unknown": {
+          "processes": 1,
+          "pss_kib": 21005,
+          "private_kib": 2268,
+          "shared_kib": 48808
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 3,
+      "seconds_to_niri_window": 0.66085,
+      "seconds_from_window_close_to_exit": 0.071684,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 16,
+      "process_tree_pss_kib": 362110,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 3,
+          "pss_kib": 81556,
+          "private_kib": 55576,
+          "shared_kib": 193264
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 3,
+          "pss_kib": 21411,
+          "private_kib": 1164,
+          "shared_kib": 180628
+        },
+        "gpu": {
+          "processes": 1,
+          "pss_kib": 112401,
+          "private_kib": 74084,
+          "shared_kib": 204208
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 25397,
+          "private_kib": 18724,
+          "shared_kib": 98612
+        },
+        "utility": {
+          "processes": 1,
+          "pss_kib": 4802,
+          "private_kib": 1432,
+          "shared_kib": 54776
+        },
+        "renderer": {
+          "processes": 6,
+          "pss_kib": 94872,
+          "private_kib": 61944,
+          "shared_kib": 581040
+        },
+        "unknown": {
+          "processes": 1,
+          "pss_kib": 21671,
+          "private_kib": 2264,
+          "shared_kib": 50732
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 4,
+      "seconds_to_niri_window": 0.659414,
+      "seconds_from_window_close_to_exit": 0.071703,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 16,
+      "process_tree_pss_kib": 358733,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 3,
+          "pss_kib": 80259,
+          "private_kib": 53936,
+          "shared_kib": 192756
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 3,
+          "pss_kib": 20777,
+          "private_kib": 1172,
+          "shared_kib": 179052
+        },
+        "gpu": {
+          "processes": 1,
+          "pss_kib": 111454,
+          "private_kib": 74028,
+          "shared_kib": 202164
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 27223,
+          "private_kib": 20636,
+          "shared_kib": 98632
+        },
+        "utility": {
+          "processes": 1,
+          "pss_kib": 4768,
+          "private_kib": 1412,
+          "shared_kib": 54468
+        },
+        "renderer": {
+          "processes": 6,
+          "pss_kib": 93271,
+          "private_kib": 59652,
+          "shared_kib": 579860
+        },
+        "unknown": {
+          "processes": 1,
+          "pss_kib": 20981,
+          "private_kib": 2260,
+          "shared_kib": 48564
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    },
+    {
+      "run": 5,
+      "seconds_to_niri_window": 0.658813,
+      "seconds_from_window_close_to_exit": 0.072409,
+      "pss_sample_seconds_after_window": 1.0,
+      "process_count": 16,
+      "process_tree_pss_kib": 357508,
+      "by_role_hint": {
+        "browser-or-launcher": {
+          "processes": 3,
+          "pss_kib": 81097,
+          "private_kib": 54408,
+          "shared_kib": 193136
+        },
+        "zygote-or-forked-child (argv title may be stale)": {
+          "processes": 3,
+          "pss_kib": 20776,
+          "private_kib": 1172,
+          "shared_kib": 178772
+        },
+        "gpu": {
+          "processes": 1,
+          "pss_kib": 111258,
+          "private_kib": 73736,
+          "shared_kib": 202112
+        },
+        "network-service": {
+          "processes": 1,
+          "pss_kib": 25300,
+          "private_kib": 18660,
+          "shared_kib": 99104
+        },
+        "utility": {
+          "processes": 1,
+          "pss_kib": 4788,
+          "private_kib": 1408,
+          "shared_kib": 54628
+        },
+        "renderer": {
+          "processes": 6,
+          "pss_kib": 93299,
+          "private_kib": 59804,
+          "shared_kib": 580300
+        },
+        "unknown": {
+          "processes": 1,
+          "pss_kib": 20990,
+          "private_kib": 2260,
+          "shared_kib": 48536
+        }
+      },
+      "exit_code": 0,
+      "orphan_processes_detected": false
+    }
+  ],
+  "summary": {
+    "run_count": 5,
+    "window_startup_median_seconds": 0.66085,
+    "window_startup_p90_seconds": 0.663091,
+    "process_tree_pss_median_kib": 360539,
+    "process_tree_pss_p90_kib": 362552,
+    "orphan_runs": 0
+  },
+  "limitations": [
+    "niri window mapping is first visible native window, not first rendered page",
+    "fresh temporary profile per run; warm-start behavior is not measured",
+    "PSS is sampled once after the configured settle interval",
+    "role totals use command-line hints and retain an ambiguous zygote/forked-child bucket",
+    "GPU memory, JavaScript, video decode, scrolling, and frame latency are not measured"
+  ]
+}

@@ -1,0 +1,17 @@
+# Browser benchmarks
+
+`../scripts/benchmark-browser.py` samples process-tree PSS for repeated manual sessions. It does not claim first-paint time, idle CPU, GPU memory, frame latency, or a complete competitor comparison.
+
+For automated niri lifecycle samples, run `../scripts/lifecycle-smoke.py`. It starts one instance at a time with a new temporary profile, measures process start to niri window mapping and graceful close to process exit, samples process-family PSS after a fixed settle interval, and checks for surviving processes that retain the profile path. A command may use `{profile}` as a placeholder for its run-specific temporary directory. For example:
+
+```sh
+../scripts/lifecycle-smoke.py --runs 5 --output chrome.json -- \
+  google-chrome-stable '--user-data-dir={profile}/chrome' \
+  --no-first-run --no-default-browser-check --ozone-platform=wayland about:blank
+```
+
+Window mapping is a visible native window milestone, not first rendered content. The runner does not measure warm startup, JS, video decode, GPU memory, or frame latency. The JSON stores every raw run and labels process roles from `/proc` command-line hints; Chromium's zygote title behavior can leave renderer/GPU children ambiguous. Do not compare browsers without noting UI, process, GPU, and feature differences. Record browser versions, profile state, page workload, protocol, driver, run count, median, and percentile values alongside each dataset.
+
+For live invalid-certificate checks, `../scripts/tls-smoke.py` tests expired, self-signed, and hostname-mismatched certificates plus a valid HTTPS control. It records visible Chromium titles and CEF TLS net errors in `../benchmarks/phase-0.1-tls.json`; it does not bypass certificate validation.
+
+For a hardware rendering probe, `../scripts/gpu-smoke.py` opens `../tests/workloads/gpu-probe.html`, captures Canvas2D/WebGL/WebGL2 results, Chromium thread/namespace/seccomp evidence, mapped graphics libraries, render-node descriptors, and per-process NVIDIA memory accounting. It writes `../benchmarks/phase-0.1-gpu.json`. It does not test video decoding, full compositor acceleration, or frame latency.

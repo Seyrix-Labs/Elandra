@@ -1,0 +1,69 @@
+{
+  "command": [
+    "scripts/run-elandra.sh",
+    "about:blank"
+  ],
+  "sample_seconds": 8.0,
+  "warmup_seconds": 3.0,
+  "records": [
+    {
+      "run": 1,
+      "process_spawn_seconds_only": 0.0003048469989153091,
+      "total_session_seconds_including_manual_close": 23.610674673000176,
+      "warmup_seconds_excluded_from_pss": 3.0,
+      "process_tree_pss_kib_median": 500580.0,
+      "process_tree_pss_kib_max": 500602,
+      "pss_samples_kib": [
+        500557,
+        500548,
+        500568,
+        500576,
+        500584,
+        500584,
+        500584,
+        500602
+      ]
+    },
+    {
+      "run": 2,
+      "process_spawn_seconds_only": 0.0004122460013604723,
+      "total_session_seconds_including_manual_close": 18.600106253001286,
+      "warmup_seconds_excluded_from_pss": 3.0,
+      "process_tree_pss_kib_median": 499734.0,
+      "process_tree_pss_kib_max": 499741,
+      "pss_samples_kib": [
+        499722,
+        499718,
+        499730,
+        499730,
+        499738,
+        499738,
+        499738,
+        499741
+      ]
+    },
+    {
+      "run": 3,
+      "process_spawn_seconds_only": 0.0003597670001909137,
+      "total_session_seconds_including_manual_close": 18.854909771001985,
+      "warmup_seconds_excluded_from_pss": 3.0,
+      "process_tree_pss_kib_median": 497379.0,
+      "process_tree_pss_kib_max": 497390,
+      "pss_samples_kib": [
+        497376,
+        497376,
+        497376,
+        497380,
+        497388,
+        497388,
+        497378,
+        497390
+      ]
+    }
+  ],
+  "limitations": [
+    "spawn time is not first visible window",
+    "manual workload",
+    "GPU memory and frame latency not measured"
+  ]
+}

@@ -1,0 +1,10 @@
+/target/
+/__pycache__/
+/dist/
+/scripts/__pycache__/
+/profile/
+/artifacts/
+*.log
+*.core
+.env
+.env.*
